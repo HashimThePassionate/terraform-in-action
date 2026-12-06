@@ -1,0 +1,659 @@
+/* ==========================================================
+   Professional Combined CSS (Terminal Dark Code + Clean Light UI)
+   ========================================================== */
+
+:root {
+    --bg-page: #ffffff;
+    --bg-subtle: #f8fafc;
+    --bg-soft-blue: #eff6ff;
+    --note-bg-hover: #dbeafe;
+    --note-border-hover: #60a5fa;
+    --note-text-hover: #0f172a;
+    --bg-code-pill: #e2e8f0;
+    --bg-code-pill-hover: #dbeafe;
+    --text-main: #111827;
+    --text-muted: #64748b;
+    --accent-blue: #0969da;
+    --accent-blue-hover: #0757b8;
+    --accent-deep: #1e40af;
+    --accent-border-soft: #93c5fd;
+    --tip-green: #059669;
+    --tip-green-deep: #047857;
+    --tip-bg: #ecfdf5;
+    --tip-bg-hover: #d1fae5;
+    --code-hover-bg: #eef2ff;
+    --code-hover-border: #6366f1;
+    --code-hover-text: #4338ca;
+    --border-light: #cbd5e1;
+    --terminal-outer: #22272e;
+    --terminal-inner: #000000;
+    --bullet-yellow: #af1aff;
+}
+
+/* Global Settings & Eye-Friendly Readability */
+body, .markdown-body, .vscode-body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+    font-size: 16.5px !important;
+    line-height: 1.75 !important;
+    letter-spacing: 0.01em !important;
+    color: var(--text-main) !important;
+    background-color: var(--bg-page) !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility !important;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 1.1em;
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+/* Selection Highlight (Global) */
+::selection {
+    background: #FFFF0066;
+    color: black;
+}
+
+/* ==========================================================
+   Bold Text (`**bold**` -> strong, b) Hover Effect (Color Only)
+   ========================================================== */
+strong:not(h1 strong, h2 strong, h3 strong, h4 strong, h5 strong, h6 strong, .toc strong, th strong, td strong, pre strong, code strong),
+b:not(h1 b, h2 b, h3 b, h4 b, h5 b, h6 b, .toc b, th b, td b, pre b, code b) {
+    font-weight: 700;
+    line-height: inherit;
+    transition: color 0.16s ease;
+}
+
+strong:not(h1 strong, h2 strong, h3 strong, h4 strong, h5 strong, h6 strong, .toc strong, th strong, td strong, pre strong, code strong):hover,
+b:not(h1 b, h2 b, h3 b, h4 b, h5 b, h6 b, .toc b, th b, td b, pre b, code b):hover {
+    color: var(--code-hover-text);
+}
+
+/* ==========================================================
+   Headings — Clean Bold & Balanced Spacing
+   ========================================================== */
+h1, h2, h3, h4, h5, h6 {
+    color: #000000 !important;
+    font-weight: 800 !important;
+    line-height: 1.35 !important;
+    letter-spacing: 0 !important;
+    margin-top: 1.75em;
+    margin-bottom: 0.55em;
+    position: static;
+    transform: none !important;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+h1 *, h2 *, h3 *, h4 *, h5 *, h6 * {
+    font-weight: inherit !important;
+}
+
+h1 {
+    font-size: 2.2em;
+    border-bottom: 3px solid #000000;
+    padding-bottom: 6px;
+}
+
+h1:hover {
+    color: var(--accent-blue) !important;
+    border-bottom-color: var(--accent-blue);
+    transform: none !important;
+}
+
+h2 {
+    font-size: 1.65em;
+    border-bottom: 1px solid #e5e5e5;
+    padding-bottom: 5px;
+}
+
+h2::before {
+    content: none !important;
+    display: none !important;
+}
+
+h2:hover {
+    color: var(--accent-blue) !important;
+    border-bottom-color: var(--accent-border-soft);
+    padding-left: 0 !important;
+    transform: none !important;
+}
+
+h3 {
+    font-size: 1.25em;
+    font-weight: 700 !important;
+}
+
+h4 {
+    font-size: 1.08em;
+    font-weight: 700 !important;
+    margin-top: 1.4em;
+}
+
+h5 {
+    font-size: 1.0em;
+    font-weight: 700 !important;
+    margin-top: 1.3em;
+}
+
+h6 {
+    font-size: 0.92em;
+    font-weight: 700 !important;
+    margin-top: 1.2em;
+}
+
+h3:hover,
+h4:hover,
+h5:hover,
+h6:hover {
+    color: var(--accent-blue) !important;
+    transform: none !important;
+}
+
+/* ==========================================================
+   Ordered & Unordered Lists (Yellow Bullet Marker on Hover Only)
+   ========================================================== */
+ul, ol {
+    margin-top: 0;
+    margin-bottom: 1.2em;
+    padding-left: 1.8em;
+}
+
+ul ul, ol ol, ul ol, ol ul {
+    margin-top: 0.35em;
+    margin-bottom: 0.35em;
+}
+
+ul:not(.toc ul) > li,
+ol:not(.toc ol) > li {
+    margin-bottom: 0.35em;
+    background-color: transparent;
+}
+
+ul:not(.toc ul) > li:hover,
+ol:not(.toc ol) > li:hover {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+ul:not(.toc ul) > li::marker,
+ol:not(.toc ol) > li::marker {
+    color: var(--text-muted);
+    font-weight: 700;
+    transition: color 0.2s ease;
+}
+
+ul:not(.toc ul) > li:hover::marker,
+ol:not(.toc ol) > li:hover::marker {
+    color: var(--bullet-yellow);
+}
+
+hr {
+    border: 0;
+    height: 2px;
+    margin: 32px 0;
+    background: linear-gradient(90deg, transparent, var(--border-light), transparent);
+    transition: background 0.3s ease;
+}
+
+hr:hover {
+    background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+}
+
+/* ==========================================================
+   Regular Content Links Hover & Focus
+   ========================================================== */
+a:not(.toc a) {
+    color: var(--accent-blue);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-bottom-color 0.2s ease;
+}
+
+a:not(.toc a):hover {
+    color: var(--accent-deep);
+    border-bottom-color: var(--accent-deep);
+}
+
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* ==========================================================
+   Table of Contents (.toc) with Interactive Hover
+   ========================================================== */
+.toc {
+    margin: 24px 0 32px;
+    border: 1px solid #d8dde3;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--bg-subtle), #eef2f5);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.toc:hover {
+    border-color: var(--accent-border-soft);
+    box-shadow: 0 12px 28px rgba(9, 105, 218, 0.12);
+}
+
+.toc summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    color: #111827;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.toc summary:hover {
+    background-color: rgba(219, 234, 254, 0.45);
+    color: var(--accent-blue);
+}
+
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary::before {
+    content: "+";
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-right: 2px;
+    border: 1px solid #111827;
+    border-radius: 50%;
+    font-size: 1.1em;
+    line-height: 1;
+    transition: all 0.2s ease;
+}
+
+.toc summary:hover::before {
+    border-color: var(--accent-blue);
+    background-color: var(--accent-blue);
+    color: #ffffff;
+}
+
+.toc[open] summary::before { content: "-"; }
+.toc summary strong { margin-right: auto; font-size: 1.05em; }
+.toc summary span { color: var(--text-muted); font-size: 0.85em; font-weight: 500; }
+.toc > ul { margin: 0; padding: 0 24px 18px 52px; }
+.toc ul ul { margin-top: 4px; padding-left: 22px; }
+.toc li { padding: 3px 0; margin-bottom: 0; }
+
+.toc a {
+    color: #334155;
+    text-decoration: none;
+    display: inline-block;
+    transition: color 0.2s ease;
+}
+
+.toc a:hover {
+    color: var(--accent-blue);
+    text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+    .toc summary span { display: none; }
+    .toc > ul { padding-left: 42px; padding-right: 16px; }
+}
+
+/* ==========================================================
+   NOTE & TIP BLOCKS (Distinct Styles, Zero Floating / Fixed Position)
+   ========================================================== */
+
+/* 1. Default / NOTE Style (Blue Theme) */
+blockquote {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-left: 4px solid var(--accent-blue) !important;
+    padding: 15px 20px !important;
+    margin: 20px 0 !important;
+    font-weight: 500 !important;
+    color: #1e293b !important;
+    border-radius: 0 8px 8px 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+}
+
+blockquote p:last-child {
+    margin-bottom: 0 !important;
+}
+
+blockquote:hover {
+    background-color: var(--note-bg-hover) !important;
+    border-color: var(--note-border-hover) !important;
+    border-left-color: var(--accent-blue-hover) !important;
+    color: var(--note-text-hover) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* 2. TIP Style (Emerald Green Theme - Consecutive Blockquote or .tip) */
+blockquote + blockquote,
+blockquote.tip {
+    background-color: var(--tip-bg) !important;
+    border: 1px solid #a7f3d0 !important;
+    border-left: 4px solid var(--tip-green) !important;
+    color: #064e3b !important;
+}
+
+blockquote + blockquote:hover,
+blockquote.tip:hover {
+    background-color: var(--tip-bg-hover) !important;
+    border-color: #6ee7b7 !important;
+    border-left-color: var(--tip-green-deep) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* ==========================================================
+   Inline Code (`backtick`) — Indigo/Violet Hover, Zero Floating
+   ========================================================== */
+code:not(pre code) {
+    background-color: #eef2f6 !important;
+    color: #0f172a !important;
+    padding: 2px 7px !important;
+    border-radius: 5px !important;
+    border: 1px solid #cbd5e1 !important;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace !important;
+    font-size: 0.88em !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    display: inline !important;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease !important;
+}
+
+code:not(pre code):hover {
+    background-color: var(--code-hover-bg) !important;
+    color: var(--code-hover-text) !important;
+    border-color: var(--code-hover-border) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* ==========================================================
+   GEMINI STYLE CODE BLOCKS (Outer Box + Bright Label + Inner Box)
+   ========================================================== */
+
+/* Outer Container Box */
+pre {
+    background-color: var(--terminal-outer) !important;
+    color: #ffffff !important;
+    padding: 44px 14px 14px 14px !important;
+    border-radius: 16px !important;
+    border: 1px solid #ffffff !important;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65), 0 16px 40px rgba(255, 255, 255, 0.14) !important;
+    position: relative !important;
+    overflow: auto !important;
+    margin: 24px 0 !important;
+}
+
+/* Bright & Bold Language Label (Top-Left Corner) */
+pre::before {
+    content: "CODE";
+    position: absolute;
+    top: 12px;
+    left: 20px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.08);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 0.78em !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.08em;
+    color: #ffffff !important;
+    text-transform: uppercase;
+}
+
+/* Auto-detect Language Names for Badge */
+pre[class*="yaml"]::before, pre:has(> code.language-yaml)::before { content: "YAML"; }
+pre[class*="json"]::before, pre:has(> code.language-json)::before { content: "JSON"; }
+pre[class*="js"]::before, pre[class*="javascript"]::before, pre:has(> code.language-js)::before, pre:has(> code.language-javascript)::before { content: "JAVASCRIPT"; }
+pre[class*="bash"]::before, pre[class*="sh"]::before, pre[class*="shell"]::before, pre:has(> code.language-bash)::before, pre:has(> code.language-sh)::before, pre:has(> code.language-shell)::before { content: "BASH"; }
+pre[class*="python"]::before, pre[class*="py"]::before, pre:has(> code.language-python)::before, pre:has(> code.language-py)::before { content: "PYTHON"; }
+pre[class*="dockerfile"]::before, pre:has(> code.language-dockerfile)::before { content: "DOCKERFILE"; }
+pre[class*="html"]::before, pre:has(> code.language-html)::before { content: "HTML"; }
+pre[class*="css"]::before, pre:has(> code.language-css)::before { content: "CSS"; }
+pre[class*="toml"]::before, pre:has(> code.language-toml)::before { content: "TOML"; }
+pre[class*="ini"]::before, pre:has(> code.language-ini)::before { content: "INI"; }
+pre[class*="sql"]::before, pre:has(> code.language-sql)::before { content: "SQL"; }
+pre[class*="go"]::before, pre:has(> code.language-go)::before { content: "GO"; }
+
+/* Custom Scrollbar for Terminal Blocks */
+pre::-webkit-scrollbar { height: 6px; width: 6px; }
+pre::-webkit-scrollbar-thumb { background: #484f58; border-radius: 3px; }
+pre::-webkit-scrollbar-thumb:hover { background: var(--accent-blue); }
+
+/* Inner Rounded Code Box */
+pre code,
+pre[class*="language-"],
+.vscode-highlight code {
+    display: block !important;
+    background-color: var(--terminal-inner) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+    line-height: 1.65 !important;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace !important;
+    border: 1px solid #ffffff !important;
+    border-radius: 10px !important;
+    padding: 16px 20px !important;
+    text-decoration: none !important;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8) !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    overflow-x: auto !important;
+    white-space: pre !important;
+}
+
+/* Force All Spans, Tokens & Child Elements to be Bold & Pure White */
+pre span,
+pre div,
+pre code *,
+pre [class*="hljs-"],
+pre [class*="token"],
+.vscode-highlight span,
+.hljs *,
+.shiki * {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-bottom: none !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+}
+
+/* ==========================================================
+   FIX: Code Selection Styling inside Pre Blocks (Yellow BG, Black Text)
+   ========================================================== */
+pre ::selection,
+pre *::selection,
+code ::selection,
+code::selection {
+    background-color: #FFFF00 !important;
+    color: #000000 !important;
+}
+
+/* ==========================================================
+   FIX: VS Code Markdown Preview Code Copy Button (No Hover Effect)
+   ========================================================== */
+pre .inline-code-copy-button,
+pre code + button,
+.vscode-highlight > button,
+pre > button,
+.markdown-body pre button,
+[class*="copy"],
+pre button:hover,
+[class*="copy"]:hover,
+pre button:active,
+[class*="copy"]:active {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+/* ==========================================================
+   Images Hover Effect (No Floating)
+   ========================================================== */
+img {
+    border-radius: 10px;
+    border: 1px solid var(--border-light);
+    transition: border-color 0.25s ease;
+}
+
+img:hover {
+    border-color: var(--accent-blue);
+    transform: none;
+}
+
+/* ==========================================================
+   Dynamic & Smart Table Styling using Modern CSS :has() Selector
+   ========================================================== */
+table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    width: 100% !important;
+    margin: 25px 0 !important;
+    font-size: 0.95em !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08) !important;
+    border: 2px solid #94a3b8 !important;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+table:hover {
+    border-color: var(--accent-blue) !important;
+    box-shadow: 0 10px 28px rgba(9, 105, 218, 0.14) !important;
+}
+
+th, td {
+    padding: 14px 18px !important;
+    text-align: left !important;
+    border-bottom: 1px solid var(--border-light) !important;
+    border-right: 1px solid var(--border-light) !important;
+    color: #111827 !important;
+    transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+
+/* Header Styling */
+th {
+    background-color: var(--accent-blue) !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    font-size: 0.95em !important;
+    letter-spacing: 0.03em;
+    border-right: 1px solid rgba(255, 255, 255, 0.3) !important;
+    white-space: nowrap !important;
+}
+
+th:hover {
+    background-color: var(--accent-blue-hover) !important;
+}
+
+th:last-child, td:last-child {
+    border-right: none !important;
+}
+
+/* ==========================================================
+   CONDITIONAL COLUMN WIDTHS (Dynamic using :has())
+   ========================================================== */
+
+/* 1. Agar table mein 2 columns hon */
+table:has(th:nth-child(2):last-child) th:nth-child(1),
+table:has(th:nth-child(2):last-child) td:nth-child(1) {
+    width: 30% !important;
+}
+
+table:has(th:nth-child(2):last-child) th:nth-child(2),
+table:has(th:nth-child(2):last-child) td:nth-child(2) {
+    width: 70% !important;
+    text-align: left !important;
+    white-space: normal !important;
+}
+
+/* 2. Agar table mein 3 columns hon */
+table:has(th:nth-child(3):last-child) th:nth-child(1),
+table:has(th:nth-child(3):last-child) td:nth-child(1) {
+    width: 35% !important;
+}
+
+table:has(th:nth-child(3):last-child) th:nth-child(2),
+table:has(th:nth-child(3):last-child) td:nth-child(2) {
+    width: 18% !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+
+table:has(th:nth-child(3):last-child) th:nth-child(3),
+table:has(th:nth-child(3):last-child) td:nth-child(3) {
+    width: 47% !important;
+}
+
+/* 3. Agar table mein 4 ya is se zyada columns hon */
+table:has(th:nth-child(4):last-child) th,
+table:has(th:nth-child(4):last-child) td {
+    width: 25% !important;
+}
+
+/* Table ke andar inline code ko beech se tootne se rokne ke liye */
+td code:not(pre code) {
+    white-space: nowrap !important;
+}
+
+/* Alternating Row Colors & Single Hovered Row Highlight */
+tbody > tr:nth-child(even) > td {
+    background-color: var(--bg-subtle) !important;
+}
+
+tbody > tr:nth-child(odd) > td {
+    background-color: var(--bg-page) !important;
+}
+
+tbody > tr:last-child > td {
+    border-bottom: none !important;
+}
+
+tbody > tr:hover > td {
+    background-color: var(--bg-soft-blue) !important;
+}
+
+/* ==========================================================
+   Reduced Motion & Print Styling
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+@media print {
+    * {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+}
