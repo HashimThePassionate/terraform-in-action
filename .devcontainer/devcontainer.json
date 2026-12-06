@@ -2,7 +2,7 @@
   "name": "Terraform + OpenTofu + LocalStack Lab",
   "dockerComposeFile": "docker-compose.yml",
   "service": "workspace",
-  "workspaceFolder": "/workspaces",
+  "workspaceFolder": "/workspaces/terraform-in-action",
 
   "features": {
     "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
