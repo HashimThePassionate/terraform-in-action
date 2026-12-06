@@ -10,9 +10,6 @@
     "ghcr.io/devcontainers/features/terraform:1": {
       "version": "latest",
       "tflint": "latest"
-    },
-    "ghcr.io/devcontainers/features/python:1": {
-      "version": "3.12"
     }
   },
 
@@ -31,8 +28,7 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        // "hashicorp.terraform"
-        "opentofu.vscode-opentofu"
+        "hashicorp.terraform"
       ]
     }
   }
