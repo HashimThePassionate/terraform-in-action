@@ -35,7 +35,7 @@ data "aws_ami" "ubuntu" {
 }
 
 resource "aws_instance" "hello_world" {
-  ami           = data.aws_ami.ubuntu.id
+  ami           = "ami-0123456789abcdef0"  # LocalStack ke liye dummy AMI ID
   instance_type = "t3.micro"
   subnet_id     = data.aws_subnets.default.ids[0]
 
