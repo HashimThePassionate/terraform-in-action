@@ -1,0 +1,14 @@
+terraform { #A
+  required_providers { #B
+    aws = { #C
+      source  = "hashicorp/aws" #D
+      version = "~> 4.0" #E
+    }
+  }
+}
+
+#A Terraform Settings Block defines workspace settings.
+#B This subblock tells Terraform which providers to install.
+#C This project uses the AWS Provider.
+#D The AWS provider comes from the public registry and the Hashicorp vendor.
+#E We want the latest in the version 4 line.

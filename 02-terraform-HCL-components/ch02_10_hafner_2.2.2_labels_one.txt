@@ -1,0 +1,5 @@
+provider "aws" { #A
+  region = "us-east-1"
+}
+
+#A This block only has one label.

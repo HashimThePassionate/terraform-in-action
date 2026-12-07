@@ -1,0 +1,13 @@
+provider "aws" { #A
+  region = "us-west-2" #B
+}
+
+provider "google" {
+  project = "example_project" #C
+  region  = "us-central1" #D
+}
+
+#A AWS gets its Account ID from a configuration file.
+#B The AWS Provider needs to know what region to operate in.
+#C The Google Provider needs to know what project to work on.
+#D Google also needs a region.

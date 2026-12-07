@@ -1,0 +1,30 @@
+resource "google_compute_network" "example" { #A
+  name = "example-network"
+}
+
+resource "google_compute_firewall" "example" {
+  name    = "example-firewall"
+  network = google_compute_network.example.name #B
+
+  allow { #C
+    protocol = "icmp"
+  }
+
+  allow { #D
+    protocol = "tcp"
+    ports    = ["80", "443"]
+  }
+
+  allow { #E
+    protocol = "udp"
+    ports    = ["53"]
+  }
+
+  source_ranges = ["0.0.0.0/0"]
+}
+
+#A This block creates a network.
+#B Here we reference the network created above.
+#C This rule allows the server to be pinged.
+#D This second rule allows HTTP traffic.
+#E This third rule allows UDP based DNS traffic.

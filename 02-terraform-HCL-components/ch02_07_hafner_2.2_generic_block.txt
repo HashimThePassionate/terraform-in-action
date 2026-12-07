@@ -1,0 +1,33 @@
+type "label" { #A
+  parameter1 = "value" #B
+  parameter2 = "value" #C
+  parameter3 = true #D
+  parameter4 = 12 #E
+  parameter5 = { #F
+    key = "value"
+  }
+
+  parameter6 = null #G
+
+  subblock { #H
+    sub_parameter1 = "value"
+    sub_parameter2 = "value"
+    sub_parameter3 = "value"
+  }
+
+  subblock { #I
+    sub_parameter1 = "value"
+    sub_parameter2 = "value"
+    sub_parameter3 = "value"
+  }
+}
+
+#A The type and the labels form an identifier.
+#B Parameters can be a variety of types
+#C including strings
+#D Booleons
+#E Numbers
+#F And Objects.
+#G Parameters can also be set to the Null type.
+#H Blocks can have sub blocks.
+#I It's possible to have multiple subblocks of the same type.

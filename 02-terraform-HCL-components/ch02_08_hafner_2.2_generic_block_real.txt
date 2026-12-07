@@ -1,0 +1,18 @@
+data "aws_subnets" "main" { #A
+  filter { #B
+    name   = "vpc-id"
+    values = ["vpc-9ba9b5c6db85a9918"] #C
+  }
+}
+
+resource "aws_instance" "hello_world" { #D
+  ami       = "ami-0eeb7197a00865f8a" #E
+  subnet_id = data.aws_subnets.main.ids[0] #F
+}
+
+#A Data Sources have two labels.
+#B Data sources regularly use sub blocks for filters.
+#C This would typically be a variable, which we'll discuss later.
+#D Resources also have two labels.
+#E This would also typically be a variable.
+#F This parameter is set from the data attribute.

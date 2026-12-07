@@ -1,0 +1,11 @@
+terraform { #A
+  required_providers {
+    aws = { #B
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+#A This block doesn't have any labels.
+#B The label in provider blocks will match the key in the required_providers block.
