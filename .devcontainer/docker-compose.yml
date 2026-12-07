@@ -2,7 +2,7 @@ services:
   workspace:
     image: mcr.microsoft.com/devcontainers/base:ubuntu
     volumes:
-      - ..:/workspaces:cached
+      - ..:/workspaces/terraform-in-action:cached
     command: sleep infinity
     depends_on:
       - localstack
