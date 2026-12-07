@@ -1,0 +1,18 @@
+$ terraform apply tfplan #A
+
+aws_instance.hello_world: Creating... #B
+aws_instance.hello_world: Still creating... [10s elapsed] #C
+aws_instance.hello_world: Creation complete after 12s [id=i-01792587739c8e453] #D
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed. #E
+
+Outputs:
+
+aws_instance_arn = "arn:aws:ec2:us-east-2:966612157092:instance/i-01792587739c8e453" #F
+
+#A Here we run the apply subcommand while passing through the plan file we created earlier.
+#B While Terraform runs through the apply it will update you on what it is doing.
+#C Some resources can take awhile to create.
+#D Once created resources will have a unique ID associated with them.
+#E The apply command also has a summary, just like the plan command.
+#F Now that the resource exists the output has been updated.

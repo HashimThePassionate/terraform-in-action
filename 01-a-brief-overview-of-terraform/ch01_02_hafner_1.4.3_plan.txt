@@ -1,0 +1,52 @@
+$ terraform plan -out tfplan #A
+
+data.aws_vpc.default: Reading... #B
+data.aws_ami.ubuntu: Reading... #B
+data.aws_ami.ubuntu: Read complete after 0s [id=ami-0cb81cb394fc2e305] #B
+data.aws_vpc.default: Read complete after 0s [id=vpc-cc5449a4] #B
+data.aws_subnets.default: Reading... #B
+data.aws_subnets.default: Read complete after 0s [id=us-east-2] #B
+
+Terraform used the selected providers to generate the following execution #C
+plan. Resource actions are indicated with the following symbols:
+  + create #D
+
+Terraform will perform the following actions:
+
+  # aws_instance.hello_world will be created
+  + resource "aws_instance" "hello_world" { #E
+  	+ ami                              	= "ami-0cb81cb394fc2e305"
+  	+ arn                              	= (known after apply) #F
+  	+ get_password_data                	= false
+  	+ host_id                          	= (known after apply)
+  	+ host_resource_group_arn          	= (known after apply)
+  	+ id                               	= (known after apply)
+  	+ instance_initiated_shutdown_behavior = (known after apply)
+  	+ instance_state                   	= (known after apply)
+  	+ instance_type                    	= "t3.micro"
+	## “known after apply” attributes truncated ##
+  	+ source_dest_check                	= true
+  	+ subnet_id                        	= "subnet-b96b6ed1"
+	## “known after apply” attributes truncated ##
+  	+ tags                             	= {
+      	+ "CreatedBy" = "terraform"
+    	}
+  	+ tags_all                         	= {
+      	+ "CreatedBy" = "terraform"
+    	}
+	}
+
+Plan: 1 to add, 0 to change, 0 to destroy. #G
+
+Changes to Outputs: #H
+  + aws_instance_arn = (known after apply) #I
+
+#A Here we're running the plan subcommand and saving the output.
+#B The first thing Terraform does is refresh state and look up data sources.
+#C The rest of the output describes the changes Terraform will make.
+#D This plan only has create actions, but updating, replacing, or deleting are also options.
+#E Each resource and the changes to it get displayed for the user to evaluate the plan.
+#F Some fields will only be available after they're created.
+#G At the end of the plan there's a brief summary.
+#H If any outputs are changed they are listed here.
+#I The new value of the output will not be known until after the apply.
