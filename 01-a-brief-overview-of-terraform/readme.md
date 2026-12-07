@@ -798,7 +798,7 @@ Jab aap is pooray paicheeda dhanchay ko ek **Terraform module** ke andar band ka
 Cloud servers aur networks se bilkul hat kar ek alag simt mein dekhein, toh writer ne dekha hai ke companies bade **Single Sign-On (SSO)** systems—jaise ke **Okta**—ko chalane aur manage karne ke liye bhi Terraform istemal karti hain. Yeh authentication systems badi companies mein kafi paicheeda ho sakte hain kyunke in ke andar hazaron users, mukhtalif groups, darjanon applications, security policies, aur roles shamil hote hain.
 
 <div align="center">
-  <img src="./images/1.9.png" width="600"/>
+  <img src="./images/1.9.png" width="700"/>
 </div>
 
 **Figure 1.9** ek Single Sign-On (SSO) system ke in buniyadi hisson aur un ke darmiyan rishte ko bilkul seedhi tarteeb mein dikhata hai:
