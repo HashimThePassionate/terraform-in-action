@@ -470,11 +470,63 @@ output "aws_instance_arn" {
 
 Is `main.tf` file ke har hisse ko aasan lafzon mein samajhte hain:
 
-* `terraform { ... }`: Yeh block Terraform ko batata hai ke is project ko chalane ke liye kam az kam Terraform ka kaun sa version chahiye (`>= 1.5.0`) aur kaun sa provider (`hashicorp/aws`) kis version (`~> 4.0`, yani 4.x series ka koi bhi version) mein download karna hai.
-* `provider "aws"`: Yeh batata hai ke hum AWS ke `us-east-2` (Ohio) region mein kaam karna chahte hain.
-* `data "aws_vpc" "default"`, `data "aws_subnets" "default"`, aur `data "aws_ami" "ubuntu"`: Yeh teeno **Data Sources** hain jo AWS se pehle se maujood maloomat (default VPC, us ke subnets, aur Ubuntu operating system ki image ID) dhoond kar late hain.
-* `resource "aws_instance" "hello_world"`: Yeh woh asal hukam hai jo `t3.micro` size ka ek naya EC2 server banata hai aur us par `CreatedBy = "terraform"` ka tag lagata hai.
-* `output "aws_instance_arn"`: Server banne ke baad us ka munfarid pata (**ARN**) screen par dikhane ke liye yeh output block likha gaya hai.
+#### Hissa 1: `terraform { ... }` — Rules aur Zaroori Cheezein
+* `terraform {` : Yahan se Terraform ki apni settings shuru ho rahi hain.
+* `required_version = ">= 1.5.0"` : Is ka matlab hai ke aapke computer par jo Terraform ka software install hai, uska version **1.5.0 ya us se naya** (greater than or equal to `1.5.0`) hona chahiye. Agar purana version hoga to Terraform pehle hi rok dega taake ghalti na ho.
+* `required_providers {` : Yahan hum bata rahe hain ke is code ko chalane ke liye humein kaunsa **helper/plugin (provider)** chahiye.
+* `aws = {` : Hum is helper ka naam `aws` rakh rahe hain kyunki hum Amazon Web Services ke sath kaam kar rahe hain.
+* `source = "hashicorp/aws"` : Yeh bata raha hai ke yeh official `aws` plugin kahan se download karna hai (`hashicorp` company ke registry se).
+* `version = "~> 4.0"` : Is ka matlab hai **4.x series** ka compatible version use karo (maslan `4.50.0` chalega, lekin `5.0.0` par automatically jump nahi karega jahan bari changes aa sakti hon).
+* `}` (pehle wala) : `aws` block band.
+* `}` (doosra wala) : `terraform` block band.
+
+#### Hissa 2: `provider "aws" { ... }` — Kis Jagah Kaam Karna Hai?
+* `provider "aws" {` : Ab hum `aws` plugin ko bata rahe hain ke uski setting kya hogi.
+* `region = "us-east-2"` : AWS ke data centers duniya ke mukhtalif hisson mein hain. `us-east-2` ka matlab **US East (Ohio)** region hai. Yani jo bhi computer hum banayenge, woh is region mein banega.
+* `}` : `provider` block band.
+
+#### Hissa 3: `data "..." "..." { ... }` — Pehle Se Maujood Cheezein Dhondna
+
+Terraform mein `data` block ka matlab hota hai: **"Nayi cheez mat banao, balke jo cheez AWS mein pehle se bani hui hai, uski maloomat (read-only info) la kar do."** Bilkul waise hi jaise kisi database se `SELECT` karke information nikalna.
+
+##### 3A. Default Network (`aws_vpc`) Dhondna
+* `data "aws_vpc" "default" {` : Hum AWS se ek **VPC** (Virtual Private Cloud—yani aapka apna virtual network/mohalla jahan computers rehte hain) ki maloomat mang rahe hain. Is search ka local naam humne `default` rakha hai.
+* `default = true` : Hum keh rahe hain ke woh VPC do jo AWS khud har account mein `default` tor par banata hai.
+* `}` : Block band.
+
+##### 3B. Us Network Ke Andar Sub-Hisse (`aws_subnets`) Dhondna
+* `data "aws_subnets" "default" {` : Ab hum **subnets** (network ke chote-chote zones/streets) ki list mang rahe hain.
+* `filter {` : Hum ek channi (filter) laga rahe hain taake har jagah ke subnets na aayein.
+* `name = "vpc-id"` : Filter ka naam hai "VPC ki ID".
+* `values = [data.aws_vpc.default.id]` : Yahan hum upar wale `data.aws_vpc.default` block se uski `id` utha kar de rahe hain! Yani: *"Sirf woh subnets do jo is default VPC ke andar aate hain."*
+* `}` : `filter` block band.
+* `}` : `data "aws_subnets"` block band.
+
+##### 3C. Ubuntu Operating System Ki Image (`aws_ami`) Dhondna
+* `data "aws_ami" "ubuntu" {` : Jab aap naya virtual computer banate hain, to usmein koi OS (jaise Windows ya Ubuntu) install hona zaroori hai. AWS mein OS ki ready-made image ko **AMI** (Amazon Machine Image) kehte hain. Hum isko `ubuntu` naam se dhond rahe hain.
+* `most_recent = true` : Agar ek jaisi kai purani aur nayi images mil jayein, to **sab se nayi (latest)** wali uthao.
+* `owners = ["099720109477"]` : `099720109477` Canonical (Ubuntu banane wali company) ka official AWS account ID hai. Is se yaqeen ho jata hai ke image asli aur trusted hai, kisi random shakhs ki nahi.
+* `filter {` : Mazeed channi laga rahe hain.
+* `name = "name"` : Image ke naam ke hisaab se filter karo.
+* `values = ["ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"]` : Hum **Ubuntu 22.04 (Jammy)** server ki 64-bit (`amd64`) SSD image chahte hain. Aakhir mein `*` (wildcard) ka matlab hai ke aakhir mein jo date ya build number ho, chalega.
+* `}` : `filter` block band.
+* `}` : `data "aws_ami"` block band.
+
+#### Hissa 4: `resource "..." "..." { ... }` — Asal Naya Computer (EC2) Banana
+* `resource "aws_instance" "hello_world" {` : Hum ek naya **EC2 instance** (AWS ka virtual server/computer) bana rahe hain, aur Terraform ke andar apni aasani ke liye is resource ka naam `hello_world` rakha hai.
+* `ami = data.aws_ami.ubuntu.id` : Is computer mein kaunsa OS dalna hai? Jo Ubuntu AMI humne upar `data` block mein dhondi thi, uski `id` yahan laga di.
+* `instance_type = "t3.micro"` : Computer ki taaqat (CPU aur RAM ka size). `t3.micro` ek chota, sasta/free-tier friendly size hai jo seekhne aur chote kaam ke liye acha hota hai.
+* `subnet_id = data.aws_subnets.default.ids[0]` : Is computer ko kis subnet (gali/zone) mein rakhna hai? Upar jo subnets ki list aayi thi, uske pehle item (`[0]`, kyunki programming mein counting `0` se shuru hoti hai) ki `id` yahan di gayi hai.
+* `tags = {` : Tags aise labels/stickers hote hain jo resources ko pehchanne aur organize karne ke liye lagaye jate hain.
+* `CreatedBy = "terraform"` : Ek label laga diya ke yeh server Terraform ne banaya hai (taake baad mein pata chale ke yeh haath se nahi bana balke IaC se bana hai).
+* `}` : `tags` block band.
+* `}` : `resource "aws_instance"` block band.
+
+### Hissa 5: `output "..." { ... }` — Kaam Hone Ke Baad Natija Dikhana
+* `output "aws_instance_arn" {` : Jab sab ban jaye to terminal/screen par ek value print kar ke dikhao, aur us output ka naam `aws_instance_arn` rakho.
+* `description = "The ARN of the created EC2 instance"` : Insani samajh ke liye choti si wazahat ke yeh output kya hai. **ARN** (Amazon Resource Name) AWS mein har resource ka ek unique poora address/ID hota hai (jaise `arn:aws:ec2:us-east-2:123456789012:instance/i-0abc123...`).
+* `value = aws_instance.hello_world.arn` : Jo `hello_world` naam ka instance abhi bana hai, uska `arn` nikal kar dikha do.
+* `}` : `output` block band.
 
 Ab jab aap terminal mein is `~/terraform-ec2-demo` folder ke andar ja kar `terraform init` chalate hain, toh aap ko bilkul wahi manzar dikhai deta hai jo **Listing 1.1** mein dikhaya gaya hai:
 
