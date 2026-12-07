@@ -317,7 +317,7 @@ Jadeed (modern) software systems ke andar bohat saara infrastructure shamil hota
 In tamam hisson (**components**) ke darmiyan aapas mein gehre rishte (**relationships**) hote hain. Misal ke taur par, application ko database aur cache se data parhna hota hai, jabke DNS record ko yeh pata hona zaroori hota hai ke application kis server (**host**) par chal rahi hai taake woh users ko sahi jagah bhej sake. Declarative languages in components ke darmiyan maujood rishton ko bayan karna nihayat aasan bana deti hain—yahan tak ke yeh aksar **khud-ba-khud andaza (automatically infer)** laga leti hain ke kis cheez ka kis se kya rishta hai, bina is ke ke developer ko alag se likh kar batana pare.
 
 <div align="center">
-  <img src="./images/1.3.png" width="600"/>
+  <img src="./images/1.3.png" width="300"/>
 </div>
 
 **Figure 1.3** ek aam web application ke mukhtalif hisson ke darmiyan isi rishte aur inhisar (dependency) ko step-by-step dikhata hai:
@@ -367,7 +367,7 @@ Aam taur par **distributed systems** ki duniya mein circular dependencies ko ek 
 **Terraform** ke zariye kisi bhi cloud infrastructure ko deploy karne ka ek khas, munazzam aur tarteeb-war tareeqa-e-kaar (**flow**) hota hai. Jis tarah ek imarat banane se pehle naqsha banta hai, phir us ki janch hoti hai, aur phir tameer shuru hoti hai, bilkul usi tarah Terraform mein bhi har tabdeeli ek khas chakkar (**lifecycle**) se guzarti hai.
 
 <div align="center">
-  <img src="./images/1.5.png" width="600"/>
+  <img src="./images/1.5.png" width="700"/>
 </div>
 
 **Figure 1.5** is poore Terraform development aur deployment flow ko step-by-step dikhata hai. Aaiye is tasveer ke har marhale ko shuru se aakhir tak samajhte hain:
