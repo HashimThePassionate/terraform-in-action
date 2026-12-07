@@ -24,16 +24,6 @@ data "aws_subnets" "default" {
   }
 }
 
-data "aws_ami" "ubuntu" {
-  most_recent = true
-  owners      = ["099720109477"]
-
-  filter {
-    name   = "name"
-    values = ["ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"]
-  }
-}
-
 resource "aws_instance" "hello_world" {
   ami           = "ami-0123456789abcdef0"  # LocalStack ke liye dummy AMI ID
   instance_type = "t3.micro"
