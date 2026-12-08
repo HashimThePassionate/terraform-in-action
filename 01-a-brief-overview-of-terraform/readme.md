@@ -1,5 +1,55 @@
 # 1. A Brief Overview Of Terraform
 
+<details>
+<summary><h4>📑 Table of Contents</h4></summary>
+
+* [**1. A Brief Overview Of Terraform**](#1-a-brief-overview-of-terraform)
+  * [This Chapter Covers](#this-chapter-covers)
+* [**1.1 Infrastructure As Code**](#11-infrastructure-as-code)
+  * [1.1.1 Software Development Practices With IaC](#111-software-development-practices-with-iac)
+  * [1.1.2 Repeatability And Shareability](#112-repeatability-and-shareability)
+  * [1.1.3 Continuous Integration And Deployment](#113-continuous-integration-and-deployment)
+* [**1.2 Terraform Overview**](#12-terraform-overview)
+  * [1.2.1 Terraform Language](#121-terraform-language)
+  * [1.2.2 Terraform CLI And Core](#122-terraform-cli-and-core)
+  * [1.2.3 Providers](#123-providers)
+  * [1.2.4 Vendors](#124-vendors)
+  * [1.2.5 Backends](#125-backends)
+  * [1.2.6 Workspaces](#126-workspaces)
+* [**1.3 Declarative Languages**](#13-declarative-languages)
+  * [1.3.1 Declarative Vs. Imperative Languages](#131-declarative-vs-imperative-languages)
+  * [1.3.2 Dependency Resolution](#132-dependency-resolution)
+  * [1.3.3 Pitfalls Of Declarative Languages](#133-pitfalls-of-declarative-languages)
+* [**1.4 Terraform Deployment Flow**](#14-terraform-deployment-flow)
+  * [1.4.1 Change Desired](#141-change-desired)
+  * [1.4.2 Init](#142-init)
+    * [Hissa 1: `terraform { ... }` — Rules aur Zaroori Cheezein](#hissa-1-terraform----rules-aur-zaroori-cheezein)
+    * [Hissa 2: `provider "aws" { ... }` — Kis Jagah Kaam Karna Hai?](#hissa-2-provider-aws----kis-jagah-kaam-karna-hai)
+    * [Hissa 3: `data "..." "..." { ... }` — Pehle Se Maujood Cheezein Dhondna](#hissa-3-data------pehle-se-maujood-cheezein-dhondna)
+      * [3A. Default Network (`aws_vpc`) Dhondna](#3a-default-network-aws_vpc-dhondna)
+      * [3B. Us Network Ke Andar Sub-Hisse (`aws_subnets`) Dhondna](#3b-us-network-ke-andar-sub-hisse-aws_subnets-dhondna)
+      * [3C. Ubuntu Operating System Ki Image (`aws_ami`) Dhondna](#3c-ubuntu-operating-system-ki-image-aws_ami-dhondna)
+    * [Hissa 4: `resource "..." "..." { ... }` — Asal Naya Computer (EC2) Banana](#hissa-4-resource------asal-naya-computer-ec2-banana)
+    * [Hissa 5: `output "..." { ... }` — Kaam Hone Ke Baad Natija Dikhana](#hissa-5-output----kaam-hone-ke-baad-natija-dikhana)
+  * [1.4.3 Plan](#143-plan)
+  * [1.4.4 Apply](#144-apply)
+* [**1.5 What Are People Using This For?**](#15-what-are-people-using-this-for)
+  * [1.5.1 Machine Learning Training](#151-machine-learning-training)
+  * [1.5.2 API And Web Services](#152-api-and-web-services)
+  * [1.5.3 Single Sign-On Authentication Structure](#153-single-sign-on-authentication-structure)
+  * [1.5.4 Rapid Prototyping](#154-rapid-prototyping)
+* [**1.6 Terraform And OpenTofu**](#16-terraform-and-opentofu)
+  * [1.6.1 HashiCorp's History With Open Source](#161-hashicorps-history-with-open-source)
+  * [1.6.2 HashiCorp License Changes](#162-hashicorp-license-changes)
+  * [1.6.3 Community Reactions](#163-community-reactions)
+  * [1.6.4 OpenTofu Fork](#164-opentofu-fork)
+  * [1.6.5 OpenTofu And Terraform Compatibility](#165-opentofu-and-terraform-compatibility)
+  * [1.6.6 Using OpenTofu](#166-using-opentofu)
+* [**Summary**](#summary)
+
+</details>
+
+
 Yeh kitaab ke pehle chapter ka aaghaz hai jahan writer **Robert Hafner** apni zati kahani aur tajurbe se yeh samjhate hain ke **Terraform** kya hai, yeh kyun banaya gaya, aur is ne cloud par kaam karne ka tareeqa hamesha ke liye kaise badal kar rakh diya.
 
 ### This Chapter Covers
