@@ -533,8 +533,12 @@ img:hover {
    Dynamic & Smart Table Styling using Modern CSS :has() Selector
    ========================================================== */
 table {
+    display: table !important;
+    box-sizing: border-box !important;
     border-collapse: separate !important;
     border-spacing: 0 !important;
+    table-layout: fixed !important;
+    max-width: 100% !important;
     width: 100% !important;
     margin: 25px 0 !important;
     font-size: 0.95em !important;
@@ -551,11 +555,15 @@ table:hover {
 }
 
 th, td {
-    padding: 14px 18px !important;
+    box-sizing: border-box !important;
+    padding: 14px 16px !important;
     text-align: left !important;
+    vertical-align: top !important;
     border-bottom: 1px solid var(--border-light) !important;
     border-right: 1px solid var(--border-light) !important;
     color: #111827 !important;
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
     transition: background-color 0.2s ease, color 0.2s ease !important;
 }
 
@@ -567,7 +575,8 @@ th {
     font-size: 0.95em !important;
     letter-spacing: 0.03em;
     border-right: 1px solid rgba(255, 255, 255, 0.3) !important;
-    white-space: nowrap !important;
+    white-space: normal !important;
+    line-height: 1.4 !important;
 }
 
 th:hover {
@@ -585,12 +594,13 @@ th:last-child, td:last-child {
 /* 1. Agar table mein 2 columns hon */
 table:has(th:nth-child(2):last-child) th:nth-child(1),
 table:has(th:nth-child(2):last-child) td:nth-child(1) {
-    width: 30% !important;
+    width: 28% !important;
+    text-align: left !important;
 }
 
 table:has(th:nth-child(2):last-child) th:nth-child(2),
 table:has(th:nth-child(2):last-child) td:nth-child(2) {
-    width: 70% !important;
+    width: 72% !important;
     text-align: left !important;
     white-space: normal !important;
 }
@@ -598,30 +608,37 @@ table:has(th:nth-child(2):last-child) td:nth-child(2) {
 /* 2. Agar table mein 3 columns hon */
 table:has(th:nth-child(3):last-child) th:nth-child(1),
 table:has(th:nth-child(3):last-child) td:nth-child(1) {
-    width: 35% !important;
+    width: 22% !important;
+    text-align: left !important;
 }
 
 table:has(th:nth-child(3):last-child) th:nth-child(2),
 table:has(th:nth-child(3):last-child) td:nth-child(2) {
-    width: 18% !important;
-    text-align: center !important;
-    white-space: nowrap !important;
+    width: 26% !important;
+    text-align: left !important;
+    white-space: normal !important;
 }
 
 table:has(th:nth-child(3):last-child) th:nth-child(3),
 table:has(th:nth-child(3):last-child) td:nth-child(3) {
-    width: 47% !important;
+    width: 52% !important;
+    text-align: left !important;
+    white-space: normal !important;
 }
 
 /* 3. Agar table mein 4 ya is se zyada columns hon */
 table:has(th:nth-child(4):last-child) th,
 table:has(th:nth-child(4):last-child) td {
     width: 25% !important;
+    text-align: left !important;
+    white-space: normal !important;
 }
 
-/* Table ke andar inline code ko beech se tootne se rokne ke liye */
+/* Table ke andar inline code ko clean wrap karne ke liye taake right side clip na ho */
 td code:not(pre code) {
-    white-space: nowrap !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
 }
 
 /* Alternating Row Colors & Single Hovered Row Highlight */
