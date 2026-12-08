@@ -1,7 +1,0 @@
-resource "aws_instance" "hello_world" {
-  ami           = data.aws_ami.ubuntu.id #A
-  subnet_id     = data.aws_subnets.default.ids[0] #A
-  instance_type = var.instance_type #A
-}
-
-#A These arguments are specific to the aws_instance type.

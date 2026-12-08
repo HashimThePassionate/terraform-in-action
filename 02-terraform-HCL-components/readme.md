@@ -53,9 +53,9 @@ Agle chand hisson mein, aur is poori kitab ke dauran, hum apni commands ek termi
 Sab se pehla kaam humein apna naya project folder banana hai. Terminal mein hum ek naya folder banayein ge aur us ke andar ek **Git repository** initialize karein ge taake jaise-jaise hamara code aage badhe, hum apni tabdeeliyon ko mehfooz (save) rakh sakein. Aage chal kar hum dekhein ge ke pehle se bane hue templates se naye projects kaise shuru kiye jate hain, lekin abhi ke liye hum ek bilkul khali Git repository se shuruat karein ge taake file structure saaf nazar aaye:
 
 ```bash
-$ mkdir terraform_aws_modules
-$ cd terraform_aws_modules
-$ git init
+mkdir terraform_aws_modules
+cd terraform_aws_modules
+git init
 ```
 
 In teeno commands ka kaam line-by-line samajhein:
@@ -73,7 +73,7 @@ Ab is folder ke andar hum teen Terraform files banayein ge: `main.tf`, `lookups.
 Terminal mein hum `touch` command ki madad se yeh teeno files ek hi saath bana sakte hain (ya aap apne pasandida code editor/IDE se bhi bana sakte hain):
 
 ```bash
-$ touch {main,lookups,providers}.tf
+touch {main,lookups,providers}.tf
 ```
 
 * `{main,lookups,providers}.tf` Bash shell ka ek shortcut hai jo ek hi waqt mein teen khali files (`main.tf`, `lookups.tf`, aur `providers.tf`) bana deta hai.
@@ -126,7 +126,23 @@ Is code ki har ek line ko detail se samajhein:
 
 Ek ahem baat: Agar aap HashiCorp ke official namespace wale providers istemal kar rahe hain toh `required_providers` block ko chhora (skip) bhi ja sakta hai, kyunke Terraform code mein likhe resources ko dekh kar khud pehchan leta hai aur sahi provider install kar leta hai. Lekin aisa karna **achi practice nahi hai**. Agar aap wazeh taur par provider define nahi karein ge toh aap us ka version fix nahi kar sakein ge—aur agar kal ko provider ka koi naya version aa gaya toh aap ka purana code toot sakta hai.
 
-Ab jab ke hum ne Terraform ko AWS provider (`[https://mng.bz/xKJq](https://mng.bz/xKJq)`) istemal karne ka keh diya hai, humein AWS ke tamaam resources aur data sources mil gaye hain.
+
+| Code ka Hissa | Kis Ki Taraf Se Hai? (Category) | Tafseel (Why & How) |
+| --- | --- | --- |
+| `terraform` | **Terraform Built-in Keyword** | Terraform ki apni language (HCL) ka reserve word. Aap iska naam change nahi kar sakte. |
+| `required_providers` | **Terraform Built-in Keyword** | Terraform ka fix sub-block jo sirf `terraform { }` ke andar hi likha ja sakta hai. |
+| `source` | **Terraform Built-in Argument** | Terraform ko plugin ka address batane ke liye fix keyword. |
+| `version` | **Terraform Built-in Argument** | Terraform ko plugin ka version batane ke liye fix keyword. |
+| `provider` | **Terraform Built-in Keyword** | Kisi bhi cloud (AWS, Azure, GCP) ko configure karne ke liye Terraform ka fix keyword. |
+| `aws` (in `aws = {`) | **User-Defined (Local Name)** | Yeh aap khud rakhte hain (magar standard `aws` hi rakha jata hai). |
+| `"hashicorp/aws"` | **Terraform Registry Identifier** | Terraform ke official store (Registry) par majood AWS plugin ka official path. |
+| `"~> 5.0"` | **Terraform Version Syntax** | `~>` Terraform ka apna operator hai, aur `5.0` HashiCorp ke AWS plugin ka release version hai. |
+| `"aws"` (in `provider "aws"`) | **Reference to Local Name** | Yeh upar wale `aws = {` se match hona zaroori hai. |
+| `region` | **AWS Provider Schema Argument** | Yeh Terraform ka keyword **nahi** hai; yeh AWS ke plugin ne define kiya hai. (Maslan Docker provider mein `region` nahi hota, wahan `host` hota hai). |
+| `"us-east-1"` | **AWS Official Value** | Yeh khalis **Amazon Web Services (AWS)** ka official region code hai. |
+
+
+Ab jab ke hum ne Terraform ko AWS provider ([https://mng.bz/xKJq](https://mng.bz/xKJq)) istemal karne ka keh diya hai, humein AWS ke tamaam resources aur data sources mil gaye hain.
 
 ## 2.1.4 Getting Our Configuration Values
 
@@ -206,6 +222,20 @@ Is code ki har ek line ko tafseel se samajhein:
 13. Doosra `filter {` se `}` tak: Yeh `name` ko `ubuntu/images/hvm-ssd/ubuntu-focal-20.04-amd64-server-*` pattern se match karta hai, jahan `*` ka matlab hai ke aakhir mein koi bhi date ya build number ho sakta hai.
 14. `}`: `aws_ami` data block band hota hai.
 
+
+| Code ka Hissa | Kis Ki Taraf Se Hai? | Tafseel |
+| --- | --- | --- |
+| `data` | **Terraform Built-in Block Keyword** | Terraform HCL ka fix keyword jo existing data read karne ke liye use hota hai. |
+| `filter` | **AWS Provider Sub-block** | `aws_vpc`, `aws_subnets`, aur `aws_ami` jaise AWS data sources mein define kiya gaya filter sub-block. |
+| `name` aur `values` (inside `filter`) | **AWS Provider Arguments** | `filter` block ke andar required arguments hain. |
+| `data.<TYPE>.<LABEL>.<ATTR>` | **Terraform Reference Syntax** | Terraform ka expression rule jis se data source ke attributes (jaise `.id`) parhe jaate hain. |
+| `aws_vpc`, `aws_subnets`, `aws_ami` | **AWS Provider Data Source Types** | HashiCorp ke AWS provider ke defined types hain, Terraform core ke nahi. |
+| `"default"` aur `"ubuntu"` | **User-Defined Local Labels** | Yeh labels aap khud likhte hain (inhein change bhi kar sakte hain, bas reference wahi rakhna hoga). |
+| `default` (argument in `aws_vpc`) | **AWS Provider Argument** | `aws_vpc` data source ka argument jo default VPC check karta hai. |
+| `owners` aur `most_recent` | **AWS Provider Arguments** | `aws_ami` data source ke arguments hain jo owner aur latest image selection control karte hain. |
+| `"vpc-id"`, `"virtualization-type"`, `"hvm"`, `"ubuntu/images/..."` | **AWS EC2 / AMI API Filter Names & Values** | Yeh AWS EC2 API filters (`describe-subnets` / `describe-images`) aur Ubuntu AMI naming ke values hain. |
+| `"099720109477"` | **AWS Account ID (Canonical)** | Yeh AWS account identifier hai jo Ubuntu images ke owner ko represent karta hai. |
+
 ## 2.1.5 Creating an Instance
 
 Ab asli jadoo ka waqt hai—hum Terraform ke **`resource` block** ka istemal karte hue apna `aws_instance` banayein ge aur us mein apne data lookups se hasil ki gayi values lagayein ge. Apni `main.tf` file mein humein ek `resource` block likhna hoga jo `aws_instance` ki numaindagi karega, aur phir data sources ke attributes ko is resource block ke parameters ke saath jodna hoga.
@@ -237,6 +267,18 @@ Is code ki har ek line ko tafseel se samajhein:
 
 Is ke saath hi hamara AWS instance code ki shakal mein mukammal taur par define ho chuka hai aur launch hone ke liye tayyar hai.
 
+| Code ka Hissa | Kis Ki Taraf Se Hai? | Tafseel (Why & How) |
+| --- | --- | --- |
+| `resource` | **Terraform Built-in Block Keyword** | Terraform HCL ka fix keyword jo naya infrastructure banane ke liye use hota hai. |
+| `data.<TYPE>.<LABEL>.<ATTR>` | **Terraform Reference Syntax** | Terraform ka expression rule jis ke zariye ek block ka output doosre block mein pass hota hai. |
+| `[0]` (List Indexing) | **Terraform HCL Expression Syntax** | Terraform ki apni language (HCL) ka syntax jo kisi list ka pehla item (index 0) nikalta hai. |
+| `"aws_instance"` | **AWS Provider Resource Type** | HashiCorp ke AWS plugin ka defined resource type (Terraform core ko khud se nahi pata ke `aws_instance` kya hota hai, yeh AWS provider batata hai). |
+| `"hello_world"` | **User-Defined Local Label** | Yeh naam aapne khud rakha hai. Aap iski jagah `"my_server"` ya `"web_1"` bhi likh sakte hain. |
+| `ami`, `subnet_id`, `instance_type` | **AWS Provider Arguments** | Yeh `aws_instance` resource ke schema mein define kiye gaye AWS-specific arguments hain. |
+| `ids` (in `.ids[0]`) | **AWS Provider Exported Attribute** | `aws_subnets` data source jo output list wapas karta hai, us attribute ka naam AWS provider ne `ids` rakha hai. |
+| `"t3.micro"` | **AWS Official Value** | Yeh khalis **Amazon Web Services (AWS)** ka official EC2 instance type code hai. |
+
+
 ## 2.1.6 Running Terraform
 
 Ab hum waqai apna code chalana aur apna AWS instance launch karna chahte hain!
@@ -251,9 +293,9 @@ Jab credentials set ho jayein, toh sab se pehle humein apne workspace ko **initi
 Initializing the backend...
 
 Initializing provider plugins...
-- Finding hashicorp/aws versions matching "~> 4.0"...
-- Installing hashicorp/aws v4.41.0...
-- Installed hashicorp/aws v4.41.0 (signed by HashiCorp)
+- Finding hashicorp/aws versions matching "~> 5.0"...
+- Installing hashicorp/aws v5.51.0...
+- Installed hashicorp/aws v5.51.0 (signed by HashiCorp)
 
 Terraform has created a lock file .terraform.lock.hcl to record the provider
 selections it made above. Include this file in your version control repository
@@ -271,27 +313,27 @@ rerun this command to reinitialize your working directory. If you forget, other
 commands will detect it and remind you to do so if necessary.
 ```
 
-*(Note: Writer ne Listing 2.1 mein `~> 5.0` dikhaya hai jabke kitab ke is console output mein purani run ka `~> 4.0` aur `v4.41.0` dikhaya gaya hai.)*
+*(Note: Writer ne Listing 2.1 mein `~> 5.0` dikhaya hai jabke kitab ke is console output mein purani run ka `~> 5.0` aur `v5.51.0` dikhaya gaya hai.)*
 
 Is console output ki har ek line ka matlab samajhein:
 
 * `Initializing the backend...`: Terraform check karta hai ke state file kahan mehfooz karni hai (default taur par aap ke apne computer ke folder mein).
 * `Initializing provider plugins...`: Ab Terraform `required_providers` block mein likhe plugins ko talash karna shuru karta hai.
-* `- Finding hashicorp/aws versions matching "~> 4.0"...`: Terraform Registry par `hashicorp/aws` ke mutabiq versions dhoondhe ja rahe hain.
-* `- Installing hashicorp/aws v4.41.0...`: Mutabiq version (`v4.41.0`) download aur install kiya ja raha hai.
-* `- Installed hashicorp/aws v4.41.0 (signed by HashiCorp)`: Plugin install ho gaya hai aur HashiCorp ke cryptographic signature se is ki tasdeeq bhi ho chuki hai ke file asli hai.
+* `- Finding hashicorp/aws versions matching "~> 5.0"...`: Terraform Registry par `hashicorp/aws` ke mutabiq versions dhoondhe ja rahe hain.
+* `- Installing hashicorp/aws v5.51.0...`: Mutabiq version (`v5.51.0`) download aur install kiya ja raha hai.
+* `- Installed hashicorp/aws v5.51.0 (signed by HashiCorp)`: Plugin install ho gaya hai aur HashiCorp ke cryptographic signature se is ki tasdeeq bhi ho chuki hai ke file asli hai.
 * `Terraform has created a lock file .terraform.lock.hcl...`: Terraform ne ek `.terraform.lock.hcl` file banayi hai jis mein exact provider version aur us ke security hashes likhe hain. Output humein mashwara deta hai ke is file ko apne Git repository mein zaroor commit karein taake aap ki team ka har member aur CI/CD pipeline bilkul wohi exact provider version istemal kare.
 * `Terraform has been successfully initialized!`: Initialization kamyabi se mukammal ho gayi, aur ab aap `terraform plan` chala sakte hain.
 * `If you ever set or change modules or backend configuration...`: Agar aap mustaqbil mein naye modules ya backend settings badlein toh `terraform init` dobara chalana hoga.
 
-Initialization ke baad hum apna **plan** chalate hain taake tasdeeq kar sakein ke Terraform bilkul wohi kaam karne ja raha hai jis ki hum ne tawaqqu ki thi. Khaas taur par hum yeh dekhna chahte hain ke Terraform hamare liye sirf ek single resource—yani ek AWS instance—create karne ja raha hai.
+Initialization ke baad hum apna **`terraform plan`** chalate hain taake tasdeeq kar sakein ke Terraform bilkul wohi kaam karne ja raha hai jis ki hum ne tawaqqu ki thi. Khaas taur par hum yeh dekhna chahte hain ke Terraform hamare liye sirf ek single resource—yani ek AWS instance—create karne ja raha hai.
 
 **Listing 2.5 Terraform Planning with the CLI**
 
 ```text
 data.aws_vpc.default: Reading...
 data.aws_ami.ubuntu: Reading...
-data.aws_ami.ubuntu: Read complete after 0s [id=ami-0cb81cb394fc2e305]
+data.aws_ami.ubuntu: Read complete after 0s [id=ami-0cb81cb395fc2e305]
 data.aws_vpc.default: Read complete after 0s [id=vpc-cc5449a4]
 data.aws_subnets.default: Reading...
 data.aws_subnets.default: Read complete after 0s [id=us-east-2]
@@ -460,7 +502,7 @@ Is `terraform plan` output ko step-by-step aur line-by-line samajhein:
 
 
 
-Yeh plan humein dikhata hai ke Terraform kya karne ka irada rakhta hai. Is case mein hum sirf ek single resource bana rahe hain, aur kyunke yeh hamari pehli run hai, hum kisi mojooda resource ko tabdeel ya tabah (destroy) nahi kar rahe. Kyunke plan mein koi error nahi hai aur yeh bilkul hamari marzi ki configuration dikha raha hai, hum aage badh kar isay apply kar sakte hain.
+Yeh plan humein dikhata hai ke Terraform kya karne ka irada rakhta hai. Is case mein hum sirf ek single resource bana rahe hain, aur kyunke yeh hamari pehli run hai, hum kisi mojooda resource ko tabdeel ya tabah (destroy) nahi kar rahe. Kyunke plan mein koi error nahi hai aur yeh bilkul hamari marzi ki configuration dikha raha hai, hum aage badh kar isay apply kar sakte hain **`terraform apply`**.
 
 **Listing 2.6 Terraform Apply with the CLI**
 
@@ -559,7 +601,6 @@ resource "aws_instance" "hello_world" {
   subnet_id     = data.aws_subnets.default.ids[0]
   instance_type = "t3.micro"
 }
-
 ```
 
 * Yeh `lookups.tf` se nikali gayi AMI aur Subnet ID ko jor kar `t3.micro` virtual machine banata hai.

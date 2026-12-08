@@ -1,5 +1,0 @@
-resource "aws_instance" "hello_world" {
-  ami           = data.aws_ami.ubuntu.id
-  subnet_id     = data.aws_subnet_ids.main.ids[0]
-  instance_type = var.instance_type
-}

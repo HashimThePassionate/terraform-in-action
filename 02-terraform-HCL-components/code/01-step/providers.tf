@@ -1,14 +1,18 @@
 terraform { #A
   required_providers { #B
     aws = { #C
-      source  = "hashicorp/aws" #D
-      version = "~> 4.0" #E
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
     }
   }
+}
+
+provider "aws" { #D
+  region = "us-east-1" #E
 }
 
 #A Terraform Settings Block defines workspace settings.
 #B This subblock tells Terraform which providers to install.
 #C This project uses the AWS Provider.
-#D The AWS provider comes from the public registry and the Hashicorp vendor.
-#E We want the latest in the version 4 line.
+#D Provider blocks are used to configure providers.
+#E This is typically set as a variable, not hard coded.

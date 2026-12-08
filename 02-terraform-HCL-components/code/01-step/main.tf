@@ -1,4 +1,3 @@
-
 resource "aws_instance" "hello_world" { #A
   ami           = data.aws_ami.ubuntu.id
   subnet_id     = data.aws_subnets.default.ids[0]

@@ -1,6 +1,0 @@
-aws_instance.hello_world: Creating...
-aws_instance.hello_world: Still creating... [10s elapsed]
-aws_instance.hello_world: Creation complete after 12s [id=i-01792587739c8e453]
-
-Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
-

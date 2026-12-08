@@ -1,7 +1,0 @@
-terraform {
-  experiments = [
-    module_variable_optional_attrs #A
-  ]
-}
-
-#A This experiment is no longer active.
