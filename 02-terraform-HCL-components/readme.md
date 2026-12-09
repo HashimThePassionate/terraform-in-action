@@ -2347,6 +2347,14 @@ Is code ki har ek line ko detail se samajhein:
 
 `replace_triggered_by` Terraform language mein shamil hone wale naye features mein se ek hai. Pehle kayi providers aise resources pesh karte thay jin mein isi maqsad ke liye provider-specific arguments hote thay: masalan **`random` provider** mein **`keepers`** argument hota hai, aur **`null` provider** mein **`triggers`** argument hota hai (in dono providers par hum Chapter 8 mein baat karein ge). Yeh is baat ki ek behtareen misal hai ke jo functionality pehle sirf makhsoos providers mein mojood thi, woh baad mein khud Terraform language ka hissa ban gayi taake har resource usay istemal kar sake.
 
+| Rule | Kab Kaam Aata Hai? | Kya Karta Hai? |
+| --- | --- | --- |
+| `create_before_destroy = true` | Jab resource **replace** ho raha ho | Naya pehle banata hai, purana baad mein delete karta hai |
+| `prevent_destroy = true` | Jab resource **delete** ho raha ho | Destroy/replace ko block kar ke error deta hai |
+| `ignore_changes = [ami]` | Jab `ami` attribute badle | Sirf `ami` ki change ko ignore karta hai |
+| `ignore_changes = all` | Jab kisi bhi attribute mein change aaye | Poore resource ke attributes par updates ignore karta hai |
+| `replace_triggered_by = [...]` | Jab doosra referenced resource badle | Is resource ko bhi replace karne ka trigger chalata hai |
+
 ## 2.7.3 Explicit Dependencies
 
 Ab tak hum ne dekha hai ke Terraform mukhtalif blocks ke darmiyan dependencies ka naqsha khud-ba-khud bana leta hai jab un ke attributes aur arguments aapas mein jude hon. Inhein **implicit dependency links** kehte hain—kyunke Terraform khud un attributes aur arguments ki buniyad par un ka andaza (infer) lagata hai.
@@ -2361,9 +2369,7 @@ resource "aws_internet_gateway" "main" { #A
 }
 
 resource "aws_nat_gateway" "example" {
-  subnet_id = aws_subnet.example.id
-
- #B
+  subnet_id = aws_subnet.example.id #B
 
   depends_on = [ #C
     aws_internet_gateway.main #D
