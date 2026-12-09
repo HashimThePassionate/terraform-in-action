@@ -2553,7 +2553,7 @@ Jis tarah resources ke liye `resource` block hota hai, bilkul usi tarah modules 
 * **`source` (Lazmi / Required Argument):** Yeh Terraform ko batata hai ke yeh module kahan se utha kar lana hai, aur isay likhna lazmi hota hai. `source` ki value teen mukhtalif jagahon ka pata ho sakti hai:
 1. **Hosted Registry URL:** Kisi public ya private Terraform Registry (jaise Terraform Public Registry) mein rakhe gaye module ka address (masalan `"tedivm/dev-vpn/aws"`).
 2. **Local Filesystem Path:** Aap ke apne computer ke folder mein rakhe gaye module ka rasta (masalan `"./modules/network"`).
-3. **Git Repository Reference:** Kisi local ya remote Git repository (jaise GitHub ya GitLab) ka link (masalan `"git::[https://github.com/example/vpc-module.git?ref=v1.0.0](https://github.com/example/vpc-module.git?ref=v1.0.0)"`).
+3. **Git Repository Reference:** Kisi local ya remote Git repository (jaise GitHub ya GitLab) ka link (masalan "`git::https://github.com/example/vpc-module.git?ref=v1.0.0`").
 
 
 * **`version`:** Yeh Terraform ko batata hai ke is module ke kaunse versions istemal karne ki ijazat hai. Yeh argument sirf tab istemal hota hai jab `source` kisi **registry** ki taraf ishara kar raha ho (local folders ya raw Git links par `version` kaam nahi karta). Is ki madad se developer apne module ko ek makhsoos version range mein lock kar sakta hai. Is ka faida yeh hai ke developer khud control kar sakta hai ke us ka module kab update ho, taake kisi naye update mein aane wali tabdeeliyan achanak us ke chalte hue system ko tod (break) na dein.
