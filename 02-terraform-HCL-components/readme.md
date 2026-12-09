@@ -664,8 +664,8 @@ terraform destroy
 # Local stack Terraform
 lstk terraform init
 lstk terraform plan
-lstk terraform apply
-lstk terraform destroy
+lstk terraform apply -auto-approve
+lstk terraform destroy -auto-approve
 ```
 
 * `aws configure`: Apne AWS account ki Access Key, Secret Key, aur region set karne ke liye.
