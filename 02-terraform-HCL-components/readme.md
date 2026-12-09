@@ -2194,8 +2194,7 @@ In dono aur is tarah ki beshumar doosri misalon mein `create_before_destroy` err
 
 Lekin kuch auqat aise hote hain jab yeh default behavior pasandida nahi hota—khaas taur par **high-availability environments** mein jahan kisi resource ka chand lamhon ke liye bhi band hona (downtime) bada masla khada kar sakta hai. `create_before_destroy` argument developers ko yeh taqat deta hai ke woh is default behavior ko badal dein aur purane resources ko destroy karne se pehle naye resources bana kar tayyar kar lein.
 
-**Listing 2.27 `create_before_destroy` Example** *(Kitab ke print layout mein is ka code Listing 2.28 ke neeche chala gaya tha, jo yahan as-it-is dikhaya ja raha hai)*
-
+**Listing 2.27 `create_before_destroy` 
 ```hcl
 resource "aws_instance" "hello_world" {
   ami           = data.aws_ami.ubuntu.id
@@ -2228,8 +2227,7 @@ Lekin is argument ko **bohot hi kam (exceedingly rarely)** istemal karna chahiye
 * **Temporary Environments Mein Rukawat:** Yeh destroy plans ko kamyab hone se rok deta hai, jis ki wajah se Terraform ke zariye aarzi (temporary) development ya testing environments bana kar kaam khatam hone par unhein delete karna mushkil ho jata hai.
 * **Resource Block Delete Karne Par Asar Khatam:** Kisi resource ko destroy karne ka sab se aam tareeqa code se us ka `resource` block delete karna hota hai—lekin jab aap code se woh block hi hata dete hain, toh us ke saath likhi `prevent_destroy = true` ki setting bhi khatam ho jati hai! Kyunke block hatne se us ke arguments bhi hat jate hain, is liye Terraform isay ab `prevent_destroy` laga hua nahi samajhta aur resource ko destroy kar deta hai.
 
-**Listing 2.28 `prevent_destroy` Example** *(Kitab ke print layout mein is ka code Listing 2.29 ke neeche chala gaya tha, jo yahan as-it-is dikhaya ja raha hai)*
-
+**Listing 2.28 `prevent_destroy` 
 ```hcl
 resource "aws_instance" "hello_world" {
   ami           = data.aws_ami.ubuntu.id
@@ -2261,8 +2259,7 @@ Amli zindagi (practice) mein shayad yeh **sab se zyada istemal hone wala `lifecy
 * **Be-Wajah Replacement Se Bachao:** Kuch attributes tabdeel hone par update hone ke bajaye poore resource ko replace karne par majboor karte hain (jaise EC2 instance ki AMI badalna), jo hum nahi chahte.
 * **Bahari Systems (EKS / ECS) Ke Tags:** Kayi external orchestration systems—jaise **AWS Elastic Kubernetes Service (EKS)** ya **Elastic Container Service (ECS)**—khud-ba-khud cloud resources par tags lagate aur hatate rehte hain. `ignore_changes = [tags]` laga kar hum Terraform ko un bahari tabdeeliyon ko nazar-andaz karne ka kehte hain taake be-wajah errors aur updates se bacha ja sake.
 
-**Listing 2.29 Ignoring Changes for a Specific Attribute** *(Kitab ke print layout mein is ka code Listing 2.30 ke neeche chala gaya tha, jo yahan as-it-is dikhaya ja raha hai)*
-
+**Listing 2.29 Ignoring Changes for a Specific Attribute** 
 ```hcl
 resource "aws_instance" "hello_world" {
   ami           = data.aws_ami.ubuntu.id
@@ -2286,8 +2283,7 @@ Is code ki har ek line ko detail se samajhein:
 **`all` Keyword Ka Istemal:**
 Yeh argument ek khaas value **`all`** bhi le sakta hai, jo Terraform ko batata hai ke is resource mein kisi bhi qism ki tabdeeli ko ignore kar de. Is ka matlab hai ke Terraform resource ko sirf ek baar launch karega aur phir kabhi usay update ya tabdeel nahi karega. Terraform phir bhi us resource ki values padhta rahega taake doosre blocks ke liye attributes tayyar kar sake, lekin launch hone ke baad woh resource bunyadi taur par **read-only** ban jata hai.
 
-**Listing 2.30 Ignoring All Changes Example** *(Kitab ke print layout mein is ka code Listing 2.31 ke neeche chala gaya tha, jo yahan as-it-is dikhaya ja raha hai)*
-
+**Listing 2.30 Ignoring All Changes Example** 
 ```hcl
 resource "aws_instance" "hello_world" {
   ami           = data.aws_ami.ubuntu.id
@@ -2318,8 +2314,7 @@ Is code ki har ek line ko detail se samajhein:
 **Real-World Misal (`instance_type` Badalne Par):**
 Hamari Hello World misal mein hum ne `instance_type` ko ek variable ke taur par rakha tha. Jab kisi `aws_instance` ki `instance_type` (masalan `t3.micro` se `t3.small`) tabdeel ki jati hai, toh AWS default taur par usay **update in-place** karta hai—yani mojooda machine ko band (shut down) karta hai, us ka hardware size badalta hai, aur phir usi purani machine ko dobara on kar deta hai. Lekin agar hum chahein ke `instance_type` tabdeel hone par purani machine ko update karne ke bajaye bilkul nayi machine banayi jaye (replace), toh hum `replace_triggered_by` field ka istemal kar sakte hain.
 
-**Listing 2.31 Triggering a Replacement** *(Kitab ki chapai mein is listing ka code block PDF shift ki wajah se reh gaya tha—neeche mukammal aur durust HCL code diya ja raha hai)*
-
+**Listing 2.31 Triggering a Replacement** 
 ```hcl
 resource "null_resource" "instance_type_tracker" { #A
   triggers = {
