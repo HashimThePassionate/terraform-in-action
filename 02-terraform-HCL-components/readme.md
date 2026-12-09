@@ -832,7 +832,7 @@ Naya project shuru karte waqt aam taur par sab se pehle `terraform` aur `provide
 
 ## 2.2.2 Labels and Subtypes
 
-Jab aap kisi block ka ek instance banate hain, toh aap ko usay pukarne (refer karne) ka ek tareeqa chahiye hota hai. Yeh is liye zaroori hai kyunke ek block ke attributes ya outputs ko doosre blocks ke arguments mein istemal kiya jata hai. Misal ke taur par, agar aap Section 2.1 ki tarah ek `data` block se AMI dhoondh rahe hain, toh aap ko us `data` block ka naam pata hona chahiye taake aap us ki AMI value ko agle `resource` block mein pass kar sakein. Isi wajah se har block ki pehchan (identity) **unique (munfarid)** hona lazmi hai, taake Terraform ko bilkul theek pata ho ke kis block ki baat ho rahi hai.
+Jab aap kisi block ka ek instance banate hain, toh aap ko usay pukarne (refer karne) ka ek tareeqa chahiye hota hai. Yeh is liye zaroori hai kyunke ek block ke attributes ya outputs ko doosre blocks ke arguments mein istemal kiya jata hai. Misal ke taur par, agar aap **Section 2.1** ki tarah ek `data` block se AMI dhoondh rahe hain, toh aap ko us `data` block ka naam pata hona chahiye taake aap us ki AMI value ko agle `resource` block mein pass kar sakein. Isi wajah se har block ki pehchan (identity) **unique (munfarid)** hona lazmi hai, taake Terraform ko bilkul theek pata ho ke kis block ki baat ho rahi hai.
 
 Terraform ke mukhtalif blocks apne labels define karne ke liye mukhtalif tareeqay istemal karte hain. Blocks ke darmiyan sab se bada farq un ke labels se hi shuru hota hai—mukhtalif block types labels ke saath mukhtalif sulook karte hain. Block labels ke liye teen bunyadi hikmat-e-amliyan (strategies) istemal hoti hain:
 
