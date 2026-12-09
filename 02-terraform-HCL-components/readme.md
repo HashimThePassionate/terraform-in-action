@@ -561,15 +561,6 @@ provider "aws" {
 * `required_version = ">= 1.5.0"`: Modern standard ke mutabiq Terraform CLI ka kam az kam version lock karta hai.
 * `default_tags`: Yeh AWS provider ki modern sahulat hai jo is provider se banne wale har resource par khud-ba-khud `"CreatedBy" = "terraform"` tag laga deti hai (bilkul waisa hi jaisa Listing 2.5 ke output mein dikha tha).
 
-
-| Code ka Hissa | Kis Ki Taraf Se Hai? | Tafseel (Why & How) |
-| --- | --- | --- |
-| `required_version` | **Terraform Built-in Argument** | Terraform CLI ka apna version check karne ke liye fix argument. |
-| `default_tags` | **AWS Provider Sub-block** | Yeh AWS provider ka apna feature sub-block hai (har cloud provider mein yeh same naam se nahi hota). |
-| `tags` | **AWS Provider Argument** | `default_tags` ke andar tags ka map pass karne ke liye AWS plugin ka argument. |
-| `CreatedBy = "terraform"` | **User-Defined Key & Value** | Yeh key (`CreatedBy`) aur value (`"terraform"`) aapne khud apni marzi se likhi hai; aap yahan `Environment = "Dev"` ya `Owner = "Hashim"` bhi likh sakte hain. |
-
-
 #### 2. File Path: `terraform_aws_modules/lookups.tf`
 
 ```hcl
@@ -625,31 +616,6 @@ output "aws_instance_arn" {
 
 * Yeh block machine banne ke baad us ka Amazon Resource Name (`arn`) terminal par dikhata hai (jaisa Listing 2.5 ke `Changes to Outputs` mein nazar aaya tha).
 
-
-* **`output`:** Yeh Terraform ka built-in top-level block keyword hai jo batata hai ke hum kisi resource ki koi value bahar expose (print/return) karna chahte hain.
-* **`"aws_instance_arn"`:** Yeh aapka diya hua **local label (output ka naam)** hai. Jab aap `terraform apply` chalayenge to terminal par isi naam ke samne value print hogi, aur aap `terraform output aws_instance_arn` command chala kar bhi sirf isi ki value dekh sakte hain.
-* **`description`:** Yeh `output` block ka optional argument hai jo insani samajh (documentation) ke liye likha jata hai taake aap ya aapki team ko pata rahe ke yeh output kya return kar raha hai.
-* **`"ARN of the launched EC2 instance"`:** Yeh aapki apni likhi hui text string hai.
-* **`value`:** Yeh `output` block ka sab se zaroori (required) argument hai jo tay karta hai ke asal mein kaun si maloomat dikhani hai.
-* **`aws_instance.hello_world.arn`:** Yeh ek **reference expression** hai jo pichle step mein banaye gaye EC2 server se uska ARN utha kar laata hai:
-* `aws_instance` = Resource ka type (AWS provider ki taraf se).
-* `hello_world` = Aapka diya hua resource ka local naam.
-* `.arn` = **Amazon Resource Name (ARN)** — yeh AWS ka ek unique global identifier hota hai jo AWS cloud ke andar har resource ki mukammal pehchan banata hai (maslan IAM policies mein permission dene ke liye ARN istemal hota hai).
-
-
-| Code ka Hissa | Kis Ki Taraf Se Hai? | Tafseel (Why & How) |
-| --- | --- | --- |
-| `output` | **Terraform Built-in Block Keyword** | Terraform HCL ka fix keyword jo kisi value ko CLI, state file, ya parent module mein expose karne ke liye use hota hai. |
-| `description` | **Terraform Built-in Argument** | `output` block ke andar documentation likhne ke liye Terraform ka fix optional argument. |
-| `value` | **Terraform Built-in Argument** | `output` block ke andar return expression dene ke liye Terraform ka fix required argument. |
-| `<TYPE>.<NAME>.<ATTR>` | **Terraform Reference Syntax** | Terraform ka expression rule jis ke zariye ek resource ka attribute doosri jagah parha jata hai (`aws_instance.hello_world.arn`). |
-| `"aws_instance_arn"` | **User-Defined Local Label** | Yeh naam aapne khud rakha hai. Aap iski jagah `"server_arn"` ya `"my_ec2_arn"` bhi likh sakte hain. |
-| `"ARN of the launched EC2 instance"` | **User-Defined String** | Yeh wazahat aapne apni marzi ke alfaz mein likhi hai. |
-| `aws_instance` | **AWS Provider Resource Type** | HashiCorp ke AWS plugin ka define kiya hua resource type. |
-| `hello_world` | **User-Defined Resource Label** | Yeh wahi local naam hai jo aapne `resource "aws_instance" "hello_world"` banate waqt khud rakha tha. |
-| `arn` (in `.arn`) | **AWS Provider Exported Attribute** | Server create hone ke baad AWS jo unique **Amazon Resource Name** banata hai, AWS provider usay `.arn` attribute ke naam se export karta hai. |
-
-
 #### Project Ko Run Aur Clean Up Karne Ka Tareeqa
 
 Apne terminal mein `terraform_aws_modules/` directory ke andar ja kar yeh commands tarteeb se chalayein:
@@ -660,12 +626,6 @@ terraform init
 terraform plan -out=plan.tfplan
 terraform apply "plan.tfplan"
 terraform destroy
-
-# Local stack Terraform
-lstk terraform init
-lstk terraform plan
-lstk terraform apply -auto-approve
-lstk terraform destroy -auto-approve
 ```
 
 * `aws configure`: Apne AWS account ki Access Key, Secret Key, aur region set karne ke liye.
@@ -780,23 +740,6 @@ Is asli misal ki har line ko samajhein:
 
 Yeh ek real-world misal hai jis mein upar bataye gaye saare hissay shamil hain. Yahan do mukhtalif blocks hain: ek `data` block aur ek `resource` block. Dono ke paas do labels hain—pehla Terraform ko block ki subtype batata hai aur doosra usay ek unique pehchan deta hai. `data.aws_subnets.main` block ke andar `filter` qism ka ek subblock hai jis mein arguments likhe hain. Jabke `resource.aws_instance.hello_world` block mein sirf arguments hain, jahan `subnet_id` parameter apni value `data.aws_subnets.main.ids` attribute se hasil kar raha hai.
 
-| Code ka Hissa | Kis Ki Taraf Se Hai? | Tafseel (Why & How) |
-| --- | --- | --- |
-| `data` | **Terraform Built-in Block Keyword** | Existing cloud data ko read karne ke liye Terraform HCL ka fix keyword. |
-| `resource` | **Terraform Built-in Block Keyword** | Naya cloud resource create aur manage karne ke liye Terraform HCL ka fix keyword. |
-| `data.<TYPE>.<NAME>.<ATTR>` | **Terraform Reference Syntax** | Ek block ke attribute ko doosre block mein istemal karne ka Terraform expression rule. |
-| `[...]` aur `[0]` | **Terraform HCL List & Index Syntax** | List banane (`["..."]`) aur uska pehla item (`[0]`) nikalne ka Terraform language syntax. |
-| `#` (Comments) | **Terraform HCL Comment Syntax** | Code mein wazahat likhne ke liye Terraform ka single-line comment symbol (execution mein ignore hota hai). |
-| `"aws_subnets"` | **AWS Provider Data Source Type** | HashiCorp ke AWS plugin ka defined data source type (Terraform core ka apna keyword nahi). |
-| `"aws_instance"` | **AWS Provider Resource Type** | HashiCorp ke AWS plugin ka defined resource type jo EC2 instance banata hai. |
-| `filter` | **AWS Provider Sub-block** | `aws_subnets` data source ke schema mein define kiya gaya repeatable filter sub-block. |
-| `name` aur `values` (inside `filter`) | **AWS Provider Arguments** | `filter` sub-block ke andar required arguments jo AWS provider ne define kiye hain. |
-| `ami` aur `subnet_id` | **AWS Provider Arguments** | `aws_instance` resource ke andar server ki configuration ke liye AWS provider ke arguments. |
-| `.ids` (in `.ids[0]`) | **AWS Provider Exported Attribute** | `aws_subnets` data source jo subnet IDs ki list wapas karta hai, us attribute ka naam AWS provider ne `ids` rakha hai. |
-| `"vpc-id"` | **AWS EC2 API Filter Name** | Yeh woh exact filter key hai jo Amazon VPC/EC2 API (`DescribeSubnets`) samajhti hai. |
-| `"vpc-9ba9b5c6db85a9918"` aur `"ami-0eeb7197a00865f8a"` | **AWS Resource Identifiers (Values)** | Yeh AWS cloud par maujood asli VPC aur AMI ke unique IDs hain. |
-| `"main"` aur `"hello_world"` | **User-Defined Local Labels** | Yeh dono labels aapne khud rakhe hain; aap inhein apni marzi se change kar sakte hain (bas reference mein wahi naam likhna hoga). |
-
 ## 2.2.1 Block Types
 
 Block mein sab se ahem cheez **block type** hoti hai, kyunke yahi block ka maqsad tay karti hai aur batati hai ke baqi andar likhi cheezon ka kya matlab lena hai.
@@ -819,20 +762,12 @@ Is kitab ke likhe jane ke waqt, Terraform HCL mein kul **12 mukhtalif block type
 * **`removed`:** Yeh logon ko ijazat deta hai ke woh kisi item ko Terraform ki state se hata dein, bina is ke ke woh item asli cloud mein tabah (destroy) ho jaye.
 * **`check`:** Yeh deploy kiye gaye infrastructure ki sehat aur durustagi ko check (validate) karne ke liye istemal hota hai.
 * **`output`:** Yeh kisi module ke andar ki maloomat ko bahar doosre modules ya workspaces ke saath share karne ka zariya hai.
-* **`ephemeral`:** Yeh aarzee (temporary) secrets ya short-lived data (jaise passwords ya tokens) ko run ke dauran istemal karne ke liye hota hai taake woh state ya plan files mein save na hon.
-* **`action`:** Yeh provider ke zariye aise kaam (operations) chalata hai jo CRUD resources nahi hotay—jaise Lambda function invoke karna ya cache clear karna—aur ise CLI (`-invoke`) ya `action_trigger` se chala sakte hain.
-* **`list`:** Yeh `.tfquery.hcl` files mein istemal hota hai taake mojooda cloud resources ko dhoondha (search) ja sake aur zaroorat parne par unhein import kiya ja sake.
-* **`run`:** Yeh `.tftest.hcl` test files mein istemal hota hai taake `terraform test` ke dauran sequential steps (`plan` ya `apply`) aur `assert` checks chala kar module ya configuration ko test kiya ja sake.
-* **`lifecycle` (nested block):** Yeh kisi `resource` ya `ephemeral` block ke andar lagaya jata hai taake create, replace, delete, ya drift/validation behavior ko bariki se control kiya ja sake.
-* **`provisioner` (nested block):** Yeh kisi `resource` block ke andar creation ya destruction ke waqt custom commands ya scripts chalane ka aakhri/fallback tareeqa hota hai (jab native resource ya `action` kaafi na ho).
-* **`dynamic` (nested block):** Yeh kisi collection (list ya map) par loop chala kar andarooni (nested) blocks khud-ba-khud generate karne ke liye istemal hota hai taake code repeat na ho.
-* **`validation` (nested block):** Yeh `variable` block ke andar likha jata hai taake input value ke liye custom rules/conditions check ki ja sakein.
 
 Naya project shuru karte waqt aam taur par sab se pehle `terraform` aur `provider` blocks set kiye jate hain—yeh bunyadi taur par Terraform ko batate hain ke aap kin vendors (providers) ke saath kaam karne ja rahe hain aur project ki bunyadi settings kya hain. Is ke baad **`resource` blocks** Terraform ka sab se ahem hissa hain, kyunke yahi woh blocks hain jo haqeeqat mein aap ka infrastructure banate aur update karte hain. Baqi tamaam 11 blocks darasal `resource` blocks ki madad karne ke liye kaam karte hain—ya toh woh infrastructure banane ke liye zaroori configuration values faraham karte hain, ya phir `resource` blocks ko reusable hisson mein munazzam (organize) karte hain.
 
 ## 2.2.2 Labels and Subtypes
 
-Jab aap kisi block ka ek instance banate hain, toh aap ko usay pukarne (refer karne) ka ek tareeqa chahiye hota hai. Yeh is liye zaroori hai kyunke ek block ke attributes ya outputs ko doosre blocks ke arguments mein istemal kiya jata hai. Misal ke taur par, agar aap **Section 2.1** ki tarah ek `data` block se AMI dhoondh rahe hain, toh aap ko us `data` block ka naam pata hona chahiye taake aap us ki AMI value ko agle `resource` block mein pass kar sakein. Isi wajah se har block ki pehchan (identity) **unique (munfarid)** hona lazmi hai, taake Terraform ko bilkul theek pata ho ke kis block ki baat ho rahi hai.
+Jab aap kisi block ka ek instance banate hain, toh aap ko usay pukarne (refer karne) ka ek tareeqa chahiye hota hai. Yeh is liye zaroori hai kyunke ek block ke attributes ya outputs ko doosre blocks ke arguments mein istemal kiya jata hai. Misal ke taur par, agar aap Section 2.1 ki tarah ek `data` block se AMI dhoondh rahe hain, toh aap ko us `data` block ka naam pata hona chahiye taake aap us ki AMI value ko agle `resource` block mein pass kar sakein. Isi wajah se har block ki pehchan (identity) **unique (munfarid)** hona lazmi hai, taake Terraform ko bilkul theek pata ho ke kis block ki baat ho rahi hai.
 
 Terraform ke mukhtalif blocks apne labels define karne ke liye mukhtalif tareeqay istemal karte hain. Blocks ke darmiyan sab se bada farq un ke labels se hi shuru hota hai—mukhtalif block types labels ke saath mukhtalif sulook karte hain. Block labels ke liye teen bunyadi hikmat-e-amliyan (strategies) istemal hoti hain:
 
@@ -1298,10 +1233,10 @@ Ab in dono blocks ke farq aur khoobiyon ko samajhein:
 * **`backend` Block:** Yeh woh standard block hai jo Terraform mein barso se istemal ho raha hai. Yeh mukhtalif cloud storage systems ko support karta hai: masalan **S3** (AWS ke liye), **GCS** (Google Cloud Storage ke liye), **AzureRM** (Microsoft Azure ke liye), aur **Consul** waghera. Is ke ilawa is ke paas ek aisa backend bhi hai jisay HashiCorp **"enhanced" backend** kehta hai, jis ka naam **`remote`** hai. Yeh `remote` backend sirf state file mehfooz karne ke ilawa izafi sahuliyat (jaise Terraform ke commands ko remote server par chalana) bhi faraham karta hai. Hum Chapter 6 mein jab State par gehrai se baat karein ge toh isay mazeed dekhein ge.
 * **`cloud` Block:** Jo log **Terraform Cloud** (HCP Terraform) istemal karte hain, un ke liye ek khaas configuration mojood hai jisay `cloud` kaha jata hai. Yeh block `backend` block ki jagah (instead of `backend`) istemal hota hai, aur filhal sirf Terraform Cloud product ke saath hi kaam karta hai. `cloud` ek naya block hai jo khaas taur par Terraform Cloud aur self-hosted **Terraform Enterprise** instances ko support karne ke liye banaya gaya hai. Mojooda waqt mein yeh block sirf Terraform Cloud ke sarifeen (customers) hi istemal kar sakte hain, lekin mumkin hai ke mustaqbil mein doosre platforms bhi isay apna lein.
 
-Har backend ke apne makhsoos arguments aur configuration shartein hoti hain. Is liye aap jo bhi backend istemal karein, us ki official documentation zaroor padhein.
+Har backend ke apne makhsoos arguments aur configuration shartein hoti hain. Is liye aap jo bhi backend istemal karein, us ki official documentation (`[https://mng.bz/6egy](https://mng.bz/6egy)`) zaroor padhein.
 
 **Ek Ahem Architectural Nuqta (Providers vs. Backends):**
-Providers ke bar-aks (jo alag plugins hote hain aur jinhein koi bhi developer bana kar registry par daal sakta hai), **backends seedha Terraform ke apne program (binary) ke andar hardcoded hote hain**. Is ka matlab hai ke aap direct apna koi naya backend plugin nahi likh sakte. Taham, Terraform mein ek **`http` backend** mojood hai jis ki madad se developers ek saada **REST API** (jaise `GET`, `POST`, `DELETE`, `LOCK`, `UNLOCK` endpoints) bana kar apna khud ka custom state storage backend tayyar kar sakte hain. Agarchay ek aam Terraform user ko kabhi bhi apna custom backend banane ki zaroorat pesh nahi aati.
+Providers ke bar-aks (jo alag plugins hote hain aur jinhein koi bhi developer bana kar registry par daal sakta hai), **backends seedha Terraform ke apne program (binary) ke andar hardcoded hote hain**. Is ka matlab hai ke aap direct apna koi naya backend plugin nahi likh sakte. Taham, Terraform mein ek **`http` backend** (`[https://mng.bz/1X7Z](https://mng.bz/1X7Z)`) mojood hai jis ki madad se developers ek saada **REST API** (jaise `GET`, `POST`, `DELETE`, `LOCK`, `UNLOCK` endpoints) bana kar apna khud ka custom state storage backend tayyar kar sakte hain. Agarchay ek aam Terraform user ko kabhi bhi apna custom backend banane ki zaroorat pesh nahi aati.
 
 ## 2.3.2 Experiments
 
