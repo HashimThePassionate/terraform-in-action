@@ -780,6 +780,23 @@ Is asli misal ki har line ko samajhein:
 
 Yeh ek real-world misal hai jis mein upar bataye gaye saare hissay shamil hain. Yahan do mukhtalif blocks hain: ek `data` block aur ek `resource` block. Dono ke paas do labels hain—pehla Terraform ko block ki subtype batata hai aur doosra usay ek unique pehchan deta hai. `data.aws_subnets.main` block ke andar `filter` qism ka ek subblock hai jis mein arguments likhe hain. Jabke `resource.aws_instance.hello_world` block mein sirf arguments hain, jahan `subnet_id` parameter apni value `data.aws_subnets.main.ids` attribute se hasil kar raha hai.
 
+| Code ka Hissa | Kis Ki Taraf Se Hai? | Tafseel (Why & How) |
+| --- | --- | --- |
+| `data` | **Terraform Built-in Block Keyword** | Existing cloud data ko read karne ke liye Terraform HCL ka fix keyword. |
+| `resource` | **Terraform Built-in Block Keyword** | Naya cloud resource create aur manage karne ke liye Terraform HCL ka fix keyword. |
+| `data.<TYPE>.<NAME>.<ATTR>` | **Terraform Reference Syntax** | Ek block ke attribute ko doosre block mein istemal karne ka Terraform expression rule. |
+| `[...]` aur `[0]` | **Terraform HCL List & Index Syntax** | List banane (`["..."]`) aur uska pehla item (`[0]`) nikalne ka Terraform language syntax. |
+| `#` (Comments) | **Terraform HCL Comment Syntax** | Code mein wazahat likhne ke liye Terraform ka single-line comment symbol (execution mein ignore hota hai). |
+| `"aws_subnets"` | **AWS Provider Data Source Type** | HashiCorp ke AWS plugin ka defined data source type (Terraform core ka apna keyword nahi). |
+| `"aws_instance"` | **AWS Provider Resource Type** | HashiCorp ke AWS plugin ka defined resource type jo EC2 instance banata hai. |
+| `filter` | **AWS Provider Sub-block** | `aws_subnets` data source ke schema mein define kiya gaya repeatable filter sub-block. |
+| `name` aur `values` (inside `filter`) | **AWS Provider Arguments** | `filter` sub-block ke andar required arguments jo AWS provider ne define kiye hain. |
+| `ami` aur `subnet_id` | **AWS Provider Arguments** | `aws_instance` resource ke andar server ki configuration ke liye AWS provider ke arguments. |
+| `.ids` (in `.ids[0]`) | **AWS Provider Exported Attribute** | `aws_subnets` data source jo subnet IDs ki list wapas karta hai, us attribute ka naam AWS provider ne `ids` rakha hai. |
+| `"vpc-id"` | **AWS EC2 API Filter Name** | Yeh woh exact filter key hai jo Amazon VPC/EC2 API (`DescribeSubnets`) samajhti hai. |
+| `"vpc-9ba9b5c6db85a9918"` aur `"ami-0eeb7197a00865f8a"` | **AWS Resource Identifiers (Values)** | Yeh AWS cloud par maujood asli VPC aur AMI ke unique IDs hain. |
+| `"main"` aur `"hello_world"` | **User-Defined Local Labels** | Yeh dono labels aapne khud rakhe hain; aap inhein apni marzi se change kar sakte hain (bas reference mein wahi naam likhna hoga). |
+
 ## 2.2.1 Block Types
 
 Block mein sab se ahem cheez **block type** hoti hai, kyunke yahi block ka maqsad tay karti hai aur batati hai ke baqi andar likhi cheezon ka kya matlab lena hai.
@@ -802,6 +819,14 @@ Is kitab ke likhe jane ke waqt, Terraform HCL mein kul **12 mukhtalif block type
 * **`removed`:** Yeh logon ko ijazat deta hai ke woh kisi item ko Terraform ki state se hata dein, bina is ke ke woh item asli cloud mein tabah (destroy) ho jaye.
 * **`check`:** Yeh deploy kiye gaye infrastructure ki sehat aur durustagi ko check (validate) karne ke liye istemal hota hai.
 * **`output`:** Yeh kisi module ke andar ki maloomat ko bahar doosre modules ya workspaces ke saath share karne ka zariya hai.
+* **`ephemeral`:** Yeh aarzee (temporary) secrets ya short-lived data (jaise passwords ya tokens) ko run ke dauran istemal karne ke liye hota hai taake woh state ya plan files mein save na hon.
+* **`action`:** Yeh provider ke zariye aise kaam (operations) chalata hai jo CRUD resources nahi hotay—jaise Lambda function invoke karna ya cache clear karna—aur ise CLI (`-invoke`) ya `action_trigger` se chala sakte hain.
+* **`list`:** Yeh `.tfquery.hcl` files mein istemal hota hai taake mojooda cloud resources ko dhoondha (search) ja sake aur zaroorat parne par unhein import kiya ja sake.
+* **`run`:** Yeh `.tftest.hcl` test files mein istemal hota hai taake `terraform test` ke dauran sequential steps (`plan` ya `apply`) aur `assert` checks chala kar module ya configuration ko test kiya ja sake.
+* **`lifecycle` (nested block):** Yeh kisi `resource` ya `ephemeral` block ke andar lagaya jata hai taake create, replace, delete, ya drift/validation behavior ko bariki se control kiya ja sake.
+* **`provisioner` (nested block):** Yeh kisi `resource` block ke andar creation ya destruction ke waqt custom commands ya scripts chalane ka aakhri/fallback tareeqa hota hai (jab native resource ya `action` kaafi na ho).
+* **`dynamic` (nested block):** Yeh kisi collection (list ya map) par loop chala kar andarooni (nested) blocks khud-ba-khud generate karne ke liye istemal hota hai taake code repeat na ho.
+* **`validation` (nested block):** Yeh `variable` block ke andar likha jata hai taake input value ke liye custom rules/conditions check ki ja sakein.
 
 Naya project shuru karte waqt aam taur par sab se pehle `terraform` aur `provider` blocks set kiye jate hain—yeh bunyadi taur par Terraform ko batate hain ke aap kin vendors (providers) ke saath kaam karne ja rahe hain aur project ki bunyadi settings kya hain. Is ke baad **`resource` blocks** Terraform ka sab se ahem hissa hain, kyunke yahi woh blocks hain jo haqeeqat mein aap ka infrastructure banate aur update karte hain. Baqi tamaam 11 blocks darasal `resource` blocks ki madad karne ke liye kaam karte hain—ya toh woh infrastructure banane ke liye zaroori configuration values faraham karte hain, ya phir `resource` blocks ko reusable hisson mein munazzam (organize) karte hain.
 
