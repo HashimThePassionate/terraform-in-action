@@ -561,6 +561,15 @@ provider "aws" {
 * `required_version = ">= 1.5.0"`: Modern standard ke mutabiq Terraform CLI ka kam az kam version lock karta hai.
 * `default_tags`: Yeh AWS provider ki modern sahulat hai jo is provider se banne wale har resource par khud-ba-khud `"CreatedBy" = "terraform"` tag laga deti hai (bilkul waisa hi jaisa Listing 2.5 ke output mein dikha tha).
 
+
+| Code ka Hissa | Kis Ki Taraf Se Hai? | Tafseel (Why & How) |
+| --- | --- | --- |
+| `required_version` | **Terraform Built-in Argument** | Terraform CLI ka apna version check karne ke liye fix argument. |
+| `default_tags` | **AWS Provider Sub-block** | Yeh AWS provider ka apna feature sub-block hai (har cloud provider mein yeh same naam se nahi hota). |
+| `tags` | **AWS Provider Argument** | `default_tags` ke andar tags ka map pass karne ke liye AWS plugin ka argument. |
+| `CreatedBy = "terraform"` | **User-Defined Key & Value** | Yeh key (`CreatedBy`) aur value (`"terraform"`) aapne khud apni marzi se likhi hai; aap yahan `Environment = "Dev"` ya `Owner = "Hashim"` bhi likh sakte hain. |
+
+
 #### 2. File Path: `terraform_aws_modules/lookups.tf`
 
 ```hcl
@@ -616,6 +625,31 @@ output "aws_instance_arn" {
 
 * Yeh block machine banne ke baad us ka Amazon Resource Name (`arn`) terminal par dikhata hai (jaisa Listing 2.5 ke `Changes to Outputs` mein nazar aaya tha).
 
+
+* **`output`:** Yeh Terraform ka built-in top-level block keyword hai jo batata hai ke hum kisi resource ki koi value bahar expose (print/return) karna chahte hain.
+* **`"aws_instance_arn"`:** Yeh aapka diya hua **local label (output ka naam)** hai. Jab aap `terraform apply` chalayenge to terminal par isi naam ke samne value print hogi, aur aap `terraform output aws_instance_arn` command chala kar bhi sirf isi ki value dekh sakte hain.
+* **`description`:** Yeh `output` block ka optional argument hai jo insani samajh (documentation) ke liye likha jata hai taake aap ya aapki team ko pata rahe ke yeh output kya return kar raha hai.
+* **`"ARN of the launched EC2 instance"`:** Yeh aapki apni likhi hui text string hai.
+* **`value`:** Yeh `output` block ka sab se zaroori (required) argument hai jo tay karta hai ke asal mein kaun si maloomat dikhani hai.
+* **`aws_instance.hello_world.arn`:** Yeh ek **reference expression** hai jo pichle step mein banaye gaye EC2 server se uska ARN utha kar laata hai:
+* `aws_instance` = Resource ka type (AWS provider ki taraf se).
+* `hello_world` = Aapka diya hua resource ka local naam.
+* `.arn` = **Amazon Resource Name (ARN)** — yeh AWS ka ek unique global identifier hota hai jo AWS cloud ke andar har resource ki mukammal pehchan banata hai (maslan IAM policies mein permission dene ke liye ARN istemal hota hai).
+
+
+| Code ka Hissa | Kis Ki Taraf Se Hai? | Tafseel (Why & How) |
+| --- | --- | --- |
+| `output` | **Terraform Built-in Block Keyword** | Terraform HCL ka fix keyword jo kisi value ko CLI, state file, ya parent module mein expose karne ke liye use hota hai. |
+| `description` | **Terraform Built-in Argument** | `output` block ke andar documentation likhne ke liye Terraform ka fix optional argument. |
+| `value` | **Terraform Built-in Argument** | `output` block ke andar return expression dene ke liye Terraform ka fix required argument. |
+| `<TYPE>.<NAME>.<ATTR>` | **Terraform Reference Syntax** | Terraform ka expression rule jis ke zariye ek resource ka attribute doosri jagah parha jata hai (`aws_instance.hello_world.arn`). |
+| `"aws_instance_arn"` | **User-Defined Local Label** | Yeh naam aapne khud rakha hai. Aap iski jagah `"server_arn"` ya `"my_ec2_arn"` bhi likh sakte hain. |
+| `"ARN of the launched EC2 instance"` | **User-Defined String** | Yeh wazahat aapne apni marzi ke alfaz mein likhi hai. |
+| `aws_instance` | **AWS Provider Resource Type** | HashiCorp ke AWS plugin ka define kiya hua resource type. |
+| `hello_world` | **User-Defined Resource Label** | Yeh wahi local naam hai jo aapne `resource "aws_instance" "hello_world"` banate waqt khud rakha tha. |
+| `arn` (in `.arn`) | **AWS Provider Exported Attribute** | Server create hone ke baad AWS jo unique **Amazon Resource Name** banata hai, AWS provider usay `.arn` attribute ke naam se export karta hai. |
+
+
 #### Project Ko Run Aur Clean Up Karne Ka Tareeqa
 
 Apne terminal mein `terraform_aws_modules/` directory ke andar ja kar yeh commands tarteeb se chalayein:
@@ -626,6 +660,12 @@ terraform init
 terraform plan -out=plan.tfplan
 terraform apply "plan.tfplan"
 terraform destroy
+
+# Local stack Terraform
+lstk terraform init
+lstk terraform plan
+lstk terraform apply
+lstk terraform destroy
 ```
 
 * `aws configure`: Apne AWS account ki Access Key, Secret Key, aur region set karne ke liye.
