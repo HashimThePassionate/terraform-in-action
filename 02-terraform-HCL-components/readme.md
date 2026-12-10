@@ -1,5 +1,97 @@
 # 1. Terraform HCL Components
 
+<details>
+<summary><strong>📑 Table of Contents</strong></summary>
+
+<br>
+
+- **[1. Terraform HCL Components](#1-terraform-hcl-components)**
+- **[2.1 Hello World](#21-hello-world)**
+  - [2.1.1 Research and Design](#211-research-and-design)
+  - [2.1.2 Creating the Project](#212-creating-the-project)
+  - [2.1.3 Setup Providers](#213-setup-providers)
+  - [2.1.4 Getting Our Configuration Values](#214-getting-our-configuration-values)
+  - [2.1.5 Creating an Instance](#215-creating-an-instance)
+  - [2.1.6 Running Terraform](#216-running-terraform)
+    - [Modern Standards Ke Mutabiq Mukammal Runnable Project Structure](#modern-standards-ke-mutabiq-mukammal-runnable-project-structure)
+      - [1. File Path: `terraform_aws_modules/providers.tf`](#1-file-path-terraform_aws_modulesproviderstf)
+      - [2. File Path: `terraform_aws_modules/lookups.tf`](#2-file-path-terraform_aws_moduleslookupstf)
+      - [3. File Path: `terraform_aws_modules/main.tf`](#3-file-path-terraform_aws_modulesmaintf)
+      - [4. File Path: `terraform_aws_modules/outputs.tf`](#4-file-path-terraform_aws_modulesoutputstf)
+      - [Project Ko Run Aur Clean Up Karne Ka Tareeqa](#project-ko-run-aur-clean-up-karne-ka-tareeqa)
+- **[2.2 Block Syntax](#22-block-syntax)**
+  - [2.2.1 Block Types](#221-block-types)
+  - [2.2.2 Labels and Subtypes](#222-labels-and-subtypes)
+    - [No Labels](#no-labels)
+    - [Single Label](#single-label)
+    - [Subtype and Label](#subtype-and-label)
+  - [2.2.3 Arguments and Subblocks](#223-arguments-and-subblocks)
+  - [2.2.4 Attributes](#224-attributes)
+  - [2.2.5 Ordering](#225-ordering)
+  - [2.2.6 Style](#226-style)
+    - [Modern Standards Ke Mutabiq Mukammal Runnable Project (GCP Firewall Example)](#modern-standards-ke-mutabiq-mukammal-runnable-project-gcp-firewall-example)
+      - [1. File Path: `gcp_firewall_demo/providers.tf`](#1-file-path-gcp_firewall_demoproviderstf)
+      - [2. File Path: `gcp_firewall_demo/main.tf`](#2-file-path-gcp_firewall_demomaintf)
+      - [Project Ko Format, Validate Aur Run Karne Ka Tareeqa](#project-ko-format-validate-aur-run-karne-ka-tareeqa)
+- **[2.3 Terraform Settings](#23-terraform-settings)**
+  - [2.3.1 Backend and Cloud Blocks](#231-backend-and-cloud-blocks)
+  - [2.3.2 Experiments](#232-experiments)
+    - [Modern Standards Ke Mutabiq Mukammal Runnable Configurations](#modern-standards-ke-mutabiq-mukammal-runnable-configurations)
+      - [Option 1: AWS S3 Remote Backend (Production Standard)](#option-1-aws-s3-remote-backend-production-standard)
+      - [Option 2: HCP Terraform / Terraform Cloud Block](#option-2-hcp-terraform--terraform-cloud-block)
+      - [Run Karne Ka Tareeqa](#run-karne-ka-tareeqa)
+- **[2.4 Providers](#24-providers)**
+  - [2.4.1 Provider Registry](#241-provider-registry)
+  - [2.4.2 Required Providers](#242-required-providers)
+  - [2.4.3 Provider Configuration](#243-provider-configuration)
+  - [2.4.4 Provider Aliases](#244-provider-aliases)
+    - [Modern Standards Ke Mutabiq Mukammal Runnable Multi-Region Project](#modern-standards-ke-mutabiq-mukammal-runnable-multi-region-project)
+      - [1. File Path: `terraform_multiregion_demo/providers.tf`](#1-file-path-terraform_multiregion_demoproviderstf)
+      - [2. File Path: `terraform_multiregion_demo/lookups.tf`](#2-file-path-terraform_multiregion_demolookupstf)
+      - [3. File Path: `terraform_multiregion_demo/main.tf`](#3-file-path-terraform_multiregion_demomaintf)
+      - [4. File Path: `terraform_multiregion_demo/outputs.tf`](#4-file-path-terraform_multiregion_demooutputstf)
+      - [Project Ko Run Aur Clean Up Karne Ka Tareeqa](#project-ko-run-aur-clean-up-karne-ka-tareeqa-1)
+- **[2.5 Resources](#25-resources)**
+  - [2.5.1 Resource Usage](#251-resource-usage)
+    - [Modern Standards Ke Mutabiq Mukammal Runnable Project](#modern-standards-ke-mutabiq-mukammal-runnable-project)
+      - [1. File Path: `terraform_resource_demo/providers.tf`](#1-file-path-terraform_resource_demoproviderstf)
+      - [2. File Path: `terraform_resource_demo/variables.tf`](#2-file-path-terraform_resource_demovariablestf)
+      - [3. File Path: `terraform_resource_demo/lookups.tf`](#3-file-path-terraform_resource_demolookupstf)
+      - [4. File Path: `terraform_resource_demo/main.tf`](#4-file-path-terraform_resource_demomaintf)
+      - [5. File Path: `terraform_resource_demo/outputs.tf`](#5-file-path-terraform_resource_demooutputstf)
+      - [Project Ko Run Aur Clean Up Karne Ka Tareeqa](#project-ko-run-aur-clean-up-karne-ka-tareeqa-2)
+- **[2.6 Data Sources](#26-data-sources)**
+  - [Jab Data Source Ko Koi Matching Resource Na Mile Toh Kya Hota Hai? (Architectural Behavior)](#jab-data-source-ko-koi-matching-resource-na-mile-toh-kya-hota-hai-architectural-behavior)
+  - [Modern Standards Ke Mutabiq Mukammal Runnable Project (Data Sources Inspection)](#modern-standards-ke-mutabiq-mukammal-runnable-project-data-sources-inspection)
+    - [1. File Path: `terraform_datasources_demo/providers.tf`](#1-file-path-terraform_datasources_demoproviderstf)
+    - [2. File Path: `terraform_datasources_demo/lookups.tf`](#2-file-path-terraform_datasources_demolookupstf)
+    - [3. File Path: `terraform_datasources_demo/outputs.tf`](#3-file-path-terraform_datasources_demooutputstf)
+    - [Project Ko Run Karne Ka Tareeqa](#project-ko-run-karne-ka-tareeqa)
+- **[2.7 Meta Arguments](#27-meta-arguments)**
+  - [Real-World Misal: EC2 Instance Aur Latest AMI](#real-world-misal-ec2-instance-aur-latest-ami)
+  - [Planning Cycle Ka Intehai Ahem Usool](#planning-cycle-ka-intehai-ahem-usool)
+  - [2.7.1 Providers](#271-providers)
+  - [2.7.2 Lifecycle](#272-lifecycle)
+    - [`create_before_destroy`](#create_before_destroy)
+    - [`prevent_destroy`](#prevent_destroy)
+    - [`ignore_changes`](#ignore_changes)
+    - [`replace_triggered_by`](#replace_triggered_by)
+  - [2.7.3 Explicit Dependencies](#273-explicit-dependencies)
+    - [Real-World Misal: AWS Internet Gateway Aur NAT Gateway](#real-world-misal-aws-internet-gateway-aur-nat-gateway)
+    - [Modern Standards Ke Mutabiq Mukammal Runnable Project (Lifecycle Aur Explicit Dependencies)](#modern-standards-ke-mutabiq-mukammal-runnable-project-lifecycle-aur-explicit-dependencies)
+      - [1. File Path: `terraform_meta_arguments_demo/providers.tf`](#1-file-path-terraform_meta_arguments_demoproviderstf)
+      - [2. File Path: `terraform_meta_arguments_demo/network.tf`](#2-file-path-terraform_meta_arguments_demonetworktf)
+      - [3. File Path: `terraform_meta_arguments_demo/compute.tf`](#3-file-path-terraform_meta_arguments_democomputetf)
+      - [Project Ko Validate Aur Test Karne Ka Tareeqa](#project-ko-validate-aur-test-karne-ka-tareeqa)
+- **[2.8 Modules](#28-modules)**
+  - [Real-World Misal: Apne VPC Mein VPN Service Shamil Karna](#real-world-misal-apne-vpc-mein-vpn-service-shamil-karna)
+- **[2.9 Import, Moved, and Removed](#29-import-moved-and-removed)**
+  - [`import` Block Kyun Banaya Gaya Aur Yeh Kaise Kaam Karta Hai?](#import-block-kyun-banaya-gaya-aur-yeh-kaise-kaam-karta-hai)
+  - [`moved` Block Aur Is Ki Sab Se Badi Khoobi](#moved-block-aur-is-ki-sab-se-badi-khoobi)
+- **[Summary](#summary)**
+
+</details>
+
 Is chapter mein hum neeche diye gaye bunyadi mauzuaat ko tafseel se seekhein ge:
 
 * Ek Terraform workspace aur us ke providers ko configure karne ka tareeqa.
@@ -2703,96 +2795,3 @@ Is chapter mein hum ne jo kuch seekha us ka nichor yeh hai:
 * **Lifecycle Control:** `lifecycle` meta-arguments (jaise `create_before_destroy`, `prevent_destroy`, `ignore_changes`, aur `replace_triggered_by`) is baat ko tabdeel kar sakte hain ke Terraform kisi resource ko kaise manage aur update karega.
 
 ---
-
-### Modern Standards Ke Mutabiq Mukammal Runnable Examples (Modules aur Refactoring)
-
-Agar aap Sections 2.8 aur 2.9 ke concepts (`module`, `import`, `moved`, aur `removed`) ko **modern Terraform standards** (Terraform v1.7+) ke mutabiq apne computer par chala kar dekhna chahte hain, toh ek nayi directory `terraform_ch2_refactoring/` banayein aur neeche diye gaye tareeqay se files rakhein:
-
-#### 1. File Path: `terraform_ch2_refactoring/providers.tf`
-
-```hcl
-terraform {
-  required_version = ">= 1.7.0"
-
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 5.0"
-    }
-  }
-}
-
-provider "aws" {
-  region = "us-east-1"
-}
-
-```
-
-* `required_version = ">= 1.7.0"`: Yeh yaqeeni banata hai ke `import`, `moved`, aur `removed` teeno modern blocks support hon.
-
-#### 2. File Path: `terraform_ch2_refactoring/main.tf`
-
-```hcl
-data "aws_vpc" "default" {
-  default = true
-}
-
-data "aws_subnets" "default" {
-  filter {
-    name   = "vpc-id"
-    values = [data.aws_vpc.default.id]
-  }
-}
-
-# Example 1: Public Registry Module Usage
-module "vpn" {
-  source  = "tedivm/dev-vpn/aws"
-  version = "~> 1.0"
-
-  identifier = "my-vpn"
-  subnet_ids = data.aws_subnets.default.ids
-}
-
-# Example 2: Safe Refactoring with moved block
-moved {
-  from = aws_security_group.old_web_sg
-  to   = aws_security_group.web_firewall
-}
-
-resource "aws_security_group" "web_firewall" {
-  name        = "web-firewall-sg"
-  description = "Renamed cleanly without recreating the security group"
-  vpc_id      = data.aws_vpc.default.id
-}
-
-```
-
-* Yahan `module "vpn"` registry se module download karta hai, aur `moved` block dikhata hai ke kaise ek security group ka naam `old_web_sg` se badal kar `web_firewall` rakha gaya bina usay cloud par delete kiye.
-
-#### 3. File Path: `terraform_ch2_refactoring/imports.tf` (Aarzi File — Import Ke Baad Delete Kar Dein)
-
-```hcl
-import {
-  to = aws_instance.imported_server
-  id = "i-1234567890abcdef0"
-}
-
-```
-
-* **Modern Pro-Tip (Automatic Code Generation):** Agar aap ke paas AWS console par pehle se koi EC2 machine (`i-1234567890abcdef0`) bani hui hai aur aap us ka HCL code haath se nahi likhna chahte, toh sirf upar wala `import` block likhein aur terminal mein neeche di gayi command chalayein—Terraform khud-ba-khud us machine ki saari settings padh kar aap ke liye `generated.tf` file likh dega!
-
-#### Commands Chalane Aur Validate Karne Ka Tareeqa
-
-Apne terminal mein `terraform_ch2_refactoring/` folder ke andar ja kar yeh commands chalayein:
-
-```bash
-terraform init
-terraform plan -generate-config-out=generated.tf
-terraform validate
-
-```
-
-* `terraform init`: Public registry se `tedivm/dev-vpn/aws` module aur `hashicorp/aws` provider download karta hai.
-* `terraform plan -generate-config-out=generated.tf`: `import` block ko padh kar mojooda AWS resource ka mukammal HCL code khud-ba-khud `generated.tf` mein bana deta hai.
-* `terraform validate`: Poore workspace ke syntax, module inputs, aur `moved` block ki durustagi ki tasdeeq karta hai.
-
