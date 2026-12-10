@@ -2179,8 +2179,6 @@ Kyunke Terraform ke paas har provider type ka ek default provider hamesha mojood
 
 Har block jo isay istemal karta hai, woh `lifecycle` subblock ko **sirf ek hi baar** define kar sakta hai—ek hi resource ya data source ke liye isay aik se zyada baar nahi likha ja sakta. Ab hum is block ke chaar sab se aam parameters ko tafseel se dekhein ge (aur mazeed advanced options par kitab mein aage baat karein ge).
 
-*(Note: Kitab ke PDF layout mein chapai ki ghalti ki wajah se Listings 2.27 se 2.31 ke code blocks ek-ek heading neeche khisak gaye hain. Neeche hum kitab ke exact code blocks as-it-is dikhane ke saath-saath har parameter ka bilkul sahi aur mukammal code aur us ki line-by-line wazahat bhi de rahe hain).*
-
 #### `create_before_destroy`
 
 Jab Terraform yeh faisla karta hai ke kisi mojooda object ko replace (tabdeel) karne ki zaroorat hai, toh woh default taur par pehle mojooda (purane) object ko **destroy** karta hai aur phir naya object **create** karta hai.
@@ -2194,7 +2192,7 @@ In dono aur is tarah ki beshumar doosri misalon mein `create_before_destroy` err
 
 Lekin kuch auqat aise hote hain jab yeh default behavior pasandida nahi hota—khaas taur par **high-availability environments** mein jahan kisi resource ka chand lamhon ke liye bhi band hona (downtime) bada masla khada kar sakta hai. `create_before_destroy` argument developers ko yeh taqat deta hai ke woh is default behavior ko badal dein aur purane resources ko destroy karne se pehle naye resources bana kar tayyar kar lein.
 
-**Listing 2.27 `create_before_destroy` 
+**Listing 2.27 `create_before_destroy`** 
 ```hcl
 resource "aws_instance" "hello_world" {
   ami           = data.aws_ami.ubuntu.id
@@ -2227,7 +2225,7 @@ Lekin is argument ko **bohot hi kam (exceedingly rarely)** istemal karna chahiye
 * **Temporary Environments Mein Rukawat:** Yeh destroy plans ko kamyab hone se rok deta hai, jis ki wajah se Terraform ke zariye aarzi (temporary) development ya testing environments bana kar kaam khatam hone par unhein delete karna mushkil ho jata hai.
 * **Resource Block Delete Karne Par Asar Khatam:** Kisi resource ko destroy karne ka sab se aam tareeqa code se us ka `resource` block delete karna hota hai—lekin jab aap code se woh block hi hata dete hain, toh us ke saath likhi `prevent_destroy = true` ki setting bhi khatam ho jati hai! Kyunke block hatne se us ke arguments bhi hat jate hain, is liye Terraform isay ab `prevent_destroy` laga hua nahi samajhta aur resource ko destroy kar deta hai.
 
-**Listing 2.28 `prevent_destroy` 
+**Listing 2.28 `prevent_destroy`** 
 ```hcl
 resource "aws_instance" "hello_world" {
   ami           = data.aws_ami.ubuntu.id
@@ -2316,6 +2314,12 @@ Hamari Hello World misal mein hum ne `instance_type` ko ek variable ke taur par 
 
 **Listing 2.31 Triggering a Replacement** 
 ```hcl
+variable "instance_type" {
+  description = "EC2 instance type for the hello_world server"
+  type        = string
+  default     = "t3.micro"
+}
+
 resource "null_resource" "instance_type_tracker" { #A
   triggers = {
     instance_type = var.instance_type
