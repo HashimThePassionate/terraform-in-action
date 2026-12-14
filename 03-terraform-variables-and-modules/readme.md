@@ -202,10 +202,10 @@ Modules ko seedha Git mein store kiya ja sakta hai ya local filesystem par rakha
 
 * **Terraform Public Registry:** Sab se bari public module registry **Terraform.io** ([https://registry.terraform.io/browse/modules](https://registry.terraform.io/browse/modules)) par maujood hai, jahan yeh provider registry ke sath hi kaam karti hai. Is par hazaron modules (book likhe jane tak taqreeban 12,000 aur ab 25,000 se bhi zyada) maujood hain. In mein se kuch official companiyan banati aur maintain karti hain aur kuch individual open-source developers ke projects hote hain.
 * **Public Module Uthane Se Pehle 4 Zaroori Cheezein:** Jab tum public registry se koi package istemal karo, toh yeh samajhna bohat zaroori hai ke tum kya use kar rahe ho:
-1. **Update Frequency:** Package kitni baqaidgi (**regularly**) se update hota hai (kahin purana aur abandoned project toh nahi?).
-2. **Backward Compatibility Aur Upgrade Docs:** Kya yeh module **backward compatibility** ka wada karta hai aur kya is ke paas mazboot **upgrade documentation** maujood hai?
-3. **Maintenance Ownership:** Kya isay koi zimmedar team/group chala raha hai ya sirf ek akela shakhs?
-4. **Code Quality Aur Security:** Kya is ke code ki quality achi hai aur woh kisi bhi **malicious** (nuqsan deh/khatarnak) ya ajeeb-o-ghareeb design decision se paak hai?
+  1. **Update Frequency:** Package kitni baqaidgi (**regularly**) se update hota hai (kahin purana aur abandoned project toh nahi?).
+  2. **Backward Compatibility Aur Upgrade Docs:** Kya yeh module **backward compatibility** ka wada karta hai aur kya is ke paas mazboot **upgrade documentation** maujood hai?
+  3. **Maintenance Ownership:** Kya isay koi zimmedar team/group chala raha hai ya sirf ek akela shakhs?
+  4. **Code Quality Aur Security:** Kya is ke code ki quality achi hai aur woh kisi bhi **malicious** (nuqsan deh/khatarnak) ya ajeeb-o-ghareeb design decision se paak hai?
 
 ### Private Registries Aur Authentication Workflow
 
