@@ -1,5 +1,419 @@
 # 3. Terraform Variables And Modules
 
+<details>
+<summary><strong>📑 Table of Content</strong></summary>
+
+<details>
+<summary>🔹 <strong><a href="#3-terraform-variables-and-modules">3. Terraform Variables And Modules</a></strong></summary>
+
+* ▫️ [<a href="#reusability-ka-bunyadi-maqsad-aur-modules-ki-ahmiyat">Reusability Ka Bunyadi Maqsad Aur Modules Ki Ahmiyat</a>]
+* ▫️ [<a href="#modules-aur-providers-mein-bunyadi-farq">Modules Aur Providers Mein Bunyadi Farq</a>]
+* ▫️ [<a href="#real-world-company-examples">Real-World Company Examples</a>]
+
+</details>
+
+<details>
+<summary>🔹 <strong><a href="#31-modules">3.1 Modules</a></strong></summary>
+
+* ▫️ [<a href="#programming-analogy-package-aur-function-ki-misal">Programming Analogy: Package Aur Function Ki Misal</a>]
+* ▫️ [<a href="#terraform-modules-ki-teen-aqsam-flavors">Terraform Modules Ki Teen Aqsam (Flavors)</a>]
+
+<details>
+<summary>🔸 <strong><a href="#311-module-usage">3.1.1 Module Usage</a></strong></summary>
+
+* ▫️ [<a href="#modules-ke-teen-khas-meta-arguments">Modules Ke Teen Khas Meta-Arguments</a>]
+* ▫️ [<a href="#real-world-example-vpc-mein-vpn-service-shamil-karna">Real-World Example: VPC Mein VPN Service Shamil Karna</a>]
+  * ◦ [<a href="#listing-31-using-a-public-module">Listing 3.1 Using a public module</a>]
+  * ◦ [<a href="#listing-31-ki-har-line-ki-tafseeli-wazahat">Listing 3.1 Ki Har Line Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#modern-standard-ke-mutabiq-mukammal-runnable-example">Modern Standard Ke Mutabiq Mukammal Runnable Example</a>]
+  * ◦ [<a href="#step-1-directory-aur-files-banayein">Step 1: Directory Aur Files Banayein</a>]
+  * ◦ [<a href="#modern-code-ki-har-line-ki-wazahat">Modern Code Ki Har Line Ki Wazahat</a>]
+  * ◦ [<a href="#step-2-commands-chalane-ka-tareeqa">Step 2: Commands Chalane Ka Tareeqa</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#312-module-file-structure">3.1.2 Module File Structure</a></strong></summary>
+
+  * ◦ [<a href="#table-31-terraform-module-files">Table 3.1 Terraform module files</a>]
+  * ◦ [<a href="#table-31-ki-har-row-ki-aasan-tafseel">Table 3.1 Ki Har Row Ki Aasan Tafseel</a>]
+
+</details>
+
+* ▫️ [<a href="#313-root-module">3.1.3 Root Module</a>]
+* ▫️ [<a href="#314-submodules">3.1.4 Submodules</a>]
+
+<details>
+<summary>🔸 <strong><a href="#315-module-registries">3.1.5 Module Registries</a></strong></summary>
+
+* ▫️ [<a href="#public-registries-aur-un-ke-istemal-ki-ehtiyatein">Public Registries Aur Un Ke Istemal Ki Ehtiyatein</a>]
+* ▫️ [<a href="#private-registries-aur-authentication-workflow">Private Registries Aur Authentication Workflow</a>]
+
+</details>
+
+</details>
+
+<details>
+<summary>🔹 <strong><a href="#32-input-output-and-local-variables">3.2 Input, Output, And Local Variables</a></strong></summary>
+
+* ▫️ [<a href="#terraform-variables-ki-teen-aqsam-ka-tafseeli-jaiza">Terraform Variables Ki Teen Aqsam Ka Tafseeli Jaiza</a>]
+* ▫️ [<a href="#programming-function-ki-aasan-misal-mental-model">Programming Function Ki Aasan Misal (Mental Model)</a>]
+* ▫️ [<a href="#module-scope-aur-figure-31-ka-step-by-step-breakdown">Module Scope Aur Figure 3.1 Ka Step-By-Step Breakdown</a>]
+* ▫️ [<a href="#terraform-variables-asal-mein-constants-kyun-hote-hain">Terraform Variables Asal Mein Constants Kyun Hote Hain?</a>]
+
+<details>
+<summary>🔸 <strong><a href="#modern-standard-ke-mutabiq-mukammal-runnable-example-1">Modern Standard Ke Mutabiq Mukammal Runnable Example</a></strong></summary>
+
+  * ◦ [<a href="#step-1-project-directory-aur-submodule-folder-banayein">Step 1: Project Directory Aur Submodule Folder Banayein</a>]
+  * ◦ [<a href="#step-2-child-module-ki-files-banayein-modulesinstance">Step 2: Child Module Ki Files Banayein (modules/instance/)</a>]
+  * ◦ [<a href="#step-3-root-module-ki-files-banayein-terraform-scope-lab">Step 3: Root Module Ki Files Banayein (~/terraform-scope-lab/)</a>]
+  * ◦ [<a href="#har-file-aur-line-ki-tafseeli-wazahat">Har File Aur Line Ki Tafseeli Wazahat</a>]
+  * ◦ [<a href="#step-4-commands-chalane-ka-tareeqa-aur-console-output">Step 4: Commands Chalane Ka Tareeqa Aur Console Output</a>]
+  * ◦ [<a href="#console-output-ki-line-by-line-tafseel">Console Output Ki Line-By-Line Tafseel</a>]
+
+</details>
+
+</details>
+
+<details>
+<summary>🔹 <strong><a href="#33-input-variables">3.3 Input Variables</a></strong></summary>
+
+* ▫️ [<a href="#input-variables-ka-bunyadi-kirdar-aur-real-world-misalein">Input Variables Ka Bunyadi Kirdar Aur Real-World Misalein</a>]
+
+<details>
+<summary>🔸 <strong><a href="#331-defining-and-using-inputs">3.3.1 Defining And Using Inputs</a></strong></summary>
+
+  * ◦ [<a href="#listing-32-example-variables">Listing 3.2 Example variables</a>]
+  * ◦ [<a href="#listing-32-ki-har-line-ki-tafseeli-wazahat">Listing 3.2 Ki Har Line Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#module-ke-andar-variable-ko-istemal-karne-ka-tareeqa">Module Ke Andar Variable Ko Istemal Karne Ka Tareeqa</a>]
+  * ◦ [<a href="#listing-33-example-variable-usage">Listing 3.3 Example variable usage</a>]
+  * ◦ [<a href="#listing-33-ki-har-line-ki-tafseeli-wazahat">Listing 3.3 Ki Har Line Ki Tafseeli Wazahat</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#332-marking-variables-as-sensitive">3.3.2 Marking Variables As Sensitive</a></strong></summary>
+
+* ▫️ [<a href="#terraform-ka-loud-hona-aur-security-khatra">Terraform Ka "Loud" Hona Aur Security Khatra</a>]
+* ▫️ [<a href="#sensitive--true-aur-sensitivity-ka-aagay-phailna-propagation">sensitive = true Aur Sensitivity Ka Aagay Phailna (Propagation)</a>]
+  * ◦ [<a href="#listing-34-marking-variables-as-sensitive">Listing 3.4 Marking variables as sensitive</a>]
+  * ◦ [<a href="#listing-34-ki-har-line-ki-tafseeli-wazahat">Listing 3.4 Ki Har Line Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#state-file-ki-security-ek-nihayat-zaroori-intibah">State File Ki Security: Ek Nihayat Zaroori Intibah</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#333-using-types-for-robust-code">3.3.3 Using Types For Robust Code</a></strong></summary>
+
+* ▫️ [<a href="#type-checking-se-code-robust-aur-debug-karne-mein-aasan-kaise-banta-hai">Type Checking Se Code Robust Aur Debug Karne Mein Aasan Kaise Banta Hai?</a>]
+  * ◦ [<a href="#listing-35-defining-variables-with-types">Listing 3.5 Defining variables with types</a>]
+  * ◦ [<a href="#listing-35-ki-har-line-ki-tafseeli-wazahat">Listing 3.5 Ki Har Line Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#loosely-typed-default-behavior-aur-high-quality-code-ki-nishani">Loosely Typed Default Behavior Aur High-Quality Code Ki Nishani</a>]
+* ▫️ [<a href="#modern-standard-ke-mutabiq-mukammal-runnable-example-2">Modern Standard Ke Mutabiq Mukammal Runnable Example</a>]
+  * ◦ [<a href="#step-1-project-directory-banayein">Step 1: Project Directory Banayein</a>]
+  * ◦ [<a href="#step-2-standard-terraform-files-banayein">Step 2: Standard Terraform Files Banayein</a>]
+  * ◦ [<a href="#har-file-aur-line-ki-tafseeli-wazahat-1">Har File Aur Line Ki Tafseeli Wazahat</a>]
+  * ◦ [<a href="#step-3-commands-chalane-ka-tareeqa-aur-console-output">Step 3: Commands Chalane Ka Tareeqa Aur Console Output</a>]
+  * ◦ [<a href="#console-output-ki-line-by-line-tafseel-1">Console Output Ki Line-By-Line Tafseel</a>]
+
+</details>
+
+</details>
+
+<details>
+<summary>🔹 <strong><a href="#34-outputs">3.4 Outputs</a></strong></summary>
+
+* ▫️ [<a href="#listing-36-example-outputs">Listing 3.6 Example outputs</a>]
+* ▫️ [<a href="#listing-36-ki-har-line-ki-tafseeli-wazahat">Listing 3.6 Ki Har Line Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#distributed-systems-mein-outputs-ka-kirdar">Distributed Systems Mein Outputs Ka Kirdar</a>]
+
+<details>
+<summary>🔸 <strong><a href="#341-defining-and-using-outputs">3.4.1 Defining And Using Outputs</a></strong></summary>
+
+* ▫️ [<a href="#listing-37-adding-outputstf-to-our-module">Listing 3.7 Adding outputs.tf to our module</a>]
+* ▫️ [<a href="#listing-37-ki-har-line-ki-tafseeli-wazahat">Listing 3.7 Ki Har Line Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#module-outputs-ko-bahir-access-karne-ka-tareeqa">Module Outputs Ko Bahir Access Karne Ka Tareeqa</a>]
+* ▫️ [<a href="#github-repository-naming-convention-aur-real-world-security-group-example">GitHub Repository Naming Convention Aur Real-World Security Group Example</a>]
+* ▫️ [<a href="#listing-38-using-module-outputs">Listing 3.8 Using module outputs</a>]
+* ▫️ [<a href="#listing-38-ki-har-line-ki-tafseeli-wazahat">Listing 3.8 Ki Har Line Ki Tafseeli Wazahat</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#342-sensitive-outputs">3.4.2 Sensitive Outputs</a></strong></summary>
+
+* ▫️ [<a href="#listing-39-adding-variablestf-to-our-module">Listing 3.9 Adding variables.tf to our module</a>]
+* ▫️ [<a href="#listing-39-ki-har-line-ki-tafseeli-wazahat">Listing 3.9 Ki Har Line Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#sensitivity-propagation-aur-state-file-ki-do-ahem-shartein">Sensitivity Propagation Aur State File Ki Do Ahem Shartein</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#343-output-dependencies">3.4.3 Output Dependencies</a></strong></summary>
+
+* ▫️ [<a href="#listing-310-output-dependencies">Listing 3.10 Output dependencies</a>]
+* ▫️ [<a href="#listing-310-ki-har-line-ki-tafseeli-wazahat">Listing 3.10 Ki Har Line Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#modern-standard-ke-mutabiq-mukammal-runnable-example-3">Modern Standard Ke Mutabiq Mukammal Runnable Example</a>]
+  * ◦ [<a href="#step-1-project-directory-aur-child-module-folder-banayein">Step 1: Project Directory Aur Child Module Folder Banayein</a>]
+  * ◦ [<a href="#step-2-child-module-ki-files-banayein-modulesweb_service">Step 2: Child Module Ki Files Banayein (modules/web_service/)</a>]
+  * ◦ [<a href="#step-3-root-module-ki-files-banayein-terraform-outputs-lab">Step 3: Root Module Ki Files Banayein (~/terraform-outputs-lab/)</a>]
+  * ◦ [<a href="#har-file-aur-code-ki-tafseeli-wazahat">Har File Aur Code Ki Tafseeli Wazahat</a>]
+  * ◦ [<a href="#step-4-commands-chalane-ka-tareeqa-aur-console-output-1">Step 4: Commands Chalane Ka Tareeqa Aur Console Output</a>]
+  * ◦ [<a href="#console-output-ki-line-by-line-tafseel-2">Console Output Ki Line-By-Line Tafseel</a>]
+
+</details>
+
+</details>
+
+<details>
+<summary>🔹 <strong><a href="#35-locals">3.5 Locals</a></strong></summary>
+
+* ▫️ [<a href="#locals-ka-bunyadi-maqsad-aur-bahir-expose-karne-ka-tareeqa">Locals Ka Bunyadi Maqsad Aur Bahir Expose Karne Ka Tareeqa</a>]
+
+<details>
+<summary>🔸 <strong><a href="#351-defining-and-using-locals">3.5.1 Defining And Using Locals</a></strong></summary>
+
+* ▫️ [<a href="#aik-locals-block-ke-andar-kayi-arguments">Aik `locals` Block Ke Andar Kayi Arguments</a>]
+  * ◦ [<a href="#listing-311-locals-blocks">Listing 3.11 locals blocks</a>]
+  * ◦ [<a href="#listing-311-ki-har-line-ki-tafseeli-wazahat">Listing 3.11 Ki Har Line Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#multiple-files-aur-duplicate-declaration-error-ka-qanoon">Multiple Files Aur Duplicate Declaration Error Ka Qanoon</a>]
+  * ◦ [<a href="#listing-312-locals-block-duplicate-declaration-error">Listing 3.12 locals block duplicate declaration error</a>]
+  * ◦ [<a href="#listing-312-ki-har-line-ki-tafseeli-wazahat">Listing 3.12 Ki Har Line Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#local-keyword-aur-dry-principle-reusable-tags-ki-misal">`local.` Keyword Aur DRY Principle (Reusable Tags Ki Misal)</a>]
+  * ◦ [<a href="#listing-313-locals-usage">Listing 3.13 locals usage</a>]
+  * ◦ [<a href="#listing-313-ki-har-line-ki-tafseeli-wazahat">Listing 3.13 Ki Har Line Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#modern-standard-ke-mutabiq-mukammal-runnable-example-4">Modern Standard Ke Mutabiq Mukammal Runnable Example</a>]
+  * ◦ [<a href="#step-1-project-directory-banayein-1">Step 1: Project Directory Banayein</a>]
+  * ◦ [<a href="#step-2-standard-modern-terraform-files-banayein">Step 2: Standard Modern Terraform Files Banayein</a>]
+  * ◦ [<a href="#har-file-aur-code-ki-tafseeli-wazahat-1">Har File Aur Code Ki Tafseeli Wazahat</a>]
+  * ◦ [<a href="#step-3-commands-chalane-ka-tareeqa-aur-console-output-2">Step 3: Commands Chalane Ka Tareeqa Aur Console Output</a>]
+  * ◦ [<a href="#console-output-ki-line-by-line-tafseel-3">Console Output Ki Line-By-Line Tafseel</a>]
+
+</details>
+
+</details>
+
+
+<details>
+<summary>🔹 <strong><a href="#36-value-types">3.6 Value Types</a></strong></summary>
+
+<details>
+<summary>🔸 <strong><a href="#361-strings">3.6.1 Strings</a></strong></summary>
+
+  * ◦ [<a href="#listing-314-string-type-constraint">Listing 3.14 String type constraint</a>]
+  * ◦ [<a href="#listing-314-ki-tafseeli-wazahat">Listing 3.14 Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#string-interpolation-aur-bari-strings-banane-ka-behtar-tareeqa">String Interpolation Aur Bari Strings Banane Ka Behtar Tareeqa</a>]
+  * ◦ [<a href="#listing-315-interpolated-string-example">Listing 3.15 Interpolated string example</a>]
+  * ◦ [<a href="#listing-315-ki-tafseeli-wazahat">Listing 3.15 Ki Tafseeli Wazahat</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#362-numbers">3.6.2 Numbers</a></strong></summary>
+
+  * ◦ [<a href="#listing-316-numeric-type-constraint">Listing 3.16 Numeric type constraint</a>]
+  * ◦ [<a href="#listing-316-ki-tafseeli-wazahat">Listing 3.16 Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#architectural-nuance-aik-hi-number-type-hone-ka-khatra">Architectural Nuance: Aik Hi `number` Type Hone Ka Khatra</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#363-booleans">3.6.3 Booleans</a></strong></summary>
+
+  * ◦ [<a href="#listing-317-boolean-type-constraint">Listing 3.17 Boolean type constraint</a>]
+  * ◦ [<a href="#listing-317-ki-tafseeli-wazahat">Listing 3.17 Ki Tafseeli Wazahat</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#364-lists">3.6.4 Lists</a></strong></summary>
+
+  * ◦ [<a href="#listing-318-list-type-constraint">Listing 3.18 List type constraint</a>]
+  * ◦ [<a href="#listing-318-ki-tafseeli-wazahat">Listing 3.18 Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#lists-ki-sab-se-bari-pabandi-tamam-elements-ka-aik-hi-type-ka-hona">Lists Ki Sab Se Bari Pabandi: Tamam Elements Ka Aik Hi Type Ka Hona</a>]
+  * ◦ [<a href="#listing-319-list-type-limitations">Listing 3.19 List type limitations</a>]
+  * ◦ [<a href="#listing-319-ki-tafseeli-wazahat-aur-terraform-type-unification-nuance">Listing 3.19 Ki Tafseeli Wazahat Aur Terraform Type Unification Nuance</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#365-sets">3.6.5 Sets</a></strong></summary>
+
+  * ◦ [<a href="#listing-320-set-type-constraint">Listing 3.20 Set type constraint</a>]
+  * ◦ [<a href="#listing-320-ki-tafseeli-wazahat">Listing 3.20 Ki Tafseeli Wazahat</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#366-tuples">3.6.6 Tuples</a></strong></summary>
+
+  * ◦ [<a href="#listing-321-tuple-type-constraint">Listing 3.21 Tuple type constraint</a>]
+  * ◦ [<a href="#listing-321-ki-tafseeli-wazahat">Listing 3.21 Ki Tafseeli Wazahat</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#367-objects">3.6.7 Objects</a></strong></summary>
+
+  * ◦ [<a href="#listing-322-simple-object-type-constraint">Listing 3.22 Simple object type constraint</a>]
+  * ◦ [<a href="#listing-322-ki-tafseeli-wazahat">Listing 3.22 Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#object-attributes-ko-optional-banana-optional-modifier">Object Attributes Ko Optional Banana (`optional()` Modifier)</a>]
+  * ◦ [<a href="#listing-323-object-with-optional-values">Listing 3.23 Object with optional values</a>]
+  * ◦ [<a href="#listing-323-ki-tafseeli-wazahat">Listing 3.23 Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#nested-objects-aur-complexity-se-bachne-ki-architectural-naseehat">Nested Objects Aur Complexity Se Bachne Ki Architectural Naseehat</a>]
+  * ◦ [<a href="#listing-324-nested-objects">Listing 3.24 Nested objects</a>]
+  * ◦ [<a href="#listing-324-ki-tafseeli-wazahat">Listing 3.24 Ki Tafseeli Wazahat</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#368-maps">3.6.8 Maps</a></strong></summary>
+
+  * ◦ [<a href="#listing-325-map-type-constraint">Listing 3.25 Map type constraint</a>]
+  * ◦ [<a href="#listing-325-ki-tafseeli-wazahat">Listing 3.25 Ki Tafseeli Wazahat</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#369-null">3.6.9 Null</a></strong></summary>
+
+  * ◦ [<a href="#listing-326-setting-a-default-of-null">Listing 3.26 Setting a default of null</a>]
+  * ◦ [<a href="#listing-326-ki-tafseeli-wazahat">Listing 3.26 Ki Tafseeli Wazahat</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#3610-any">3.6.10 Any</a></strong></summary>
+
+  * ◦ [<a href="#listing-327-allowing-any">Listing 3.27 Allowing any</a>]
+  * ◦ [<a href="#listing-327-ki-tafseeli-wazahat">Listing 3.27 Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#listany-aur-mapany-ki-ahem-pabandi">`list(any)` Aur `map(any)` Ki Ahem Pabandi</a>]
+  * ◦ [<a href="#listing-328-maps-and-lists-of-any">Listing 3.28 Maps and lists of any</a>]
+  * ◦ [<a href="#listing-328-ki-tafseeli-wazahat">Listing 3.28 Ki Tafseeli Wazahat</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#modern-standard-ke-mutabiq-mukammal-runnable-example-5">Modern Standard Ke Mutabiq Mukammal Runnable Example</a></strong></summary>
+
+  * ◦ [<a href="#step-1-project-directory-banayein-2">Step 1: Project Directory Banayein</a>]
+  * ◦ [<a href="#step-2-standard-modern-terraform-files-banayein-1">Step 2: Standard Modern Terraform Files Banayein</a>]
+  * ◦ [<a href="#har-file-aur-code-ki-tafseeli-wazahat-2">Har File Aur Code Ki Tafseeli Wazahat</a>]
+  * ◦ [<a href="#step-3-commands-chalane-ka-tareeqa-aur-console-output-3">Step 3: Commands Chalane Ka Tareeqa Aur Console Output</a>]
+  * ◦ [<a href="#console-output-ki-line-by-line-tafseel-4">Console Output Ki Line-By-Line Tafseel</a>]
+
+</details>
+
+</details>
+
+<details>
+<summary>🔹 <strong><a href="#37-validating-inputs">3.7 Validating Inputs</a></strong></summary>
+
+* ▫️ [<a href="#web-services-vs-terraform-mein-input-validation-ka-maqsad">Web Services vs Terraform Mein Input Validation Ka Maqsad</a>]
+* ▫️ [<a href="#validation-subblock-ki-sakht-aur-do-bunyadi-fields">`validation` Subblock Ki Sakht Aur Do Bunyadi Fields</a>]
+* ▫️ [<a href="#terraform-190-se-pehle-aur-baad-ka-bara-architectural-farq">Terraform 1.9.0 Se Pehle Aur Baad Ka Bara Architectural Farq</a>]
+* ▫️ [<a href="#error_message-ke-likhnay-ki-pabandi-aur-documentation-ka-qanoon">`error_message` Ke Likhnay Ki Pabandi Aur Documentation Ka Qanoon</a>]
+  * ◦ [<a href="#listing-329-simple-validation">Listing 3.29 Simple validation</a>]
+  * ◦ [<a href="#listing-329-ki-har-line-ki-tafseeli-wazahat">Listing 3.29 Ki Har Line Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#validation-block-ke-char-baray-amli-istemalat">`validation` Block Ke Char Baray Amli Istemalat</a>]
+* ▫️ [<a href="#aik-hi-variable-mein-kayi-validation-blocks-ko-milana">Aik Hi Variable Mein Kayi `validation` Blocks Ko Milana</a>]
+  * ◦ [<a href="#listing-330-multiple-validations">Listing 3.30 Multiple validations</a>]
+  * ◦ [<a href="#listing-330-ki-har-line-ki-tafseeli-wazahat">Listing 3.30 Ki Har Line Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#aakhri-architectural-naseehat">Aakhri Architectural Naseehat</a>]
+
+<details>
+<summary>🔸 <strong><a href="#modern-standard-ke-mutabiq-mukammal-runnable-example-6">Modern Standard Ke Mutabiq Mukammal Runnable Example</a></strong></summary>
+
+  * ◦ [<a href="#step-1-project-directory-banayein-3">Step 1: Project Directory Banayein</a>]
+  * ◦ [<a href="#step-2-standard-modern-terraform-files-banayein-2">Step 2: Standard Modern Terraform Files Banayein</a>]
+  * ◦ [<a href="#har-file-aur-code-ki-tafseeli-wazahat-3">Har File Aur Code Ki Tafseeli Wazahat</a>]
+  * ◦ [<a href="#step-3-commands-chalane-ka-tareeqa-aur-console-outputs-valid-aur-invalid-dono-tests">Step 3: Commands Chalane Ka Tareeqa Aur Console Outputs (Valid Aur Invalid Dono Tests)</a>]
+  * ◦ [<a href="#console-output-ki-line-by-line-tafseel-5">Console Output Ki Line-By-Line Tafseel</a>]
+
+</details>
+
+</details>
+
+<details>
+<summary>🔹 <strong><a href="#38-a-reusable-instance-module">3.8 A Reusable Instance Module</a></strong></summary>
+
+<details>
+<summary>🔸 <strong><a href="#381-refactoring-into-a-module">3.8.1 Refactoring Into A Module</a></strong></summary>
+
+* ▫️ [<a href="#root-level-ka-asal-matlab-aur-cjava-ki-misal">"Root-Level" Ka Asal Matlab Aur C/Java Ki Misal</a>]
+* ▫️ [<a href="#code-ko-dubara-tarteeb-dena-aur-figure-32-ka-step-by-step-breakdown">Code Ko Dubara Tarteeb Dena Aur Figure 3.2 Ka Step-By-Step Breakdown</a>]
+* ▫️ [<a href="#root-level-module-aur-reusable-child-module-mein-bunyadi-farq">Root-Level Module Aur Reusable Child Module Mein Bunyadi Farq</a>]
+  * ◦ [<a href="#listing-331-providerstf-changes">Listing 3.31 Providers.tf changes</a>]
+  * ◦ [<a href="#listing-331-ki-har-line-ki-tafseeli-wazahat">Listing 3.31 Ki Har Line Ki Tafseeli Wazahat</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#382-using-input-variables-to-customize-behavior">3.8.2 Using Input Variables To Customize Behavior</a></strong></summary>
+
+* ▫️ [<a href="#ghaltiyon-se-bachne-ke-liye-input-restrictions-aur-regex-validation">Ghaltiyon Se Bachne Ke Liye Input Restrictions Aur Regex Validation</a>]
+  * ◦ [<a href="#listing-332-adding-variablestf-to-our-module">Listing 3.32 Adding variables.tf to our module</a>]
+  * ◦ [<a href="#listing-332-ki-har-line-ki-tafseeli-wazahat">Listing 3.32 Ki Har Line Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#module-ke-andar-input-variables-ko-istemal-karna">Module Ke Andar Input Variables Ko Istemal Karna</a>]
+  * ◦ [<a href="#listing-333-using-input-variables">Listing 3.33 Using input variables</a>]
+  * ◦ [<a href="#listing-333-ki-har-line-ki-tafseeli-wazahat">Listing 3.33 Ki Har Line Ki Tafseeli Wazahat</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#383-adding-output-variables-to-encourage-reuse">3.8.3 Adding Output Variables To Encourage Reuse</a></strong></summary>
+
+  * ◦ [<a href="#listing-334-adding-outputstf-to-our-module">Listing 3.34 Adding outputs.tf to our module</a>]
+  * ◦ [<a href="#listing-334-ki-har-line-ki-tafseeli-wazahat">Listing 3.34 Ki Har Line Ki Tafseeli Wazahat</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#384-testing-our-changes">3.8.4 Testing Our Changes</a></strong></summary>
+
+* ▫️ [<a href="#naye-workspace-ki-zaroorat-kyun-pari">Naye Workspace Ki Zaroorat Kyun Pari?</a>]
+* ▫️ [<a href="#example-folder-aur-root-level-test-workspace-banana">`example` Folder Aur Root-Level Test Workspace Banana</a>]
+  * ◦ [<a href="#listing-335-providers-for-our-test-workspace">Listing 3.35 Providers for our test workspace</a>]
+  * ◦ [<a href="#listing-335-ki-har-line-ki-tafseeli-wazahat">Listing 3.35 Ki Har Line Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#test-workspace-mein-module-ko-call-karna-examplemaintf">Test Workspace Mein Module Ko Call Karna (`example/main.tf`)</a>]
+  * ◦ [<a href="#listing-336-testing-our-local-module">Listing 3.36 Testing our local module</a>]
+  * ◦ [<a href="#listing-336-ki-har-line-ki-tafseeli-wazahat">Listing 3.36 Ki Har Line Ki Tafseeli Wazahat</a>]
+* ▫️ [<a href="#test-workspace-ko-chalane-ka-tareeqa">Test Workspace Ko Chalane Ka Tareeqa</a>]
+
+</details>
+
+<details>
+<summary>🔸 <strong><a href="#385-publishing">3.8.5 Publishing</a></strong></summary>
+
+* ▫️ [<a href="#github-repository-naming-convention-aur-double-slash--syntax">GitHub Repository Naming Convention Aur Double-Slash (`//`) Syntax</a>]
+  * ◦ [<a href="#listing-337-using-our-published-module">Listing 3.37 Using our published module</a>]
+  * ◦ [<a href="#listing-337-ki-har-line-ki-tafseeli-wazahat">Listing 3.37 Ki Har Line Ki Tafseeli Wazahat</a>]
+
+<details>
+<summary>🔸 <strong><a href="#modern-standard-ke-mutabiq-mukammal-runnable-example-7">Modern Standard Ke Mutabiq Mukammal Runnable Example</a></strong></summary>
+
+  * ◦ [<a href="#step-1-mukammal-project-directory-structure-banayein">Step 1: Mukammal Project Directory Structure Banayein</a>]
+  * ◦ [<a href="#step-2-reusable-module-ki-files-banayein-modulesec2_instance">Step 2: Reusable Module Ki Files Banayein (modules/ec2_instance/)</a>]
+  * ◦ [<a href="#step-3-root-level-test-workspace-ki-files-banayein-examplesbasic">Step 3: Root-Level Test Workspace Ki Files Banayein (examples/basic/)</a>]
+  * ◦ [<a href="#har-file-aur-modern-standard-ki-tafseeli-wazahat">Har File Aur Modern Standard Ki Tafseeli Wazahat</a>]
+  * ◦ [<a href="#step-4-commands-chalane-ka-tareeqa-aur-console-output-4">Step 4: Commands Chalane Ka Tareeqa Aur Console Output</a>]
+  * ◦ [<a href="#console-output-ki-line-by-line-tafseel-6">Console Output Ki Line-By-Line Tafseel</a>]
+
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary>🔹 <strong><a href="#summary">Summary</a></strong></summary>
+
+* ▫️ [<a href="#summary">Chapter 3 Summary</a>]
+
+</details>
+
+</details>
+
 Is chapter mein hum yeh tamam ahem topics seekhein ge:
 
 * **Modules** ke zariye dobara istemal hone wale (**reusable**) infrastructure components banana.
@@ -2392,7 +2806,7 @@ Hamara asal (purana) program ek **root-level module** tha. Is ka matlab yeh hai 
 Is chapter mein hum apne code ko dubara tarteeb (**restructure / refactor**) dene ja rahe hain taake woh ek reusable module ke tor par kaam kar sake. Is amal mein kuch nayi files banana, purane blocks ko idhar udhar muntaqil karna (**moving blocks around**), aur is module ko istemal karne ka ek chota sa example banana shamil hai. Is sab ke aakhir mein hamare project ka dhancha bilkul **Figure 3.2** jaisa dikhna chahiye.
 
 <div align="center">
-  <img src="./images/3.2.png" width="600"/>
+  <img src="./images/3.2.png" width="300"/>
 </div>
 
 **Figure 3.2 (`Module file structure`)** hamare refactored project ke files aur folders ki mukammal tarteeb ko do sathon (**levels**) par dikhati hai:
