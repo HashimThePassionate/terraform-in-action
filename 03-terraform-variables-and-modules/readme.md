@@ -158,15 +158,15 @@ Agar tum standard format ke sath chalna chahte ho, toh tumhein **Table 3.1** mei
 #### Table 3.1 Terraform module files
 
 | File | Purpose |
-| --- | --- |
-| variables.tf | Module inputs should all be defined here. |
-| output.tf | Module outputs should be defined here. |
-| main.tf | Main entry point for module. Simple modules may only use this file to define resources. |
-| *.tf | Terraform files that define resources. How these are named depends on the specific project. |
-| README.md | Documentation for the project. This will be pulled into any module registry the module is published to. |
-| modules/ | Submodules that are part of this project should have their own folders here that follow this structure. |
-| templates/ | If the project uses templates, they should be in their own folder. |
-| examples/ | Examples of how to use the module should be stored here. |
+| :--- | :--- |
+| variables.tf | Module ke tamam inputs yahan define kiye jaane chahiyein. |
+| output.tf | Module ke tamam outputs yahan define kiye jaane chahiyein. |
+| main.tf | Module ke liye main entry point. Simple modules resources define karne ke liye sirf is file ka istemal kar sakte hain. |
+| *.tf | Terraform files jo resources define karti hain. In ke naam khaas project par munhasir hote hain. |
+| README.md | Project ke liye documentation. Jab module kisi module registry mein publish kiya jaayega to yeh wahan pull ho kar aa jaayegi. |
+| modules/ | Is project ka hissa banne wale submodules ke apne folders yahan hone chahiyein jo isi structure ko follow karein. |
+| templates/ | Agar project templates istemal karta hai, to woh apne folder mein hone chahiyein. |
+| examples/ | Module ko istemal karne ke tareeqon ki misalein yahan store ki jaani chahiyein. |
 
 #### Table 3.1 Ki Har Row Ki Aasan Tafseel
 
