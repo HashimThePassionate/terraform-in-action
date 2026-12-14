@@ -221,20 +221,20 @@ Zyada tar programming languages ki tarah, Terraform mein bhi **variables** aisi 
 ### Terraform Variables Ki Teen Aqsam Ka Tafseeli Jaiza
 
 * **1. Input Variables (Inputs — Bahir Se Andar Data Bhejne Ka Rasta):**
-* **Buniadi Kaam:** Input variables, jinhein aam tor par sirf **inputs** kaha jata hai, developers is liye istemal karte hain taake woh kisi module ke **andar** bahir se maloomat (**information**) bhej sakein.
-* **Kitab Ki Real-World Misal:** Writer chapter ke example ka hawala deta hai ke wahan input variables is liye istemal kiye gaye thay taake module ko istemal karne wale users khud bata sakein ke woh apni virtual machine (instance) ko kis **subnet** se jorna chahte hain aur us machine ka **instance type** (maslan choti machine `t3.micro` ya bari machine `t3.large`) kya hona chahiye.
-* **Istemal Ka Tareeqa:** Inputs aise parameters banate hain jinhein hum kisi `module` block par bilkul usi tarah likh kar pass kar sakte hain jis tarah hum `resource` aur `data` blocks par parameters pass karte hain.
+  * **Buniadi Kaam:** Input variables, jinhein aam tor par sirf **inputs** kaha jata hai, developers is liye istemal karte hain taake woh kisi module ke **andar** bahir se maloomat (**information**) bhej sakein.
+  * **Kitab Ki Real-World Misal:** Writer chapter ke example ka hawala deta hai ke wahan input variables is liye istemal kiye gaye thay taake module ko istemal karne wale users khud bata sakein ke woh apni virtual machine (instance) ko kis **subnet** se jorna chahte hain aur us machine ka **instance type** (maslan choti machine `t3.micro` ya bari machine `t3.large`) kya hona chahiye.
+  * **Istemal Ka Tareeqa:** Inputs aise parameters banate hain jinhein hum kisi `module` block par bilkul usi tarah likh kar pass kar sakte hain jis tarah hum `resource` aur `data` blocks par parameters pass karte hain.
 
 * **2. Output Variables (Outputs — Andar Se Bahir Data Nikalne Ka Rasta):**
-* **Buniadi Kaam:** Output variables, ya **outputs**, module banane wale developers is liye istemal karte hain taake woh module ke **andar se** tayyar shuda maloomat **bahir** nikal sakein.
-* **Attributes Ke Tor Par Zahir Hona:** Output variables module ke user ke samne **attributes** ke tor par zahir (**expose**) hote hain, jinhein user aagay chal kar doosre resources ke parameters ke sath jor (**map**) sakta hai — bilkul usi tarah jaise aam resources apne attributes bahir dikhate hain.
-* **Kitab Ki Real-World Misal:** Chapter ke example mein output variables ka istemal is liye kiya gaya hai taake banayi gayi machine (instance) ka **IP address** aur **instance ID** bahir share kiya ja sake. In attributes ko bilkul usi tarah access kiya jata hai jis tarah kisi resource ya data source ke attributes ko access kiya jata hai (yani `module.<module_name>.<output_name>` likh kar).
+  * **Buniadi Kaam:** Output variables, ya **outputs**, module banane wale developers is liye istemal karte hain taake woh module ke **andar se** tayyar shuda maloomat **bahir** nikal sakein.
+  * **Attributes Ke Tor Par Zahir Hona:** Output variables module ke user ke samne **attributes** ke tor par zahir (**expose**) hote hain, jinhein user aagay chal kar doosre resources ke parameters ke sath jor (**map**) sakta hai — bilkul usi tarah jaise aam resources apne attributes bahir dikhate hain.
+  * **Kitab Ki Real-World Misal:** Chapter ke example mein output variables ka istemal is liye kiya gaya hai taake banayi gayi machine (instance) ka **IP address** aur **instance ID** bahir share kiya ja sake. In attributes ko bilkul usi tarah access kiya jata hai jis tarah kisi resource ya data source ke attributes ko access kiya jata hai (yani `module.<module_name>.<output_name>` likh kar).
 * **3. Local Variables (Locals — Module Ki Chaar-Deewari Ke Andar Ki Duniya):**
-* **Buniadi Kaam:** Local variables, ya **locals**, sirf ek module ke **andar** hi maujood rehte hain; bahir se koi bhi inhein directly dekh ya badal nahi sakta.
-* **Do Baray Faiday:** In ke bohat se istemalat hain, jin mein se do sab se ahem hain:
-1. **Intermediary Logic Variables:** Yani darmiyani hisab-kitab, string jorne, ya sharton (**conditions**) ko hal karke ek naya natija tayyar karne wale variables ke tor par kaam karna.
-2. **Reusable Internal Values:** Aisi values ko ek jagah mehfooz karna jinhein ek hi module ke andar kayi jagahon par baar baar dobara istemal (**reuse**) karna parta hai.
-* **Block Aur Circular Dependency Ki Pabandi:** Inhein `locals` block ke zariye define kiya jata hai. Bilkul resources ki tarah, local variables mein bhi **circular dependencies** (yani `local.a` apni value ke liye `local.b` par aur `local.b` wapas `local.a` par munhasir ho kar gol chakkar banana) nahi ho saktin — jis par hum aagay Chapter 5 mein mazeed tafseel se baat karein ge.
+  * **Buniadi Kaam:** Local variables, ya **locals**, sirf ek module ke **andar** hi maujood rehte hain; bahir se koi bhi inhein directly dekh ya badal nahi sakta.
+  * **Do Baray Faiday:** In ke bohat se istemalat hain, jin mein se do sab se ahem hain:
+    1. **Intermediary Logic Variables:** Yani darmiyani hisab-kitab, string jorne, ya sharton (**conditions**) ko hal karke ek naya natija tayyar karne wale variables ke tor par kaam karna.
+    2. **Reusable Internal Values:** Aisi values ko ek jagah mehfooz karna jinhein ek hi module ke andar kayi jagahon par baar baar dobara istemal (**reuse**) karna parta hai.
+  * **Block Aur Circular Dependency Ki Pabandi:** Inhein `locals` block ke zariye define kiya jata hai. Bilkul resources ki tarah, local variables mein bhi **circular dependencies** (yani `local.a` apni value ke liye `local.b` par aur `local.b` wapas `local.a` par munhasir ho kar gol chakkar banana) nahi ho saktin  — jis par hum aagay Chapter 5 mein mazeed tafseel se baat karein ge.
 
 
 
@@ -431,7 +431,7 @@ deployed_instance_ip = "10.0.1.25"
 
 * **`Initializing modules... - app_server in modules/instance`**: Terraform sab se pehle local path `./modules/instance` se hamare child module ko register karta hai.
 * **`module.app_server.terraform_data.vm: Creation complete after 0s [id=...]`**: Terraform `app_server` module ke andar maujood `vm` resource banata hai aur usay ek unique ID deta hai.
-* **`Outputs: deployed_instance_id = ...` aur `deployed_instance_ip = "10.0.1.25"**`: Child module ke `output` blocks ke zariye bahir bheji gayi dono values root module ke terminal par print ho jati hain.
+* **`Outputs: deployed_instance_id = ...` aur `deployed_instance_ip = "10.0.1.25"`**: Child module ke `output` blocks ke zariye bahir bheji gayi dono values root module ke terminal par print ho jati hain.
 
 ---
 
