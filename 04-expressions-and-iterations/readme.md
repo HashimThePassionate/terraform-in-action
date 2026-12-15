@@ -234,12 +234,32 @@ Is tarah agar hamara user koi aisi ghalat value deta hai jo `count` meta paramet
 * `resource "aws_instance" "hello_world"` ko module ki `main.tf` file (`terraform_aws_instance/main.tf`) mein update karein.
 * Run karne ke liye root directory mein `terraform plan` chala kar dekhein ke kitne instances create hone ja rahe hain.
 
+**Listing 4.2 Launching a dynamic number of instances with our module** 
 ```hcl
-Listing 4.2 Launching a dynamic number of instances with our module 
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = "us-east-1"
+}
+
+variable "my_integer" {
+  description = "Value checked by the integer validation rule on instance_count."
+  type        = number
+  default     = 1
+}
+
 variable "instance_count" {
   type        = number
   description = "The number of instances to launch."
   default     = 0
+
   validation { #A
     condition     = can(parseint(tostring(var.my_integer), 10))
     error_message = "The instance count must be a whole number."
@@ -248,6 +268,46 @@ variable "instance_count" {
   validation {
     condition     = var.instance_count >= 0 #B
     error_message = "The instance count can not be negative."
+  }
+}
+
+variable "subnet_id" {
+  description = "The subnet ID where the EC2 instances will be launched."
+  type        = string
+}
+
+variable "instance_type" {
+  description = "The EC2 instance type to launch."
+  type        = string
+  default     = "t3.micro"
+}
+
+variable "name_prefix" {
+  description = "Prefix used for naming each EC2 instance."
+  type        = string
+  default     = "hello-world"
+}
+
+variable "tags" {
+  description = "Common tags applied to each EC2 instance."
+  type        = map(string)
+  default = {
+    ManagedBy = "terraform"
+  }
+}
+
+data "aws_ami" "ubuntu" {
+  owners      = ["099720109477"]
+  most_recent = true
+
+  filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
+
+  filter {
+    name   = "name"
+    values = ["ubuntu/images/hvm-ssd/ubuntu-trusty-14.04-amd64-server-*"]
   }
 }
 
@@ -261,6 +321,16 @@ resource "aws_instance" "hello_world" {
     Name = "${var.name_prefix}-${count.index}" #D
   })
 }
+
+output "instance_ids" {
+  description = "IDs of all created EC2 instances."
+  value       = aws_instance.hello_world[*].id
+}
+
+output "instance_names" {
+  description = "Name tags assigned to each created EC2 instance."
+  value       = [for inst in aws_instance.hello_world : inst.tags["Name"]]
+}
 #A Since Terraform doesn't distinguish between integers and floats we can add a validation rule for safety.
 #B A negative number would throw an error so we catch it here to give a better error message.
 #C Terraform will create this many resources with these configuration settings.
@@ -268,22 +338,30 @@ resource "aws_instance" "hello_world" {
 ```
 
 **Listing 4.2 Ki Mukammal Line-Dar-Line Wazahat:**
-
-* `variable "instance_count" {`: Yeh ek naya input variable define kar raha hai jo tay karega ke kitne EC2 instances launch karne hain.
-* `type = number`: Iski data type `number` rakhi gayi hai.
-* `description = "The number of instances to launch."`: Yeh wazahat karta hai ke yeh variable launch hone wale instances ki tadad batata hai.
-* `default = 0`: Agar user yeh variable pass na kare toh default tadad `0` hogi (yani koi instance nahi banega).
-* `validation { #A`: Chunkay Terraform mein `number` type ke andar integers (mukammal adad) aur floats (ashariya wale adad) mein koi farq nahi hota, is liye ehtiyatan ek validation rule lagaya gaya hai.
-* `condition = can(parseint(tostring(var.my_integer), 10))`: Pehle number ko `tostring()` se string mein badla jata hai, phir `parseint(..., 10)` se base-10 integer mein parse karne ki koshish ki jati hai, aur `can()` check karta hai ke kya yeh amal baghair error ke kamyab hua ya nahi (note: book mein writer ne yahan misal ke taur par `var.my_integer` likha hai, jo asal code mein `var.instance_count` hona chahiye).
-* `error_message = "The instance count must be a whole number."`: Agar decimal/float number diya gaya toh yeh error message dikhai dega.
-* `validation {`: Doosra validation block negative numbers ko rokne ke liye hai.
-* `condition = var.instance_count >= 0 #B`: Yeh check karta hai ke `instance_count` sifar (`0`) ya us se bara ho. Agar negative number ho toh Terraform ke internal error ke bajaye hamara custom message dikhega.
-* `error_message = "The instance count can not be negative."`: Negative number dene par yeh error message aayega.
-* `resource "aws_instance" "hello_world" {`: Yeh hamara EC2 instance block hai.
-* `count = var.instance_count #C`: Yeh meta-argument Terraform ko batata hai ke inhi settings ke sath `var.instance_count` jitni tadad mein instances bana do.
-* `ami = data.aws_ami.ubuntu.id`, `subnet_id = var.subnet_id`, `instance_type = var.instance_type`: Yeh teeno arguments har banne wale instance ke liye ek jaise rahenge.
-* `tags = merge(var.tags, {`: User ke tags ke sath `Name` tag ko merge kiya ja raha hai.
-* `Name = "${var.name_prefix}-${count.index}" #D`: Ab `-instance` ke bajaye har instance ke naam ke aakhir mein `-${count.index}` lagaya ja raha hai. Agar `name_prefix` `"example"` hai aur `instance_count` `3` hai, toh naamon ki tarteeb `example-0`, `example-1`, aur `example-2` hogi.
+* **`terraform` aur `provider "aws"` Blocks**
+  * `required_providers` mein `hashicorp/aws` (`version = "~> 5.0"`) specify kiya gaya hai taake Terraform AWS provider download aur initialize kar sake.
+  * `provider "aws"` mein `region = "us-east-1"` set hai, aur tumhare `workspace` container mein `AWS_ENDPOINT_URL=http://localstack:4566` aur `lstk terraform` ke zariye yeh calls LocalStack par jatay hain.
+* **`variable "my_integer"`**
+  * Yeh ek `number` variable hai (`default = 1`), jo `instance_count` ke pehle `validation` block ke andar check kiya ja raha hai.
+  * Asal mein `instance_count` ke `validation` block mein `var.my_integer` ki jagah `var.instance_count` check karna zyada logical hota hai, warna `instance_count` ki value validate nahi hogi.
+* **`variable "instance_count"`**
+  * Iska `type = number` aur `default = 0` hai—yani agar CLI ya `.tfvars` mein value na di jaye to `0` instances create honge.
+  * Pehla `validation` block `can(parseint(tostring(var.my_integer), 10))` ke zariye check karta hai ke value whole number ho.
+  * Doosra `validation` block `var.instance_count >= 0` ke zariye negative numbers (`-1`, `-5`, etc.) ko rokta hai aur custom error message dikhata hai.
+* **Baqi Input Variables (`subnet_id`, `instance_type`, `name_prefix`, `tags`)**
+  * `subnet_id` (`type = string`) required variable hai (koi default nahi hai), jo batata hai ke instances kis subnet mein banenge.
+  * `instance_type` (`type = string`, `default = "t3.micro"`) aur `name_prefix` (`type = string`, `default = "hello-world"`) optional hain aur override kiye ja sakte hain.
+  * `tags` (`type = map(string)`) ka default `{ ManagedBy = "terraform" }` hai, jise `merge(...)` ke zariye har instance ke tags ke saath jora gaya hai.
+* **`data "aws_ami" "ubuntu"`**
+  * Yeh read-only data source Canonical (`owners = ["099720109477"]`) ki `most_recent = true` AMI dhoondhta hai jo `virtualization-type = "hvm"` aur `name` filter se match kare.
+  * LocalStack mein real AWS ka full AMI catalog nahi hota, is liye wahan maujood image ke mutabiq `ubuntu-trusty-14.04-amd64-server-*` pattern rakha gaya hai (jabke real AWS par apni zaroorat ke mutabiq pattern diya ja sakta hai).
+* **`resource "aws_instance" "hello_world"`**
+  * `count = var.instance_count` ki wajah se Terraform `0` ya us se zyada instances banata hai (`hello_world[0]`, `hello_world[1]`, waghera).
+  * `ami = data.aws_ami.ubuntu.id` data lookup se AMI ID leta hai, `subnet_id = var.subnet_id` subnet set karta hai, aur `instance_type = var.instance_type` instance size tay karta hai.
+  * `tags = merge(var.tags, { Name = "${var.name_prefix}-${count.index}" })` existing `var.tags` map aur har instance ke unique `Name` tag (`count.index` ke saath) ko merge karta hai; agar `Name` key pehle se `var.tags` mein ho to right side wali `Name` value usay override kar degi.
+* **`output` Blocks (`instance_ids` aur `instance_names`)**
+  * `instance_ids` splat expression `aws_instance.hello_world[*].id` ke zariye sab banay huay instances ki IDs ki list return karta hai.
+  * `instance_names` `for` expression `[for inst in aws_instance.hello_world : inst.tags["Name"]]` ke zariye har instance ka `Name` tag nikal kar list banata hai.
 
 Shayad aapne ghaur kiya ho ke maine pehle **modules** par bhi `count` lagane ka zikr kiya tha. Ek `module` block bhi `count` argument accept kar sakta hai, jiska matlab hai ke hamara module pehle bhi khud par `count` laga kar multiple instances bana sakta tha. Lekin is khaas case mein hum `count` ko **module ke andar** dalna chahte hain taake duplicate resources (jaise baar baar alag IAM roles ya profiles) banne se bachaya ja sake.
 
