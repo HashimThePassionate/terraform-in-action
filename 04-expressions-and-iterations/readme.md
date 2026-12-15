@@ -369,10 +369,10 @@ Shayad aapne ghaur kiya ho ke maine pehle **modules** par bhi `count` lagane ka 
 
 * Yeh code kisi caller/root directory ki `main.tf` file mein likha jata hai jo hamare EC2 module ko call kar rahi ho (sirf samjhane ke liye ke module block par `count` lagane se kya hota hai).
 
+**Listing 4.3 Using the count meta parameter on our module**
 ```hcl
-Listing 4.3 Using the count meta parameter on our module 
 module "my_instances" {
-  source    = "github.com/YOUR_GITHUB_NAME/terraform_aws_instance"
+  source    = "github.com/HashimThePassionate/terraform_aws_instance"
   count     = 5 #A
   subnet_id = var.subnet_id
 }
@@ -383,7 +383,7 @@ module "my_instances" {
 **Listing 4.3 Ki Mukammal Line-Dar-Line Wazahat:**
 
 * `module "my_instances" {`: Yeh hamare module ko call karne wala block hai.
-* `source = "[github.com/YOUR_GITHUB_NAME/terraform_aws_instance](https://github.com/YOUR_GITHUB_NAME/terraform_aws_instance)"`: Yeh GitHub se module ka source utha raha hai.
+* `source = "github.com/HashimThePassionate/terraform_aws_instance)"`: Yeh GitHub se module ka source utha raha hai.
 * `count = 5 #A`: Yahan `count` seedha `module` block par laga diya gaya hai. Iska nuqsan yeh hai ke module ke andar maujood **har ek resource** 5 martaba duplicate ho jayega (maslan 5 alag IAM roles, 5 alag instance profiles, waghera), jo ke hamare maqsad ke khilaf hai.
 * `subnet_id = var.subnet_id`: Module ko subnet ID pass ki ja rahi hai.
 
