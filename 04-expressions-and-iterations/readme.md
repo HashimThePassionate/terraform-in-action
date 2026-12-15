@@ -6,7 +6,7 @@ Is chapter mein hum Terraform ke un advanced aur smart features ko seekhne ja ra
 * **Operators** aur unke mukhtalif istemalat
 * Kuch sab se zyada istemal hone wale **built-in functions**
 * **Templates** ka istemal karte hue dynamic strings generate karna
-* **`for_each` aur `count**` ki madad se resources ko multiply karna (ek se zyada banana)
+* **`for_each` aur `count`** ki madad se resources ko multiply karna (ek se zyada banana)
 * **Objects aur lists** par iterate karna (chakkar lagana) aur unhein transform karna
 
 Ab tak Terraform seekhne ke safar mein hamari saari tawajjo Terraform language ke basic objects par rahi hai—jaise ke `resource`, `data`, `variable`, aur doosre blocks. Humne in blocks ko istemal karke infrastructure define aur provision kiya hai, aur input validation blocks ki madad se thori bohot validation bhi ki hai.
@@ -30,6 +30,8 @@ Is poore chapter ke dauran aapko mukhtalif qisam ke expressions ki examples naza
 
 ```bash
 terraform console
+# Local Stack me
+lstk terraform console
 ```
 
 * Jab aap `terraform console` chalate hain, toh ek `>` prompt khul jata hai jahan aap koi bhi Terraform function ya expression likh kar Enter dabate hain toh Terraform foran uska result screen par dikha deta hai (bahar nikalne ke liye `exit` likhein ya `Ctrl+C` dabayein).
