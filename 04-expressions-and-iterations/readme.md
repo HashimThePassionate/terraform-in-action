@@ -463,9 +463,73 @@ Pehle AWS ko yeh batana parta hai ke *"Yeh badge **EC2 robot** pehan sakta hai."
 
 **Listing 4.4 Creating a role**
 ```hcl
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = "us-east-1"
+}
+
+variable "subnet_id" {
+  description = "The subnet ID where the EC2 instances will be launched."
+  type        = string
+}
+
+variable "instance_type" {
+  description = "The EC2 instance type to launch."
+  type        = string
+  default     = "t3.micro"
+}
+
+variable "instance_count" {
+  description = "The number of EC2 instances to launch."
+  type        = number
+  default     = 1
+
+  validation {
+    condition     = var.instance_count >= 0
+    error_message = "The instance count cannot be negative."
+  }
+}
+
+variable "name_prefix" {
+  description = "Prefix used for naming IAM resources and EC2 instances."
+  type        = string
+  default     = "hello-world"
+}
+
+variable "tags" {
+  description = "Common tags applied to each EC2 instance."
+  type        = map(string)
+  default = {
+    ManagedBy = "terraform"
+  }
+}
+
+data "aws_ami" "ubuntu" {
+  owners      = ["099720109477"]
+  most_recent = true
+
+  filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
+
+  filter {
+    name   = "name"
+    values = ["ubuntu/images/hvm-ssd/ubuntu-trusty-14.04-amd64-server-*"]
+  }
+}
+
 data "aws_iam_policy_document" "instance_assume_role_policy" { #A
   statement { #B
-    actions = ["sts:AssumeRole"]
+    actions = ["sts:AssumeRole"] # Security Token Service
 
     principals {
       type        = "Service"
@@ -484,7 +548,6 @@ resource "aws_iam_instance_profile" "main" { #F
   role = aws_iam_role.main.name
 }
 
-
 resource "aws_instance" "hello_world" {
   count                = var.instance_count
   ami                  = data.aws_ami.ubuntu.id
@@ -496,6 +559,22 @@ resource "aws_instance" "hello_world" {
     Name = "${var.name_prefix}-${count.index}"
   })
 }
+
+output "iam_role_name" {
+  description = "Name of the IAM role assumed by EC2 instances."
+  value       = aws_iam_role.main.name
+}
+
+output "instance_profile_name" {
+  description = "Name of the IAM instance profile attached to EC2 instances."
+  value       = aws_iam_instance_profile.main.name
+}
+
+output "instance_ids" {
+  description = "IDs of all created EC2 instances."
+  value       = aws_instance.hello_world[*].id
+}
+
 #A This data source helps us build custom IAM Policies. We could use a template or JSON string, but that is more error prone.
 #B AWS Services need permission to use the roles we create.
 #C We are giving the EC2 service permission to use this role, but no other services can.
@@ -534,7 +613,6 @@ Ab jab hamara role ban chuka hai, toh iske sath policies bana kar aur attach kar
 output "aws_instance_role" {
   value = aws_iam_role.main #A
 }
-
 #A Now our Role can be accessed by others, who can then attach their own policies to it.
 ```
 
