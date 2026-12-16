@@ -28,6 +28,15 @@
     --terminal-outer: #22272e;
     --terminal-inner: #000000;
     --bullet-yellow: #af1aff;
+
+    /* Stepper / Timeline Ordered List Variables */
+    --step-circle-size: 26px;
+    --step-gap: 14px;
+    --step-line-color: #cbd5e1;
+    --step-circle-bg: #ffffff;
+    --step-circle-border: #334155;
+    --step-circle-text: #111827;
+    --step-active-color: #0969da;
 }
 
 /* Global Settings & Eye-Friendly Readability */
@@ -159,12 +168,23 @@ h6:hover {
 }
 
 /* ==========================================================
-   Ordered & Unordered Lists (Yellow Bullet Marker on Hover Only)
+   Unordered Lists & Step-by-Step Numbered Ordered Lists
    ========================================================== */
 ul, ol {
     margin-top: 0;
     margin-bottom: 1.2em;
+}
+
+ul {
     padding-left: 1.8em;
+}
+
+ol:not(.toc ol) {
+    list-style: none !important;
+    counter-reset: step-counter;
+    padding-left: 0 !important;
+    margin-top: 12px;
+    margin-bottom: 20px;
 }
 
 ul ul, ol ol, ul ol, ol ul {
@@ -172,29 +192,100 @@ ul ul, ol ol, ul ol, ol ul {
     margin-bottom: 0.35em;
 }
 
-ul:not(.toc ul) > li,
-ol:not(.toc ol) > li {
+ul:not(.toc ul) > li {
     margin-bottom: 0.35em;
     background-color: transparent;
 }
 
-ul:not(.toc ul) > li:hover,
-ol:not(.toc ol) > li:hover {
+ul:not(.toc ul) > li:hover {
     background-color: transparent;
     border-color: transparent;
     box-shadow: none;
 }
 
-ul:not(.toc ul) > li::marker,
-ol:not(.toc ol) > li::marker {
+ul:not(.toc ul) > li::marker {
     color: var(--text-muted);
     font-weight: 700;
     transition: color 0.2s ease;
 }
 
-ul:not(.toc ul) > li:hover::marker,
-ol:not(.toc ol) > li:hover::marker {
+ul:not(.toc ul) > li:hover::marker {
     color: var(--bullet-yellow);
+}
+
+/* Step-by-Step Numbered List with Dotted Connector Line */
+ol:not(.toc ol) > li {
+    position: relative;
+    counter-increment: step-counter;
+    padding-left: calc(var(--step-circle-size) + var(--step-gap));
+    padding-bottom: 22px;
+    margin-bottom: 0 !important;
+    background-color: transparent;
+}
+
+ol:not(.toc ol) > li:last-child {
+    padding-bottom: 4px;
+}
+
+/* Circular Number Badge */
+ol:not(.toc ol) > li::before {
+    content: counter(step-counter);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: var(--step-circle-size);
+    height: var(--step-circle-size);
+    border-radius: 50%;
+    border: 1.5px solid var(--step-circle-border);
+    background-color: var(--step-circle-bg);
+    color: var(--step-circle-text);
+    font-size: 0.85em;
+    font-weight: 700;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    z-index: 2;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Dotted Vertical Connector Line Between Circles */
+ol:not(.toc ol) > li::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--step-circle-size) / 2);
+    top: calc(2px + var(--step-circle-size) + 4px);
+    bottom: -2px;
+    width: 0;
+    border-left: 1.5px dotted var(--step-line-color);
+    transform: translateX(-0.75px);
+    z-index: 1;
+    transition: border-left-color 0.2s ease;
+}
+
+ol:not(.toc ol) > li:last-child::after {
+    display: none;
+}
+
+/* Hover Highlight for Step Circle & Connector Line */
+ol:not(.toc ol) > li:hover::before {
+    border-color: var(--step-active-color);
+    color: var(--step-active-color);
+    background-color: var(--bg-soft-blue);
+}
+
+ol:not(.toc ol) > li:hover::after {
+    border-left-color: var(--step-active-color);
+}
+
+/* Clean Spacing Inside Step Items */
+ol:not(.toc ol) > li > p:first-child {
+    margin-bottom: 6px;
+}
+
+ol:not(.toc ol) > li > p:last-child {
+    margin-bottom: 0;
 }
 
 hr {
