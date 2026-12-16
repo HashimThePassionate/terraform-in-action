@@ -1117,8 +1117,8 @@ Is ke ilawa, function ke andar diye jane wale arguments khud bhi **expressions**
 * Is `locals` block ko aap apne Terraform project ki root directory ya kisi module ki `locals.tf` (ya `main.tf`) file mein rakh sakte hain (jahan `var.environment` variable pehle se define ho).
 * Isay test karne ke liye apni project directory mein terminal khol kar `terraform console` chalayein aur wahan ek-ek function likh kar ya `local.env_label` type karke Enter dabayein taake foran output dekh sakein.
 
+**Listing 4.15 Using functions to transform data**
 ```hcl
-Listing 4.15 Using functions to transform data
 locals { #A
   is_dev    = startswith(var.environment, "dev-") #B
   env_name  = split(var.environment, "-")[1] #C
@@ -1141,7 +1141,7 @@ locals { #A
 
 ## 4.3.2 The Standard Library
 
-Terraform apne sath functions ki ek mukammal **standard library** (`[https://mng.bz/6ewG](https://mng.bz/6ewG)`) le kar aata hai jo Terraform CLI ke andar hi pehle se maujood hoti hai. **Terraform 1.8** ke release hone se pehle sirf yahi built-in standard functions hi dastiyab thay, aur koi developer apni taraf se naya function nahi bana sakta tha.
+Terraform apne sath functions ki ek mukammal **standard library** [https://mng.bz/6ewG](https://mng.bz/6ewG) le kar aata hai jo Terraform CLI ke andar hi pehle se maujood hoti hai. **Terraform 1.8** ke release hone se pehle sirf yahi built-in standard functions hi dastiyab thay, aur koi developer apni taraf se naya function nahi bana sakta tha.
 
 Lekin **Terraform aur OpenTofu v1.8** se shuru hote hue ab yeh mumkin ho gaya hai ke functions ko seedha **providers** (jaise AWS, Kubernetes, ya kisi custom provider) ke andar hi build kiya ja sake.
 
@@ -1183,8 +1183,8 @@ Computer science ki istilah (terminology) mein functions ko do buniyadi qismon m
 
 1. **Pure Function:** Ek pure function woh hota hai jo **ek hi jaise inputs dene par hamesha bilkul ek hi jaisa return value (jawab)** deta hai, chahe aap usay aaj chalayein ya kal, ek baar chalayein ya hazar baar. Misal ke taur par, agar koi function do numbers ko aapas mein jama karta hai, toh aap hamesha yahi tawaqqa rakhenge ke woh unhi numbers se wahi natija dega (`2 + 2` hamesha `4` hi hota hai). Terraform ke zyada tar functions **pure functions** hain aur un ke istemal mein kisi khaas ehtiyat ki zaroorat nahi parti.
 2. **Impure Function:** Is ke bar-aks, ek impure function **har baar call kiye jane par mukhtalif (alag) natija** de sakta hai, bhale hi usay koi input na diya gaya ho ya ek hi input diya gaya ho. Impure functions ki do sab se aam misalein yeh hain:
-* **Random functions** (jo har baar koi naya ittefaqiya number ya ID banate hain, jaise `uuid()`).
-* **Current time batane wale functions** (jo us lamhe ka waqt batate hain, jaise `timestamp()`). Chunkay waqt hamesha aage barh raha hota hai, is liye maujooda waqt batane wale function se aapko har baar ek naya aur mukhtalif jawab hi milega. Aur agar koi random function har baar ek hi value wapas kare, toh woh phir random hi nahi rahega!
+    * **Random functions** (jo har baar koi naya ittefaqiya number ya ID banate hain, jaise `uuid()`).
+    * **Current time batane wale functions** (jo us lamhe ka waqt batate hain, jaise `timestamp()`). Chunkay waqt hamesha aage barh raha hota hai, is liye maujooda waqt batane wale function se aapko har baar ek naya aur mukhtalif jawab hi milega. Aur agar koi random function har baar ek hi value wapas kare, toh woh phir random hi nahi rahega!
 
 **Terraform Mein Impure Functions Ka Khatra:**
 
@@ -1202,14 +1202,13 @@ Agar aap kisi resource ki configuration tayyar karne ke liye koi impure function
 * Yeh misal aap kisi bhi test Terraform directory ki `main.tf` file mein rakh kar samajh sakte hain (jahan AWS provider configure ho).
 * Jab aap is par baar-baar `terraform plan` chalayenge, toh har baar `id` tag ki value badalti hui nazar aayegi.
 
+**Listing 4.16 Example of UUID function forcing constant changes**
 ```hcl
-Listing 4.16 Example of UUID function forcing constant changes
 resource "aws_instance" "example" {
   tags = {
     id = uuid() #A
   }
 }
-
 #A This will have a new value every plan, so changes will always be required.
 ```
 
