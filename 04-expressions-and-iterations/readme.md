@@ -809,8 +809,8 @@ Ab aaiye dekhte hain ke real-world Terraform code mein functions aur math operat
 * Is `locals` block ko aap apne Terraform module ya root project ki `locals.tf` (ya `main.tf`) file mein likh sakte hain (jahan `var.active_availability_zones` pehle se define ho).
 * Isay test karne ke liye apni project directory mein `terraform console` chalayein aur wahan `local.needed_subnets` type karke Enter dabayein, ya `terraform plan` chala kar verify karein.
 
+**Listing 4.9 Math with functions and operators**
 ```hcl
-Listing 4.9 Math with functions and operators
 locals {
   availability_zones = min(var.active_availability_zones, 3) #A
   needed_subnets     = local.availability_zones * 2 #B
