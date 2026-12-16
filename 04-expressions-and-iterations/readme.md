@@ -695,6 +695,10 @@ Is maqam par humne apne module ko ek sada aur single instance chalane wale modul
 * Systems Manager ke zariye bina SSH keys ke connect hone ko support karta hai, aur
 * Hamare users ko is baat ki ijazat deta hai ke woh kisi bhi AWS system ki permissions khud grant kar sakein (jaisa ke **Figure 4.2** mein dikhaya gaya hai).
 
+<div align="center">
+  <img src="./images/4.2.png" width="600"/>
+</div>
+
 **Figure 4.2 Ka Step-By-Step Breakdown (The resources we create are circles. We also pull in the AWS subnet as a variable and look up the AWS Machine Image and SSM policies.):**
 
 Figure 4.2 hamare updated module ke mukammal architecture aur resources ke darmiyan talluq (dependencies) ko visual shakal mein dikhati hai:
@@ -722,10 +726,10 @@ Hamare users in tamam naye features ko sirf ek sada se `module` block ke zariye 
 * Yeh code aap apni root / consumer Terraform directory ki `main.tf` file mein likhenge (jahan se aap apne GitHub par published module ko call kar rahe hain).
 * Ise chalane ke liye pehle `terraform init` (taake GitHub se updated module download ho sake), phir `terraform plan`, aur aakhir mein `terraform apply` run karenge.
 
+**Listing 4.8 Using our updated module**
 ```hcl
-Listing 4.8 Using our updated module
 module "my_instances" {
-  source                 = "github.com/YOUR_GITHUB_USERNAME/terraform_aws_instance" #A
+  source                 = "github.com/HashimThePassionate/terraform_aws_instance" #A
   instance_count         = 5 #B
   subnet_id              = var.subnet_id
   name_prefix            = "example" #C
@@ -745,7 +749,7 @@ module "my_instances" {
 **Listing 4.8 Ki Mukammal Line-Dar-Line Wazahat:**
 
 * `module "my_instances" {`: Yeh root configuration mein hamare module ko call karne wala block hai.
-* `source = "[github.com/YOUR_GITHUB_USERNAME/terraform_aws_instance](https://github.com/YOUR_GITHUB_USERNAME/terraform_aws_instance)" #A`: Yeh module ka code ab seedha GitHub repository se pull kar raha hai.
+* `source = "[github.com/HashimThePassionate/terraform_aws_instance](https://github.com/HashimThePassionate/terraform_aws_instance)" #A`: Yeh module ka code ab seedha GitHub repository se pull kar raha hai.
 * `instance_count = 5 #B`: Yeh module ko batata hai ke ek hi waqt mein 5 EC2 servers create karne hain.
 * `subnet_id = var.subnet_id`: Yeh root module ke subnet variable ko aage module mein pass kar raha hai.
 * `name_prefix = "example" #C`: Is se banne wale tamam 5 servers ke unique naam `"example-"` se shuru honge (`example-0` se le kar `example-4` tak), aur IAM role/profile ka naam `example-instance-role` hoga.
