@@ -638,8 +638,8 @@ Khushqismati se humne pichle feature mein apna IAM role pehle hi set up kar liya
 
 * `data "aws_iam_policy" "ssm_arn"` ko module ki `data.tf` (ya `main.tf`) file (`terraform_aws_instance/data.tf`) mein shamil karein.
 
+**Listing 4.6 Using a data source to find the AWS managed policy** 
 ```hcl
-Listing 4.6 Using a data source to find the AWS managed policy 
 data "aws_iam_policy" "ssm_arn" {
   arn = "arn:aws:iam::aws:policy/AmazonSSMManagedEC2InstanceDefaultPolicy" #A
 }
@@ -658,8 +658,8 @@ Ab hum **`aws_iam_role_policy_attachment`** resource ka istemal karke is policy 
 * `variable "enable_systems_manager"` ko module ki `variables.tf` file (`terraform_aws_instance/variables.tf`) mein shamil karein.
 * `resource "aws_iam_role_policy_attachment" "ssm_attach"` ko module ki `main.tf` file (`terraform_aws_instance/main.tf`) mein shamil karein.
 
+**Listing 4.7 Session manager**
 ```hcl
-Listing 4.7 Session manager
 variable "enable_systems_manager" {
   type        = bool
   description = "When enabled the Systems Manager IAM Policy will be attached to the instance."
