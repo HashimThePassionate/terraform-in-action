@@ -866,8 +866,8 @@ Equality operator istemal karte waqt aisi ghalatiyon se bachne ke do tareeqe hai
 
 * Is `locals` block ko aap kisi bhi `.tf` file (jaise `locals.tf` ya `main.tf`) mein rakh sakte hain, ya phir seedha `terraform console` mein in expressions ko ek-ek karke type karke inka result dekh sakte hain.
 
+**Listing 4.10 Examples of comparison operators**
 ```hcl
-Listing 4.10 Examples of comparison operators
 locals {
   alpha   = 15 > 15 #A
   beta    = 15 >= 15 #B
@@ -918,8 +918,8 @@ Aapko data types wali guftagu se yaad hoga ke **booleans** woh values hoti hain 
 
 * Is `locals` block ko aap kisi `.tf` file (jaise `locals.tf`) mein shamil kar sakte hain (jahan `var.servers` aur `var.feature_enabled` variables define hon), ya `terraform console` mein in expressions ko test kar sakte hain.
 
+**Listing 4.11 Examples of boolean operators**
 ```hcl
-Listing 4.11 Examples of boolean operators 
 locals {
   is_true         = true || false
   is_false        = true && false
@@ -955,8 +955,8 @@ Jab aap modules bana rahe hon, toh aap ek **boolean variable** accept kar sakte 
 
 * Yeh resource block aapke EC2 module ki `main.tf` file (`terraform_aws_instance/main.tf`) mein shamil hota hai (jahan `var.enable_systems_manager`, `aws_iam_role.main`, aur `aws_iam_policy.policy` maujood hon).
 
+**Listing 4.12 Condition expressions to enable a resource**
 ```hcl
-Listing 4.12 Condition expressions to enable a resource
 resource "aws_iam_role_policy_attachment" "ssm_attach" {
   count      = var.enable_systems_manager ? 1 : 0 #A
   role       = aws_iam_role.main.name
@@ -990,9 +990,8 @@ Doosre expressions ki tarah conditional expression bhi sirf `count` meta paramet
 
 * Is code ko aap ek networking module directory (maslan `terraform_aws_network/`) mein rakh sakte hain: `variable "use_nat_instance"` ko `variables.tf` mein, `module "nat_instance"` aur `module "nat_gateway"` ko `main.tf` mein, aur `output "nat_ip_address"` ko `output.tf` mein (is ke sath `./modules/nat_instance` aur `./modules/nat_gateway` folders mein dono submodules maujood hone chahiye).
 
+**Listing 4.13 Conditional expressions to toggle modules**
 ```hcl
-Listing 4.13 Conditional expressions to toggle modules
-
 variable "use_nat_instance" {
   description = "When enabled a NAT Instance will be used instead of a NAT Gateway"
   type        = bool
@@ -1059,8 +1058,8 @@ Agarchay aap Terraform ke built-in order of operations par bharosa kar sakte hai
 
 * Is `locals` block ko aap kisi `.tf` file (jaise `locals.tf`) mein shamil kar sakte hain (jahan `var.multiple` ek boolean variable ho), ya phir `terraform console` mein in dono expressions ko run karke verify kar sakte hain ke dono ka jawab ek hi aata hai.
 
+**Listing 4.14 Operator ordering and readability** 
 ```hcl
-Listing 4.14 Operator ordering and readability 
 locals {
   confusing = 2 + 4 / 5 * var.multiple ? 4 : 9 - 7 #A
   clearer   = 2 + ((4 / 5) * (var.multiple ? 4 : 9 - 7)) #B
