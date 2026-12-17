@@ -1232,7 +1232,7 @@ Lekin jab baat **bari aur lambi strings** ki aati hai (jaise koi poori configura
 
 Agar aapke paas ek bohat bari string hai jis mein aapko **koi bhi tabdeeli karne ki zaroorat nahi hai** (yani woh bilkul static aur fixed text hai), toh usay manage karne ka ek nihayat aasan aur sahulat-bakhsh tareeqa yeh hai ke aap usay alag se kisi file mein store kar dein.
 
-Terraform ka **`file` function** (`[https://mng.bz/oKmN](https://mng.bz/oKmN)`) ek file ka rasta (path) input ke taur par leta hai aur us file ke andar likhe gaye tamam text (contents) ko parh kar ek **string** ki shakal mein wapas (return) kar deta hai. Is tareeqe se aapko bohat lambi-chaudi strings seedha apne `.tf` code ke andar thonsni nahi partin, jis se aapka Terraform code bilkul saaf-suthra rehta hai.
+Terraform ka **`file` function** ([https://mng.bz/oKmN](https://mng.bz/oKmN)) ek file ka rasta (path) input ke taur par leta hai aur us file ke andar likhe gaye tamam text (contents) ko parh kar ek **string** ki shakal mein wapas (return) kar deta hai. Is tareeqe se aapko bohat lambi-chaudi strings seedha apne `.tf` code ke andar thonsni nahi partin, jis se aapka Terraform code bilkul saaf-suthra rehta hai.
 
 Jab aap `file` function istemal karte hain, toh uske sath Terraform ki taraf se faraham karda ek khaas **`path` value** (built-in object) istemal karna bohat aam hai. Yeh ek aisa object hai jis ke andar **teen (3) ahem values** maujood hoti hain:
 
@@ -1252,12 +1252,26 @@ Jab aap AWS par ek naya EC2 Linux server launch karte hain, toh aap chahte hain 
 * Phir apne module ki `main.tf` file (`<module_dir>/main.tf`) mein neeche diya gaya `aws_instance` resource likhein.
 * Isay test karne ke liye root directory mein `terraform plan` chalayein—Terraform `cloud-init.txt` ka poora text parh kar `user_data` attribute mein shamil kar dega.
 
+**Listing 4.17 file_function example**
 ```hcl
-Listing 4.17 file_function example
+# main.tf
 resource "aws_instance" "cloud_init_file" {
   user_data = file("${path.module}/files/cloud-init.txt") #A
 }
 #A Cloud Init scripts can be really long, so we store it in a file.
+```
+
+**files/cloud-init.txt**
+
+```txt
+#!/bin/bash
+set -euo pipefail
+
+apt-get update -y
+apt-get install -y nginx
+systemctl enable nginx
+systemctl start nginx
+echo "Hello from cloud-init on AWS!" > /var/www/html/index.html
 ```
 
 **Listing 4.17 Ki Tafseeli Tashreeh:**
@@ -1268,7 +1282,7 @@ resource "aws_instance" "cloud_init_file" {
 
 ## 4.4.2 The Templatefile Function
 
-**`templatefile` function** (`[https://mng.bz/nRvv](https://mng.bz/nRvv)`) kaam karne mein bilkul `file` function jaisa hi hai, **siwaye is ke ke yeh us file ko ek template ke taur par istemal karte hue uske andar string interpolation aur buniyadi iteration (loops aur if/else) ko bhi support karta hai!**
+**`templatefile` function** ([https://mng.bz/nRvv](https://mng.bz/nRvv)) kaam karne mein bilkul `file` function jaisa hi hai, **siwaye is ke ke yeh us file ko ek template ke taur par istemal karte hue uske andar string interpolation aur buniyadi iteration (loops aur if/else) ko bhi support karta hai!**
 
 Is function ko bohat aksar kisi software program ya system ko faraham ki jane wali **pechida (complex) configuration files** tayyar karne ke liye istemal kiya jata hai. Misal ke taur par, agar aap ek aisi service configure kar rahe hain jo **Nginx** (jo ke ek bohat hi mashhoor HTTP reverse proxy aur web server hai) istemal karti hai, toh aap ek template file bana kar us mein server names, ports, ya backend IPs dynamically bhar kar bilkul waisi hi `.conf` configuration file generate kar sakte hain jaisi Nginx ko chahiye hoti hai.
 
@@ -1283,8 +1297,8 @@ Is function ko bohat aksar kisi software program ya system ko faraham ki jane wa
 * Phir apne module ki `main.tf` file (`<module_dir>/main.tf`) mein neeche diya gaya `aws_instance` block shamil karein (jahan `var.enable_backups` aur `var.name` define hon).
 * Run karne ke liye `terraform plan` chalayein; aap plan ke output mein dekhenge ke template render ho kar final script ban chuka hai.
 
+**Listing 4.18 templatefile function example**
 ```hcl
-Listing 4.18 templatefile function example
 resource "aws_instance" "template_file" {
   user_data = templatefile("${path.module}/templates/cloud-init.tftpl", { #A
     services = ["nomad", "consul"], #B
@@ -1294,6 +1308,29 @@ resource "aws_instance" "template_file" {
 }
 #A By switching from file to templatefile we can add logic and variables to our configuration.
 #B These variables will be available inside of the template.
+```
+
+**templates/cloud-init.tftpl**
+```hcl
+#!/bin/bash
+set -euo pipefail
+
+# Hostname set karna
+hostnamectl set-hostname "${hostname}"
+
+# Configured services par loop chalana
+%{ for svc in services ~}
+echo "Configuring service: ${svc}"
+systemctl enable "${svc}" 2>/dev/null || true
+%{ endfor ~}
+
+# Conditional block: backups enable hon ya nahi
+%{ if backups ~}
+echo "Backups are ENABLED for ${hostname}"
+mkdir -p /var/backups/node-data
+%{ else ~}
+echo "Backups are DISABLED for ${hostname}"
+%{ endif ~}
 ```
 
 **Listing 4.18 Ki Tafseeli Tashreeh:**
@@ -1308,7 +1345,7 @@ resource "aws_instance" "template_file" {
 
 **OpenTofu Aur Terraform v1.9.0 Ka Naya Feature (`templatestring`):**
 
-**OpenTofu** ne ek naye function **`templatestring`** (`[https://mng.bz/vKlx](https://mng.bz/vKlx)`) ki support bhi shamil ki, jo kaam bilkul `templatefile` function ki tarah hi karta hai, lekin bahar kisi file se template load karne ke bajaye **seedha ek string ko hi input ke taur par leta hai**. Is ka faida yeh hai ke aap apne templates ko alag files mein rakhne ke bajaye seedha variables ya locals ki shakal mein code ke andar hi bana sakte hain. Baad mein **Terraform** ne bhi OpenTofu ke is qadam ki pairwi ki aur **Terraform v1.9.0** mein isi `templatestring` function ko shamil kar diya.
+**OpenTofu** ne ek naye function **`templatestring`** ([https://mng.bz/vKlx](https://mng.bz/vKlx)) ki support bhi shamil ki, jo kaam bilkul `templatefile` function ki tarah hi karta hai, lekin bahar kisi file se template load karne ke bajaye **seedha ek string ko hi input ke taur par leta hai**. Is ka faida yeh hai ke aap apne templates ko alag files mein rakhne ke bajaye seedha variables ya locals ki shakal mein code ke andar hi bana sakte hain. Baad mein **Terraform** ne bhi OpenTofu ke is qadam ki pairwi ki aur **Terraform v1.9.0** mein isi `templatestring` function ko shamil kar diya.
 
 ## 4.4.3 String Template Language
 
@@ -1333,14 +1370,13 @@ Sab se aasan misal mein, hum kisi boolean flag ke enable ya disable hone ki buni
 
 * Yeh code kisi `.tf` file ka hissa nahi hai, balkay yeh ek **template file** (jaise `templates/config.tftpl`) ke andar likha jata hai jise baad mein `templatefile()` ke zariye render kiya jata hai (jahan `enable_feature` ek boolean variable ke taur par pass kiya gaya ho).
 
+**Listing 4.19 Using branches in templates** 
 ```hcl
-Listing 4.19 Using branches in templates 
 %{ if enable_feature }
   feature_flag = 1 #A
 %{ else }
   feature_flag = 0 #B
 %{ endif }
-
 #A This line is printed if the enable_feature variable is true.
 #B This line is printed if the enable_feature variable is false.
 ```
@@ -1361,11 +1397,10 @@ Hum apne template expressions (`${ ... }`) ke andar Terraform ke built-in **func
 
 * Yeh syntax bhi aapki `.tftpl` template file (maslan `templates/example.tftpl`) ke andar likha jata hai, jise `templatefile()` function ke zariye `value`, `OptionA`, aur `OptionB` variables pass karke run kiya jata hai.
 
+**Listing 4.20 Expressions in templates**
 ```hcl
-Listing 4.20 Expressions in templates
 ${value * 2} #A
 ${max(OptionA, OptionB)} #B
-
 #A This will multiple the value by two, convert it to a string, and print the new string.
 #B This runs the function `max` on the two values to get the largest one, which it converts to a string and prints.
 ```
@@ -1383,8 +1418,8 @@ Is se bhi zyada zabardast baat yeh hai ke hum apne templates ke andar **iteratio
 
 * Yeh loops bhi `.tftpl` template file ke andar likhe jate hain, jinhein `templatefile()` ke zariye `variable_object` (ek map) aur `variable_list` (ek list) pass karke render kiya jata hai.
 
+**Listing 4.21 Iterating over collections in templates** 
 ```hcl
-Listing 4.21 Iterating over collections in templates 
 %{ for key, value in variable_object } #A
 ${key}  ${value}
 %{ endfor }
@@ -1392,7 +1427,6 @@ ${key}  ${value}
 %{ for value in variable_list } #B
 ${value}
 %{ endfor }
-
 #A This block prints they key and value separated by a tab.
 #B This block will print each value in the list.
 ```
@@ -1414,8 +1448,8 @@ Templates ko access karne ka wahid rasta sirf `templatefile` function hi nahi ha
 
 * Yeh sirf purane (legacy) modules ko samajhne ke liye dikhaya gaya hai—purane code mein yeh `main.tf` ya `data.tf` mein hota tha, jahan sath mein `example.tftpl` file maujood hoti thi. Naye projects mein isay bilkul istemal nahi karna chahiye.
 
+**Listing 4.22 The template_file resource example**
 ```hcl
-Listing 4.22 The template_file resource example
 data "template_file" "main" { #A
   template = file("${path.module}/example.tftpl") #B
   vars = { #C
@@ -1461,8 +1495,8 @@ Is ke bajaye, aapke liye kahin zyada behtar yeh hai ke aap apne data ko pehle se
 * Is `locals` block ko aap kisi bhi `.tf` file (jaise `locals.tf` ya `main.tf`) mein rakh sakte hain (jahan `var.name` ek string variable ho).
 * Isay test karne ke liye `terraform console` mein `local.json_config` aur `local.yaml_config` type karke dekhein ke Terraform kaise khud-ba-khud valid JSON aur YAML generate karta hai.
 
+**Listing 4.23 JSON and YAML encoding with strings and functions**
 ```hcl
-Listing 4.23 JSON and YAML encoding with strings and functions
 locals {
   json_string = <<EOT
   "{ #A
@@ -1488,8 +1522,8 @@ locals {
 
 Jab aap Terraform mein JSON ya YAML string banate hain, toh `<<EOT` (Heredoc) aksar ek **anti-pattern** hota hai—khaas kar jab andar `${var.name}` ya quotes aayein, toh syntax aur escaping mein ghalati ka khatra rehta hai. Is ke muqable native `jsonencode()` aur `yamlencode()` functions zyada saaf-suthra aur safe hain.
 
+**Listing 4.23**
 ```hcl
-# Listing 4.23
 locals {
   # Native HCL object banayein (Heredoc ki bajaye)
   config_object = {
