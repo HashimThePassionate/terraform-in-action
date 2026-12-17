@@ -2420,8 +2420,8 @@ Ab tak hamari tamam misalon ne output mein sirf **lists** hi wapas ki hain. Leki
 
 In dono outputs ko pehchanne aur likhne ka farq nihayat aasan hai:
 
-* **List Output (`[ ... ]`):** Jo `for` statement output mein ek list wapas karti hai, uske gird **square brackets `[...]**` lagayi jati hain.
-* **Object Output (`{ ... }`):** Jo `for` statement output mein ek object wapas karti hai, uske gird **curly brackets `{...}**` lagayi jati hain.
+* **List Output (`[ ... ]`):** Jo `for` statement output mein ek list wapas karti hai, uske gird **`square brackets [...]`** lagayi jati hain.
+* **Object Output (`{ ... }`):** Jo `for` statement output mein ek object wapas karti hai, uske gird **`curly brackets {...}`** lagayi jati hain.
 
 Is ke ilawa, jab aap output mein ek **object** bana rahe hon, toh sirf ek akeli value wapas karna kaafi nahi hota—balkay list ke bar-aks yahan aapko har entry ke liye ek **`key` aur uski `value` dono** wapas karne parte hain. Is kaam ko mumkin banane ke liye Terraform ke paas ek khaas operator hai jo sirf isi makhsoos jagah par istemal hota hai: **`=>` operator** (jisay arrow operator bhi kehte hain, yani `key => value`).
 
@@ -2430,7 +2430,7 @@ Is ke ilawa, jab aap output mein ek **object** bana rahe hon, toh sirf ek akeli 
 * Is `locals` block ko aap apne project ki `locals.tf` (ya `main.tf`) file mein rakh sakte hain (jahan `var.list` strings ki ek list ho, maslan `["apple", "banana"]`).
 * Isay test karne ke liye `terraform console` mein `{ for s in ["apple", "banana"] : s => md5(s) }` chala kar dekhein. *(Note: Listing 4.40 mein writer ne loop variable ka naam `x` likha hai aur aage `s => md5(s)` likh diya hai—asli Terraform code chalate waqt dono jagah ek hi variable naam yaani `for s in var.list : s => md5(s)` likhna zaroori hai).*
 
-**Listing 4.40 Using for expressions with different outputs **
+**Listing 4.40 Using for expressions with different outputs**
 ```hcl
 locals {
  #A
@@ -2527,9 +2527,9 @@ locals {
 * `variable "object_config"` ko `variables.tf` mein aur `locals` block ko `locals.tf` file mein rakh sakte hain.
 * Isay test karne ke liye `terraform console` mein dono expressions chala kar dekhein—dono bilkul ek hi jaisi IDs ki list wapas karengi.
 
-**Listing 4.43 Removing for boilerplate with splat expressions
+**Listing 4.43 Removing for boilerplate with splat expressions**
 ```hcl
-**variable "object_config" {
+variable "object_config" {
   type = list(object({
     id   = string
     type = string
