@@ -1801,8 +1801,8 @@ Aaiye samajhte hain ke Terraform yeh automatic tabdeeli kin halaton mein karta h
 * Is `locals` block ko aap apne Terraform project ki root directory ya kisi module ki `locals.tf` (ya `main.tf`) file mein likh sakte hain.
 * Isay chala kar test karne ke liye apni project directory mein terminal khol kar `terraform console` run karein, aur phir `local.pi_string` ya `substr(3.14159, 0, 4)` type karke Enter dabayein taake aap dekh sakein ke Terraform ne number ko kaise string bana kar uske pehle 4 characters nikal liye.
 
+**Listing 4.29 Implicit type conversion from number to string**
 ```hcl
-Listing 4.29 Implicit type conversion from number to string
 locals { #A
   long_pi   = 3.14159
   pi_string = substr(local.long_pi, 0, 4) #B
@@ -1821,8 +1821,6 @@ locals { #A
 * Doosra argument `0` batata hai ke bilkul pehle character (index `0`, yani `'3'`) se katna shuru karo.
 * Teesra argument `4` batata hai ke kul **4 characters** kaat kar nikalo (`'3'`, `'.'`, `'1'`, `'4'`).
 * Natije mein `pi_string` ko string `"3.14"` wapas milti hai.
-
-
 * `}`: Locals block yahan band hota hai.
 
 ## 4.6.2 The ToType Functions
@@ -1847,8 +1845,8 @@ Is ke ilawa in functions ka ek aur bohat hi aam istemal **lists ko sets mein tab
 * `locals` block ko aap apne module ki `locals.tf` (ya `main.tf`) mein aur `output "feature_enabled"` ko module ki `output.tf` file mein rakh sakte hain.
 * Isay test karne ke liye apni project directory mein `terraform apply` (ya `terraform console` mein `tobool("true")`) chala kar output check karein; output ki value bina quotes ke `true` (boolean) dikhai degi.
 
+**Listing 4.30 Explicit type conversion with totype functions**
 ```hcl
-Listing 4.30 Explicit type conversion with totype functions
 locals {
   enable_flag = "true"
 }
@@ -1897,9 +1895,8 @@ Is ke bajaye, yeh functions **ek bilkul nayi value return karte hain** jis par m
 * Is code ko aap kisi bhi test Terraform directory ki `main.tf` file mein rakh sakte hain (is ke liye `hashicorp/random` provider ki zaroorat hogi).
 * Ise chalane ke liye pehle `terraform init` (taake `random` provider download ho sake), phir `terraform apply` chalayein—aap dekhenge ke `random_uuid.visible_uuid.result` screen par nazar aayega, jabke `local.sensitive_uuid` ko agar kisi output mein dikhayein toh woh `(sensitive value)` ban chuka hoga.
 
+**Listing 4.31 Sensitive and nonsensitive**
 ```hcl
-Listing 4.31 Sensitive and nonsensitive
-
 resource "random_uuid" "visible_uuid" { #A
  #B
 }
