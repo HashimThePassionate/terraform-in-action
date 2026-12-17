@@ -30,7 +30,7 @@
     --bullet-yellow: #af1aff;
 
     /* Unordered Bullet & Vertical Dot Connector Variables */
-    --ul-bullet-size: 8px;
+    --ul-bullet-size: 9px;
     --ul-bullet-gap: 16px;
     --ul-bullet-color: #64748b;
     --ul-bullet-hover: var(--bullet-yellow);
@@ -176,8 +176,26 @@ h6:hover {
 }
 
 /* ==========================================================
-   Unordered Bullets (Vertical Dot Line) & Step-by-Step Ordered Lists
+   Interactive Unordered Bullets (No Background / No Border Box)
    ========================================================== */
+@keyframes bullet-pulse {
+    0% {
+        box-shadow:
+            0 0 0 0 rgba(175, 26, 255, 0.5),
+            0 0 12px rgba(175, 26, 255, 0.45);
+    }
+    70% {
+        box-shadow:
+            0 0 0 7px rgba(175, 26, 255, 0),
+            0 0 16px rgba(175, 26, 255, 0.6);
+    }
+    100% {
+        box-shadow:
+            0 0 0 0 rgba(175, 26, 255, 0),
+            0 0 12px rgba(175, 26, 255, 0.45);
+    }
+}
+
 ul, ol {
     margin-top: 0;
     margin-bottom: 1.2em;
@@ -198,14 +216,16 @@ ul ul, ol ol, ul ol, ol ul {
 /* Unordered Bullet Items */
 ul:not(.toc ul) > li {
     position: relative;
-    padding-left: calc(var(--ul-bullet-size) + var(--ul-bullet-gap));
-    padding-bottom: 14px;
+    padding-left: calc(var(--ul-bullet-size) + var(--ul-bullet-gap)) !important;
+    padding-bottom: 14px !important;
     margin-bottom: 0 !important;
-    background-color: transparent;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 
 ul:not(.toc ul) > li:last-child {
-    padding-bottom: 2px;
+    padding-bottom: 2px !important;
 }
 
 /* Bullet Dot */
@@ -219,7 +239,11 @@ ul:not(.toc ul) > li::before {
     border-radius: 50%;
     background-color: var(--ul-bullet-color);
     z-index: 2;
-    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    transition:
+        background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease;
 }
 
 /* Vertical Dotted Connector Line Below Each Bullet Dot */
@@ -233,7 +257,7 @@ ul:not(.toc ul) > li::after {
     border-left: 1.5px dotted var(--ul-line-color);
     transform: translateX(-0.75px);
     z-index: 1;
-    transition: border-left-color 0.2s ease;
+    transition: border-left-color 0.2s ease, opacity 0.2s ease;
 }
 
 ul:not(.toc ul) > li:last-child::after {
@@ -249,16 +273,17 @@ ul:not(.toc ul) ul > li::before {
     box-sizing: border-box;
 }
 
+/* Interactive Bullet & Line on Hover Only */
 ul:not(.toc ul) > li:hover {
-    background-color: transparent;
-    border-color: transparent;
-    box-shadow: none;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 
 ul:not(.toc ul) > li:hover::before {
     background-color: var(--ul-bullet-hover);
-    box-shadow: 0 0 0 4px rgba(175, 26, 255, 0.14);
-    transform: scale(1.15);
+    transform: scale(1.45);
+    animation: bullet-pulse 1.2s infinite;
 }
 
 ul:not(.toc ul) > li:hover::after {
@@ -268,15 +293,17 @@ ul:not(.toc ul) > li:hover::after {
 ul:not(.toc ul) ul > li:hover::before {
     background-color: var(--ul-bullet-hover);
     border-color: var(--ul-bullet-hover);
-    box-shadow: 0 0 0 3px rgba(175, 26, 255, 0.14);
-    transform: scale(1.1);
+    transform: scale(1.35);
+    animation: bullet-pulse 1.2s infinite;
 }
 
 ul:not(.toc ul) > li > p:last-child {
     margin-bottom: 0;
 }
 
-/* Step-by-Step Numbered Ordered Lists */
+/* ==========================================================
+   Step-by-Step Numbered Ordered Lists (No Background / No Border Box)
+   ========================================================== */
 ol:not(.toc ol) {
     list-style: none !important;
     counter-reset: step-counter;
@@ -288,14 +315,16 @@ ol:not(.toc ol) {
 ol:not(.toc ol) > li {
     position: relative;
     counter-increment: step-counter;
-    padding-left: calc(var(--step-circle-size) + var(--step-gap));
-    padding-bottom: 22px;
+    padding-left: calc(var(--step-circle-size) + var(--step-gap)) !important;
+    padding-bottom: 22px !important;
     margin-bottom: 0 !important;
-    background-color: transparent;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 
 ol:not(.toc ol) > li:last-child {
-    padding-bottom: 4px;
+    padding-bottom: 4px !important;
 }
 
 ol:not(.toc ol) > li::before {
@@ -317,7 +346,12 @@ ol:not(.toc ol) > li::before {
     justify-content: center;
     box-sizing: border-box;
     z-index: 2;
-    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    transition:
+        border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 ol:not(.toc ol) > li::after {
@@ -330,17 +364,27 @@ ol:not(.toc ol) > li::after {
     border-left: 1.5px dotted var(--step-line-color);
     transform: translateX(-0.75px);
     z-index: 1;
-    transition: border-left-color 0.2s ease;
+    transition: border-left-color 0.22s ease, opacity 0.22s ease;
 }
 
 ol:not(.toc ol) > li:last-child::after {
     display: none;
 }
 
+ol:not(.toc ol) > li:hover {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
 ol:not(.toc ol) > li:hover::before {
     border-color: var(--step-active-color);
-    color: var(--step-active-color);
-    background-color: var(--bg-soft-blue);
+    color: #ffffff;
+    background-color: var(--step-active-color);
+    box-shadow:
+        0 0 0 4px rgba(9, 105, 218, 0.16),
+        0 4px 12px rgba(9, 105, 218, 0.32);
+    transform: scale(1.12);
 }
 
 ol:not(.toc ol) > li:hover::after {
