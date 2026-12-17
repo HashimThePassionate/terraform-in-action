@@ -1939,10 +1939,8 @@ Agar aap in dono functions (`sensitive()` ya `nonsensitive()`) mein se kisi ka b
 `try` function ke do sab se aam aur practical istemal yeh hain:
 
 1. **Default Value Faraham Karna:** Kisi aisi expression ke liye pehle se ek backup ya default value rakhna jo kuch makhsoos inputs dene par fail ho sakti hai (maslan kisi map ya list mein se koi aisi key nikalna jo shayad maujood hi na ho). Is maqsad ke liye `try` statement mein:
-* **Pehla argument:** Woh asal expression di jati hai jo fail ho sakti hai.
-* **Doosra argument:** Woh safe default value di jati hai jo pehli expression ke fail hone ki surat mein wapas milegi.
-
-
+    * **Pehla argument:** Woh asal expression di jati hai jo fail ho sakti hai.
+    * **Doosra argument:** Woh safe default value di jati hai jo pehli expression ke fail hone ki surat mein wapas milegi.
 2. **Optional Resources Ke Attributes Lookup Karna:** `try` statements ko un **optional resources** ke attributes (jaise `.id` ya `.arn`) nikalne ke liye bhi bohat zyada istemal kiya jata hai jin par `count` meta-argument laga ho—jahan kisi user input ki buniyad par `count` ya toh `0` hota hai ya `1`. (Yaad rahe ke jab kisi resource ka `count = 0` hota hai toh woh resource ek khali list `[]` ban jata hai, aur agar aap seedha `aws_instance.main[0].id` likhein toh Terraform index error de kar crash ho jata hai; `try()` is error ko bacha leta hai).
 
 **File Location Aur Kaise Run Karein:**
@@ -1950,8 +1948,8 @@ Agar aap in dono functions (`sensitive()` ya `nonsensitive()`) mein se kisi ka b
 * Yeh `output "instance_id"` block aap apne reusable module ya root project ki `output.tf` file (maslan `terraform_aws_instance/output.tf`) mein likhenge (jahan `resource "aws_instance" "main"` par `count` laga ho).
 * Isay test karne ke liye `count = 0` rakh kar `terraform plan` ya `terraform apply` chalayein—aap dekhenge ke bina kisi index error ke output ki value `null` aayegi, aur jab `count = 1` hoga toh asal EC2 instance ki ID wapas aayegi.
 
+**Listing 4.32 Using the try function to test a dynamic resource**
 ```hcl
-Listing 4.32 Using the try function to test a dynamic resource
 output "instance_id" {
   value = try(aws_instance.main[0].id, null) #A
 }
@@ -1984,8 +1982,8 @@ output "instance_id" {
 * Yeh `variable "number_string"` block aap apne Terraform module ya project ki `variables.tf` file mein shamil karenge.
 * Isay test karne ke liye terminal mein `terraform plan -var="number_string=42"` chalayein toh yeh kamyabi se pass ho jayega, aur agar `terraform plan -var="number_string=abc"` chalayein toh `tonumber("abc")` fail hoga, `can()` `false` dega, aur aapka custom `error_message` screen par nazar aayega.
 
+**Listing 4.33 Using can to give specific error messages**
 ```hcl
-Listing 4.33 Using can to give specific error messages
 variable "number_string" {
   type = string
   validation {
@@ -2003,8 +2001,8 @@ variable "number_string" {
 * `type = string`: Iski data type `string` rakhi gayi hai (maslan kisi external system se number text ki shakal mein aa raha hai).
 * `validation {`: Input validation block shuru ho raha hai taake ghalat input ko shuru mein hi roka ja sake.
 * `condition = can(tonumber(var.number_string)) #A`: Yahan andar se bahar ki taraf amal hota hai:
-1. Pehle `tonumber(var.number_string)` chalta hai. Agar user ne `"123"` pass kiya hai toh `tonumber("123")` usay kamyabi se number `123` bana deta hai, aur bahar baitha `can()` bina error ke chalne ki wajah se **`true`** return karta hai.
-2. Lekin agar user ne `"hello"` pass kiya hai, toh `tonumber("hello")` error phenkega—aur bahar baitha `can()` us error ko pakar kar **`false`** return kar dega, jis se validation fail ho jayegi.
+    1. Pehle `tonumber(var.number_string)` chalta hai. Agar user ne `"123"` pass kiya hai toh `tonumber("123")` usay kamyabi se number `123` bana deta hai, aur bahar baitha `can()` bina error ke chalne ki wajah se **`true`** return karta hai.
+    2. Lekin agar user ne `"hello"` pass kiya hai, toh `tonumber("hello")` error phenkega—aur bahar baitha `can()` us error ko pakar kar **`false`** return kar dega, jis se validation fail ho jayegi.
 
 
 * `error_message = "Although this variable is a string, it is expected to be numeric."`: Jab `condition` `false` hogi toh Terraform ke ajeeb internal function error ke bajaye user ko yeh saaf aur samajh aane wala paigham dikhai dega.
@@ -2061,8 +2059,8 @@ Cloud architecture mein high availability ke liye hum kabhi bhi apne saare serve
 * `resource "aws_instance" "instances"` ko aap usi directory ki `main.tf` file mein shamil karenge (jahan `data.aws_ami.main` pehle se define ho).
 * Isay test karne ke liye root directory mein `terraform plan -var="num_instances=5"` chala kar dekhein ke 5 instances mukhtalif subnets mein kaise taqseem hote hain. (Note: Asli Terraform code run karte waqt agar `subnet_ids` ki type `set(string)` ho toh index `[...]` lagane ke liye usay `tolist(var.subnet_ids)` karna parta hai, kyunke sets mein index nahi hota).
 
+**Listing 4.34 Using the count meta parameter to create resources**
 ```hcl
-Listing 4.34 Using the count meta parameter to create resources
 variable "subnet_ids" {
   description = "A list of subnet ids to launch instances into."
   type        = set(string)
@@ -2115,8 +2113,8 @@ Is tarah round-robin tareeqe se saare servers subnets mein taqseem ho jate hain!
 * `variable "enable_resource"` ko module ki `variables.tf` file mein aur `resource "resource_type" "resource_name"` ko module ki `main.tf` file mein rakha jata hai.
 * Jab user `enable_resource = true` rakhega toh `count = 1` hoga aur resource banega; jab `false` karega toh `count = 0` hoga aur resource nahi banega (ya pehle se bana ho toh delete ho jayega).
 
+**Listing 4.35 count as a toggle**
 ```hcl
-Listing 4.35 count as a toggle
 variable "enable_resource" {
   type    = bool
   default = true
@@ -2175,8 +2173,8 @@ Agar aap seedha ek **`list`** ko `for_each` mein pass karne ki koshish karenge, 
 * Is code ko aap apne module ya project ki `main.tf` (ya `locals` ko `locals.tf` aur resources ko `main.tf`) file mein rakh sakte hain (jahan `var.subnet_id`, `var.vpc_id`, aur `data.aws_ami.main` maujood hon).
 * Isay test karne ke liye `terraform plan` run karein—aap dekhenge ke Terraform do alag EC2 instances (`aws_instance.for_each["web_server"]` aur `aws_instance.for_each["background_processor"]`) aur VPC endpoints tayyar karega. (Note: Listing 4.36 ki line `#J` mein writer ne ghalati se `toset(local.machine_configs)` likh diya hai jahan asal mein `toset(local.vpc_endpoints)` hona chahiye tha kyunke `vpc_endpoints` hi woh list hai jis mein `"s3"` aur `"dynamodb"` hain).
 
+**Listing 4.36 Using for_each to create resources with different parameters**
 ```hcl
-Listing 4.36 Using for_each to create resources with different parameters
 locals {
   machine_configs = {
     "web_server" = {
@@ -2257,8 +2255,8 @@ Jin resources aur modules par `count` (ya `for_each`) lagaya jata hai, un ke paa
 * `resource "aws_instance" "main"` ko `main.tf` mein aur `output "first_instance"` ko `output.tf` file mein rakha jata hai.
 * `terraform apply` chalane ke baad `first_instance` output mein `aws_instance.main` list ke pehle instance (index `0`) ki tamam details nazar aayengi.
 
+**Listing 4.37 Accessing attributes from resource with count or for_each**
 ```hcl
-Listing 4.37 Accessing attributes from resource with count or for_each
 resource "aws_instance" "main" {
   count = var.count
 }
@@ -2312,9 +2310,8 @@ Is masle se bachne ke kuch smart tareeqe (workarounds) maujood hain. Chunkay `co
 
 * Yeh code samjhane ke liye `variables.tf` aur `main.tf` mein dikhaya gaya hai—pehla resource block (`distributed_servers_error`) dikhata hai ke error kaise aata hai, aur doosra (`distributed_servers_workaround`) uska hal dikhata hai. (Note: Listing 4.38 mein top variable ka naam `var.num_resources` likha hai aur resource mein `var.num_instances` istemal hua hai; chala kar test karte waqt dono ka naam ek jaisa rakhein).
 
+**Listing 4.38 Working around for_each limitations**
 ```hcl
-Listing 4.38 Working around for_each limitations
-
 variable "num_resources" {
   type = number
 }
@@ -2393,8 +2390,8 @@ Input ke taur par **list** ya **object** istemal karne mein sab se bara farq yeh
 * Is `locals` block ko aap apne Terraform project ki root directory ya kisi module ki `locals.tf` (ya `main.tf`) file mein likh sakte hain (jahan `var.object` ek map/object aur `var.list` numbers ki ek list define ho).
 * Isay chala kar test karne ke liye apni project directory mein terminal khol kar `terraform console` run karein, aur phir `local.object_example` ya `local.list_example` type karke Enter dabayein taake aap dono ka output dekh sakein.
 
+**Listing 4.39 Using for expressions with different input types**
 ```hcl
-Listing 4.39 Using for expressions with different input types
 locals {
  #A
   object_example = [for key, value in var.object : "${key},${value}"] #B
@@ -2433,8 +2430,8 @@ Is ke ilawa, jab aap output mein ek **object** bana rahe hon, toh sirf ek akeli 
 * Is `locals` block ko aap apne project ki `locals.tf` (ya `main.tf`) file mein rakh sakte hain (jahan `var.list` strings ki ek list ho, maslan `["apple", "banana"]`).
 * Isay test karne ke liye `terraform console` mein `{ for s in ["apple", "banana"] : s => md5(s) }` chala kar dekhein. *(Note: Listing 4.40 mein writer ne loop variable ka naam `x` likha hai aur aage `s => md5(s)` likh diya hai—asli Terraform code chalate waqt dono jagah ek hi variable naam yaani `for s in var.list : s => md5(s)` likhna zaroori hai).*
 
+**Listing 4.40 Using for expressions with different outputs **
 ```hcl
-Listing 4.40 Using for expressions with different outputs 
 locals {
  #A
  #B
@@ -2465,8 +2462,8 @@ locals {
 * Is `locals` block ko aap `locals.tf` (ya `main.tf`) file mein shamil kar sakte hain (jahan `var.inputs` aur `var.numbers` variables define hon).
 * Isay test karne ke liye `terraform console` mein `[for x in [1, 2, 3, 4, 5, 6] : x if x % 2 == 0]` type karke Enter dabayein—screen par sirf `[2, 4, 6]` nazar aayega.
 
+**Listing 4.41 Using for expressions to filter lists and objects**
 ```hcl
-Listing 4.41 Using for expressions to filter lists and objects
 locals {
   filtered_list = [for x in var.inputs : x if x != null] #A
   evens_only    = [for x in var.numbers : x if x % 2 == 0] #B
@@ -2498,8 +2495,8 @@ Aam object-building `for` loop mein agar do items ki ek hi key aa jaye toh Terra
 * Is `locals` block ko aap apne project ki `locals.tf` (ya `main.tf`) file mein rakh sakte hain (jahan `aws_instances.main` par `count` laga ho aur har instance ke paas `subnet_id` aur `id` attributes hon).
 * `terraform apply` (ya `terraform console`) ke zariye `local.servers_by_subnet` dekhne par aapko har subnet ID ke samne us subnet mein chalne wale tamam server IDs ki ek list dikhai degi.
 
+**Listing 4.42 Grouping data with for expressions** 
 ```hcl
-Listing 4.42 Grouping data with for expressions 
 locals {
   servers_by_subnet = { #A
     for server in aws_instances.main[*] : server.subnet_id => server.id...
@@ -2530,9 +2527,9 @@ locals {
 * `variable "object_config"` ko `variables.tf` mein aur `locals` block ko `locals.tf` file mein rakh sakte hain.
 * Isay test karne ke liye `terraform console` mein dono expressions chala kar dekhein—dono bilkul ek hi jaisi IDs ki list wapas karengi.
 
+**Listing 4.43 Removing for boilerplate with splat expressions
 ```hcl
-Listing 4.43 Removing for boilerplate with splat expressions
-variable "object_config" {
+**variable "object_config" {
   type = list(object({
     id   = string
     type = string
@@ -2564,8 +2561,8 @@ Terraform mein ek bohat hi aam pattern yeh hai ke jab aap kisi aise `module` ya 
 
 * Is `locals` block ko aap apni root configuration ki `locals.tf` (ya `main.tf`) file mein likh sakte hain (jahan `module.instances` par `count` laga ho aur us module mein `aws_instance_ip` naam ka output maujood ho).
 
+**Listing 4.44 Simple splat use cases **
 ```hcl
-Listing 4.44 Simple splat use cases 
 locals { #A
   instance_ids_for   = [for x in module.instances : x.aws_instance_ip] #B
   instance_ids_splat = module.instances[*].aws_instance_ip #B
@@ -2591,8 +2588,8 @@ Splat expression ko kisi **ek akeli (single) value ko ek aisi list mein tabdeel 
 * `variable "security_group_id"` ko aap apni `variables.tf` file mein aur `resource "aws_instance" "sg_example"` ko `main.tf` file mein shamil kar sakte hain.
 * `terraform plan` chalane par aap dekhenge ke single string `"sg-..."` automatic `["sg-..."]` ki shakal mein `vpc_security_group_ids` ko pass ho rahi hai.
 
+**Listing 4.45 Using splat to convert single items to lists**
 ```hcl
-Listing 4.45 Using splat to convert single items to lists
 variable "security_group_id" {
   type = string
 }
@@ -2652,8 +2649,8 @@ Inhi do wajoohaat ke natije mein bohat saare naye—aur yahan tak ke tajurbakar 
 * `resource "aws_security_group" "main"` ko aap usi directory ki `main.tf` file mein likhenge (jahan `var.name` aur `var.vpc_id` pehle se define hon).
 * Isay validate aur test karne ke liye root directory mein terminal khol kar `terraform fmt`, `terraform validate`, aur `terraform plan` run karein—aap dekhenge ke `var.security_group_rules` mein jitni rules di jayengi, utne hi `ingress` blocks Security Group mein tayyar honge.
 
+**Listing 4.46 dynamic block**
 ```hcl
-Listing 4.46 dynamic block
 variable "security_group_rules" {
   type = list(object({
     description = string,
@@ -2732,9 +2729,8 @@ Is ka tareeqa bohat hi dilchasp aur smart hai:
 * Is `resource "aws_security_group" "dynamic"` block ko aap apne module ya project ki `main.tf` file mein rakh sakte hain (jahan `variables.tf` mein `var.name`, `var.vpc_id`, aur boolean variable `var.enable_public_https` define hon).
 * Isay test karne ke liye `terraform plan -var="enable_public_https=true"` aur phir `terraform plan -var="enable_public_https=false"` chala kar dekhein ke port `443` ka `ingress` subblock kaise on aur off hota hai.
 
+**Listing 4.47 dynamic block toggle**
 ```hcl
-Listing 4.47 dynamic block toggle
-
 resource "aws_security_group" "dynamic" {
   name        = "${var.name}-sg"
   description = "The security group for an AWS Instance."
