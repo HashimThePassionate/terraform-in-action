@@ -1564,8 +1564,8 @@ Is ke ilawa regular expressions ka ek aur bohat hi aam real-world istemal yeh ha
 * Is `locals` block ko aap apne Terraform project ki root directory ya kisi module ki `locals.tf` (ya `main.tf`) file mein shamil kar sakte hain.
 * Isay chala kar test karne ke liye apni project directory mein terminal khol kar `terraform console` run karein, aur phir `local.arn_parts` ya `local.arn_account` likh kar Enter dabayein taake aap dekh sakein ke Terraform ne ARN ke tamam hisson ko kaise alag-alag kiya hai.
 
+**Listing 4.24 Regular expression with named capture groups**
 ```hcl
-Listing 4.24 Regular expression with named capture groups
 locals {
   arn           = "arn:aws:ec2:us-west-2:123456789012:instance/i-1234567890abcdef0"
   arn_parts     = regex("^\\w+:(?P<partition>\\w+):(?P<service>\\w+):(?P<region>[\\w-]*):(?P<account>\\d{12}):", local.arn)
@@ -1623,8 +1623,8 @@ Capture groups ke istemal ki buniyad par `regex` function aapko **teen (3) mukht
 * `variable "name"` ko aap apni `variables.tf` file mein aur `locals` block ko `locals.tf` file mein rakh sakte hain.
 * **Note:** Chunkay is misal mein `env_error` jaan-boojh kar ek error paida karne ke liye dikhaya gaya hai, is liye agar aap isay `terraform console` mein test karein toh pehle dono expressions (`regex("^[a-z]+", "dev-local")` aur `regex("^[a-z]+-(.*)", "dev-local")[0]`) ko alag-alag chala kar dekhein aur teesri expression (`regex("^[A-Z]", "dev-local")`) ko chala kar uska error message dekhein.
 
+**Listing 4.25 Regular expressions with regex**
 ```hcl
-Listing 4.25 Regular expressions with regex
 variable "name" {
   type    = string
   default = "dev-local"
@@ -1677,8 +1677,8 @@ Bilkul `regex` ki tarah, `regexall` se wapas aane wali values ki data types bhi 
 * Is `variable "aws_region"` block ko aap apne module ya root project ki `variables.tf` file mein rakh sakte hain.
 * Isay test karne ke liye `terraform validate` ya `terraform plan -var="aws_region=invalid"` chala kar dekhein; ghalat region dene par aapka custom error message samne aayega.
 
+**Listing 4.26 Regular expression**s
 ```hcl
-Listing 4.26 Regular expressions
 variable "aws_region" {
   type    = string
   default = "us-east-1"
@@ -1708,7 +1708,7 @@ variable "aws_region" {
 
 ## 4.5.3 Replace
 
-**`replace` function** (`[https://mng.bz/nRzg](https://mng.bz/nRzg)`) kisi string ke andar ek makhsoos pattern ko talash karke usay kisi **nayi string se tabdeel (replace)** karne ke liye istemal hota hai.
+**`replace` function** ([https://mng.bz/nRzg](https://mng.bz/nRzg)) kisi string ke andar ek makhsoos pattern ko talash karke usay kisi **nayi string se tabdeel (replace)** karne ke liye istemal hota hai.
 
 `replace` function do tarah ke search patterns kabul kar sakta hai:
 
@@ -1719,8 +1719,8 @@ variable "aws_region" {
 
 * Is `locals` block ko aap `locals.tf` file mein rakh sakte hain, ya phir seedha `terraform console` mein dono `replace(...)` expressions ko chala kar inka output dekh sakte hain.
 
+**Listing 4.27 Using the replace function with plan strings**
 ```hcl
-Listing 4.27 Using the replace function with plan strings
 locals {
  #A
   simple_swap = replace("Hello World!", "Hello", "Goodnight") #B
@@ -1753,8 +1753,8 @@ Agar aapne `replace` ke pattern ke andar **capture groups** istemal kiye hain, t
 
 * Is `locals` block ko aap `locals.tf` file mein rakh sakte hain, ya seedha `terraform console` mein `replace("ip_address: 192.168.0.1;", "/(?P<ip>\\d+\\.\\d+\\.\\d+\\.\\d+)/", "$ip/32")` chala kar result dekh sakte hain.
 
+**Listing 4.28 Using the replace function with regular expressions**
 ```hcl
-Listing 4.28 Using the replace function with regular expressions
 locals { #A
   reuse_swap = replace("ip_address: 192.168.0.1;", "/(?P<ip>\\d+\\.\\d+\\.\\d+\\.\\d+)/", "$ip/32") #B
 }
