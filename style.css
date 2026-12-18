@@ -47,6 +47,20 @@
     --step-active-color: #0969da;
 }
 
+/* Top Reading Progress Bar (Injected by preview.js) */
+#md-reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    z-index: 9999;
+    background: linear-gradient(90deg, var(--accent-blue), var(--bullet-yellow));
+    box-shadow: 0 0 10px rgba(175, 26, 255, 0.35);
+    transition: width 0.08s linear;
+    pointer-events: none;
+}
+
 /* Global Settings & Eye-Friendly Readability */
 body, .markdown-body, .vscode-body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
@@ -96,7 +110,7 @@ b:not(h1 b, h2 b, h3 b, h4 b, h5 b, h6 b, .toc b, th b, td b, pre b, code b):hov
 }
 
 /* ==========================================================
-   Headings — Clean Bold & Balanced Spacing
+   Headings — Clean Bold & Balanced Spacing + Active Scroll Spy
    ========================================================== */
 h1, h2, h3, h4, h5, h6 {
     color: #000000 !important;
@@ -105,7 +119,7 @@ h1, h2, h3, h4, h5, h6 {
     letter-spacing: 0 !important;
     margin-top: 1.75em;
     margin-bottom: 0.55em;
-    position: static;
+    position: relative;
     transform: none !important;
     transition: color 0.2s ease, border-color 0.2s ease;
 }
@@ -120,7 +134,8 @@ h1 {
     padding-bottom: 6px;
 }
 
-h1:hover {
+h1:hover,
+h1.is-current-section {
     color: var(--accent-blue) !important;
     border-bottom-color: var(--accent-blue);
     transform: none !important;
@@ -137,7 +152,8 @@ h2::before {
     display: none !important;
 }
 
-h2:hover {
+h2:hover,
+h2.is-current-section {
     color: var(--accent-blue) !important;
     border-bottom-color: var(--accent-border-soft);
     padding-left: 0 !important;
@@ -170,13 +186,28 @@ h6 {
 h3:hover,
 h4:hover,
 h5:hover,
-h6:hover {
+h6:hover,
+h3.is-current-section {
     color: var(--accent-blue) !important;
     transform: none !important;
 }
 
+/* Subtle active-section left accent indicator without shifting layout */
+h1.is-current-section::after,
+h2.is-current-section::after,
+h3.is-current-section::after {
+    content: "";
+    position: absolute;
+    left: -14px;
+    top: 0.25em;
+    bottom: 0.25em;
+    width: 4px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--accent-blue), var(--bullet-yellow));
+}
+
 /* ==========================================================
-   Interactive Unordered Bullets (Hover + Focus-Within + Line Flow)
+   Interactive Unordered Bullets (Hover + Focus-Within + Cumulative Active + Line Flow)
    ========================================================== */
 @keyframes bullet-pulse {
     0% {
@@ -257,6 +288,7 @@ ul:not(.toc ul) > li::before {
     border-radius: 50%;
     background-color: var(--ul-bullet-color);
     z-index: 2;
+    cursor: pointer;
     transition:
         background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
@@ -291,28 +323,32 @@ ul:not(.toc ul) ul > li::before {
     box-sizing: border-box;
 }
 
-/* Interactive Bullet & Line on Hover or Focus-Within */
+/* Interactive Bullet & Line on Hover, Focus-Within, or Cumulative Active */
 ul:not(.toc ul) > li:hover,
-ul:not(.toc ul) > li:focus-within {
+ul:not(.toc ul) > li:focus-within,
+ul:not(.toc ul) > li.is-active {
     background-color: transparent !important;
     border: none !important;
     box-shadow: none !important;
 }
 
 ul:not(.toc ul) > li:hover::before,
-ul:not(.toc ul) > li:focus-within::before {
+ul:not(.toc ul) > li:focus-within::before,
+ul:not(.toc ul) > li.is-active::before {
     background-color: var(--ul-bullet-hover);
     transform: scale(1.45);
     animation: bullet-pulse 1.2s infinite;
 }
 
 ul:not(.toc ul) > li:hover::after,
-ul:not(.toc ul) > li:focus-within::after {
+ul:not(.toc ul) > li:focus-within::after,
+ul:not(.toc ul) > li.is-active::after {
     border-left-color: var(--ul-bullet-hover);
 }
 
 ul:not(.toc ul) ul > li:hover::before,
-ul:not(.toc ul) ul > li:focus-within::before {
+ul:not(.toc ul) ul > li:focus-within::before,
+ul:not(.toc ul) ul > li.is-active::before {
     background-color: var(--ul-bullet-hover);
     border-color: var(--ul-bullet-hover);
     transform: scale(1.35);
@@ -324,7 +360,7 @@ ul:not(.toc ul) > li > p:last-child {
 }
 
 /* ==========================================================
-   Step-by-Step Numbered Ordered Lists (Hover + Focus-Within + Line Flow)
+   Step-by-Step Numbered Ordered Lists (Hover + Focus-Within + Cumulative Active + Line Flow)
    ========================================================== */
 ol:not(.toc ol) {
     list-style: none !important;
@@ -368,6 +404,7 @@ ol:not(.toc ol) > li::before {
     justify-content: center;
     box-sizing: border-box;
     z-index: 2;
+    cursor: pointer;
     transition:
         border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
         color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
@@ -394,14 +431,16 @@ ol:not(.toc ol) > li:last-child::after {
 }
 
 ol:not(.toc ol) > li:hover,
-ol:not(.toc ol) > li:focus-within {
+ol:not(.toc ol) > li:focus-within,
+ol:not(.toc ol) > li.is-active {
     background-color: transparent !important;
     border: none !important;
     box-shadow: none !important;
 }
 
 ol:not(.toc ol) > li:hover::before,
-ol:not(.toc ol) > li:focus-within::before {
+ol:not(.toc ol) > li:focus-within::before,
+ol:not(.toc ol) > li.is-active::before {
     border-color: var(--step-active-color);
     color: #ffffff;
     background-color: var(--step-active-color);
@@ -410,7 +449,8 @@ ol:not(.toc ol) > li:focus-within::before {
 }
 
 ol:not(.toc ol) > li:hover::after,
-ol:not(.toc ol) > li:focus-within::after {
+ol:not(.toc ol) > li:focus-within::after,
+ol:not(.toc ol) > li.is-active::after {
     border-left-color: var(--step-active-color);
 }
 
@@ -628,6 +668,12 @@ pre {
     position: relative !important;
     overflow: auto !important;
     margin: 24px 0 !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+pre:hover {
+    border-color: var(--accent-border-soft) !important;
+    box-shadow: 0 0 0 1px rgba(147, 197, 253, 0.7), 0 14px 32px rgba(9, 105, 218, 0.22) !important;
 }
 
 /* Bright & Bold Language Label (Top-Left Corner) */
@@ -894,6 +940,9 @@ tbody > tr:hover > td {
 }
 
 @media print {
+    #md-reading-progress {
+        display: none !important;
+    }
     * {
         transform: none !important;
         box-shadow: none !important;
