@@ -53,11 +53,11 @@
     position: fixed;
     top: 0;
     left: 0;
-    height: 4px;
+    height: 3.5px;
     width: 0%;
     z-index: 2147483647;
     background: linear-gradient(90deg, var(--accent-blue) 0%, #4f46e5 55%, var(--bullet-yellow) 100%);
-    box-shadow: 0 2px 10px rgba(9, 105, 218, 0.28);
+    box-shadow: 0 2px 8px rgba(9, 105, 218, 0.25);
     cursor: pointer;
     pointer-events: auto;
     transition: width 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
@@ -66,15 +66,15 @@
 #md-reading-progress::after {
     content: "";
     position: absolute;
-    right: -1px;
+    right: 0;
     top: 50%;
     transform: translateY(-50%);
-    width: 10px;
-    height: 10px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: #ffffff;
-    border: 2.5px solid var(--bullet-yellow);
-    box-shadow: 0 0 10px var(--bullet-glow);
+    border: 2px solid var(--bullet-yellow);
+    box-shadow: 0 0 6px var(--bullet-glow);
 }
 
 #md-reading-progress.is-complete {
@@ -243,7 +243,9 @@ h3.is-current-section::after {
 h1 .md-anchor-link,
 h2 .md-anchor-link,
 h3 .md-anchor-link {
-    opacity: 0.25 !important;
+    opacity: 0.22 !important;
+    font-size: 0.78em;
+    vertical-align: middle;
     transition: opacity 0.16s ease, color 0.16s ease !important;
 }
 
@@ -977,9 +979,11 @@ pre button:hover,
 
 pre .md-copy-btn:active,
 pre button:active,
-[class*="copy"]:active {
+[class*="copy"]:active,
+pre .md-copy-btn.is-copied {
     background-color: var(--tip-green) !important;
     border-color: #a7f3d0 !important;
+    color: #ffffff !important;
 }
 
 /* ==========================================================
