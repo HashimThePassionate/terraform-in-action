@@ -28,6 +28,7 @@
     --terminal-outer: #22272e;
     --terminal-inner: #000000;
     --bullet-yellow: #af1aff;
+    --bullet-glow: rgba(175, 26, 255, 0.45);
 
     /* Unordered Bullet & Vertical Dot Connector Variables */
     --ul-bullet-size: 9px;
@@ -47,18 +48,38 @@
     --step-active-color: #0969da;
 }
 
-/* Top Reading Progress Bar (Injected by preview.js) */
+/* Realistic Top Reading Progress Bar (Injected by preview.js) */
 #md-reading-progress {
     position: fixed;
     top: 0;
     left: 0;
-    height: 3px;
+    height: 4px;
     width: 0%;
-    z-index: 9999;
-    background: linear-gradient(90deg, var(--accent-blue), var(--bullet-yellow));
-    box-shadow: 0 0 10px rgba(175, 26, 255, 0.35);
-    transition: width 0.08s linear;
-    pointer-events: none;
+    z-index: 2147483647;
+    background: linear-gradient(90deg, var(--accent-blue) 0%, #4f46e5 55%, var(--bullet-yellow) 100%);
+    box-shadow: 0 2px 10px rgba(9, 105, 218, 0.28);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: width 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+#md-reading-progress::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2.5px solid var(--bullet-yellow);
+    box-shadow: 0 0 10px var(--bullet-glow);
+}
+
+#md-reading-progress.is-complete {
+    background: linear-gradient(90deg, var(--tip-green) 0%, var(--accent-blue) 60%, var(--bullet-yellow) 100%);
+    box-shadow: 0 2px 12px rgba(5, 150, 105, 0.35);
 }
 
 /* Global Settings & Eye-Friendly Readability */
@@ -206,6 +227,22 @@ h3.is-current-section::after {
     background: linear-gradient(180deg, var(--accent-blue), var(--bullet-yellow));
 }
 
+/* Heading Anchor Link (#) — subtle by default, clearer on hover */
+h1 .md-anchor-link,
+h2 .md-anchor-link,
+h3 .md-anchor-link {
+    opacity: 0.25 !important;
+    transition: opacity 0.16s ease, color 0.16s ease !important;
+}
+
+h1:hover .md-anchor-link,
+h2:hover .md-anchor-link,
+h3:hover .md-anchor-link,
+.md-anchor-link:hover {
+    opacity: 0.9 !important;
+    color: var(--accent-blue) !important;
+}
+
 /* ==========================================================
    Interactive Unordered Bullets (Hover + Focus-Within + Cumulative Active + Line Flow)
    ========================================================== */
@@ -336,7 +373,11 @@ ul:not(.toc ul) > li:hover::before,
 ul:not(.toc ul) > li:focus-within::before,
 ul:not(.toc ul) > li.is-active::before {
     background-color: var(--ul-bullet-hover);
-    transform: scale(1.45);
+    transform: scale(1.25);
+}
+
+ul:not(.toc ul) > li.is-current::before {
+    transform: scale(1.48);
     animation: bullet-pulse 1.2s infinite;
 }
 
@@ -351,7 +392,11 @@ ul:not(.toc ul) ul > li:focus-within::before,
 ul:not(.toc ul) ul > li.is-active::before {
     background-color: var(--ul-bullet-hover);
     border-color: var(--ul-bullet-hover);
-    transform: scale(1.35);
+    transform: scale(1.22);
+}
+
+ul:not(.toc ul) ul > li.is-current::before {
+    transform: scale(1.4);
     animation: bullet-pulse 1.2s infinite;
 }
 
@@ -444,7 +489,11 @@ ol:not(.toc ol) > li.is-active::before {
     border-color: var(--step-active-color);
     color: #ffffff;
     background-color: var(--step-active-color);
-    transform: scale(1.12);
+    transform: scale(1.06);
+}
+
+ol:not(.toc ol) > li.is-current::before {
+    transform: scale(1.16);
     animation: step-pulse 1.2s infinite;
 }
 
@@ -694,6 +743,9 @@ pre::before {
 }
 
 /* Auto-detect Language Names for Badge */
+pre[class*="hcl"]::before, pre:has(> code.language-hcl)::before { content: "HCL"; }
+pre[class*="tf"]::before, pre[class*="terraform"]::before, pre:has(> code.language-tf)::before, pre:has(> code.language-terraform)::before { content: "TERRAFORM"; }
+pre[class*="powershell"]::before, pre[class*="ps1"]::before, pre:has(> code.language-powershell)::before, pre:has(> code.language-ps1)::before { content: "POWERSHELL"; }
 pre[class*="yaml"]::before, pre:has(> code.language-yaml)::before { content: "YAML"; }
 pre[class*="json"]::before, pre:has(> code.language-json)::before { content: "JSON"; }
 pre[class*="js"]::before, pre[class*="javascript"]::before, pre:has(> code.language-js)::before, pre:has(> code.language-javascript)::before { content: "JAVASCRIPT"; }
@@ -765,25 +817,36 @@ code::selection {
 }
 
 /* ==========================================================
-   FIX: VS Code Markdown Preview Code Copy Button (No Hover Effect)
+   FIX: VS Code Markdown Preview Code Copy Button (Clean Terminal Feedback)
    ========================================================== */
 pre .inline-code-copy-button,
 pre code + button,
 .vscode-highlight > button,
 pre > button,
 .markdown-body pre button,
-[class*="copy"],
-pre button:hover,
-[class*="copy"]:hover,
-pre button:active,
-[class*="copy"]:active {
-    background-color: rgba(255, 255, 255, 0.1) !important;
+[class*="copy"] {
+    background-color: rgba(255, 255, 255, 0.12) !important;
     color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
     border-radius: 6px !important;
     box-shadow: none !important;
     transform: none !important;
-    transition: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+pre .md-copy-btn:hover,
+pre button:hover,
+[class*="copy"]:hover {
+    background-color: var(--accent-blue) !important;
+    border-color: var(--accent-border-soft) !important;
+    color: #ffffff !important;
+}
+
+pre .md-copy-btn:active,
+pre button:active,
+[class*="copy"]:active {
+    background-color: var(--tip-green) !important;
+    border-color: #a7f3d0 !important;
 }
 
 /* ==========================================================
