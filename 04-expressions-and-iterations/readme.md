@@ -2555,7 +2555,7 @@ locals { #A
 
 **Module Ya Resource Outputs Ko List Mein Badalne Ka Aam Pattern:**
 
-Terraform mein ek bohat hi aam pattern yeh hai ke jab aap kisi aise `module` ya `resource` ka output lete hain jis par **`count` ya `for_each**` laga ho, toh splat operator `[*]` ke zariye us output ko ek **list** mein tabdeel kar lete hain. Misal ke taur par, hamare EC2 instance module ke paas `aws_instance_ip` ka output hai; agar humne `count` laga kar multiple instances banaye hain, toh hum splat operator istemal karke tamam instances ki `aws_instance_ip` values ki ek list hasil kar sakte hain, jise phir hum aage kisi **Security Group** ke rules mein pass kar sakte hain.
+Terraform mein ek bohat hi aam pattern yeh hai ke jab aap kisi aise `module` ya `resource` ka output lete hain jis par **`count` ya `for_each`** laga ho, toh splat operator `[*]` ke zariye us output ko ek **list** mein tabdeel kar lete hain. Misal ke taur par, hamare EC2 instance module ke paas `aws_instance_ip` ka output hai; agar humne `count` laga kar multiple instances banaye hain, toh hum splat operator istemal karke tamam instances ki `aws_instance_ip` values ki ek list hasil kar sakte hain, jise phir hum aage kisi **Security Group** ke rules mein pass kar sakte hain.
 
 **File Location Aur Kaise Run Karein:**
 
@@ -2638,7 +2638,7 @@ Isi masle ko hal karne ke liye Terraform ke paas ek khaas construct maujood hai 
 `dynamic` blocks ka syntax poore Terraform mein **sab se zyada confusing** samjha jata hai, aur is ki **do (2) bari wajoohaat** hain:
 
 1. **Naya Iterator Keyword (`each` Ya `count` Nahi Hota):** Language ke doosre iterators ki tarah `each` ya `count` keyword istemal karne ke bajaye, `dynamic` block har baar istemal hone par **ek naya keyword banata hai jiska naam bilkul usi subblock ke naam par hota hai** jise woh dynamic block create kar raha hota hai! (Misal ke taur par agar aap `dynamic "ingress"` bana rahe hain, toh andar iterator ka naam `each` nahi balkay **`ingress`** ban jayega—yani `ingress.value` aur `ingress.key`!).
-* **Is Design Ka Architectural Faida:** Is ki wajah se **nested dynamic blocks** (ek dynamic block ke andar doosra dynamic block) banana mumkin ho jata hai, jahan andar wale subblocks upar wale bahari subblocks ke keywords ko bina kisi takrao (name collision) ke refer kar sakte hain—agarchay nested dynamic blocks aapko aam taur par bohat kam hi dekhne ko milenge.
+    * **Is Design Ka Architectural Faida:** Is ki wajah se **nested dynamic blocks** (ek dynamic block ke andar doosra dynamic block) banana mumkin ho jata hai, jahan andar wale subblocks upar wale bahari subblocks ke keywords ko bina kisi takrao (name collision) ke refer kar sakte hain—agarchay nested dynamic blocks aapko aam taur par bohat kam hi dekhne ko milenge.
 2. **`content` Sub-Subblock:** Yeh subblock ki tamam asal configuration arguments ko **`content`** naam ke ek andaruni sub-subblock ke andar band kar deta hai.
 
 Inhi do wajoohaat ke natije mein bohat saare naye—aur yahan tak ke tajurbakar (experienced)—Terraform developers ko bhi aksar iska syntax documentation se dekhna parta hai!
