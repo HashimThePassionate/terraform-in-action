@@ -83,7 +83,9 @@
 }
 
 /* Global Settings & Eye-Friendly Readability */
-body, .markdown-body, .vscode-body {
+body,
+.markdown-body,
+.vscode-body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
     font-size: 16.5px !important;
     line-height: 1.75 !important;
@@ -133,7 +135,12 @@ b:not(h1 b, h2 b, h3 b, h4 b, h5 b, h6 b, .toc b, th b, td b, pre b, code b):hov
 /* ==========================================================
    Headings — Clean Bold & Balanced Spacing + Active Scroll Spy
    ========================================================== */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     color: #000000 !important;
     font-weight: 800 !important;
     line-height: 1.35 !important;
@@ -145,7 +152,12 @@ h1, h2, h3, h4, h5, h6 {
     transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-h1 *, h2 *, h3 *, h4 *, h5 *, h6 * {
+h1 *,
+h2 *,
+h3 *,
+h4 *,
+h5 *,
+h6 * {
     font-weight: inherit !important;
 }
 
@@ -252,11 +264,13 @@ h3:hover .md-anchor-link,
             0 0 0 0 rgba(175, 26, 255, 0.5),
             0 0 12px rgba(175, 26, 255, 0.45);
     }
+
     70% {
         box-shadow:
             0 0 0 7px rgba(175, 26, 255, 0),
             0 0 16px rgba(175, 26, 255, 0.6);
     }
+
     100% {
         box-shadow:
             0 0 0 0 rgba(175, 26, 255, 0),
@@ -270,11 +284,13 @@ h3:hover .md-anchor-link,
             0 0 0 0 rgba(9, 105, 218, 0.45),
             0 0 12px rgba(9, 105, 218, 0.4);
     }
+
     70% {
         box-shadow:
             0 0 0 8px rgba(9, 105, 218, 0),
             0 0 16px rgba(9, 105, 218, 0.55);
     }
+
     100% {
         box-shadow:
             0 0 0 0 rgba(9, 105, 218, 0),
@@ -282,7 +298,8 @@ h3:hover .md-anchor-link,
     }
 }
 
-ul, ol {
+ul,
+ol {
     margin-top: 0;
     margin-bottom: 1.2em;
 }
@@ -294,13 +311,16 @@ ul:not(.toc ul) {
     margin-bottom: 18px;
 }
 
-ul ul, ol ol, ul ol, ol ul {
+ul ul,
+ol ol,
+ul ol,
+ol ul {
     margin-top: 0.45em;
     margin-bottom: 0.45em;
 }
 
 /* Unordered Bullet Items */
-ul:not(.toc ul) > li {
+ul:not(.toc ul)>li {
     position: relative;
     padding-left: calc(var(--ul-bullet-size) + var(--ul-bullet-gap)) !important;
     padding-bottom: 14px !important;
@@ -310,12 +330,12 @@ ul:not(.toc ul) > li {
     box-shadow: none !important;
 }
 
-ul:not(.toc ul) > li:last-child {
+ul:not(.toc ul)>li:last-child {
     padding-bottom: 2px !important;
 }
 
 /* Bullet Dot */
-ul:not(.toc ul) > li::before {
+ul:not(.toc ul)>li::before {
     content: "";
     position: absolute;
     left: 2px;
@@ -334,7 +354,7 @@ ul:not(.toc ul) > li::before {
 }
 
 /* Vertical Dotted Connector Line Below Each Bullet Dot */
-ul:not(.toc ul) > li::after {
+ul:not(.toc ul)>li::after {
     content: "";
     position: absolute;
     left: calc(2px + (var(--ul-bullet-size) / 2));
@@ -347,12 +367,12 @@ ul:not(.toc ul) > li::after {
     transition: border-left-color 0.2s ease, opacity 0.2s ease;
 }
 
-ul:not(.toc ul) > li:last-child::after {
+ul:not(.toc ul)>li:last-child::after {
     display: none;
 }
 
 /* Nested Unordered Bullets (Hollow Ring Dot) */
-ul:not(.toc ul) ul > li::before {
+ul:not(.toc ul) ul>li::before {
     width: 7px;
     height: 7px;
     background-color: #ffffff;
@@ -361,46 +381,46 @@ ul:not(.toc ul) ul > li::before {
 }
 
 /* Interactive Bullet & Line on Hover, Focus-Within, or Cumulative Active */
-ul:not(.toc ul) > li:hover,
-ul:not(.toc ul) > li:focus-within,
-ul:not(.toc ul) > li.is-active {
+ul:not(.toc ul)>li:hover,
+ul:not(.toc ul)>li:focus-within,
+ul:not(.toc ul)>li.is-active {
     background-color: transparent !important;
     border: none !important;
     box-shadow: none !important;
 }
 
-ul:not(.toc ul) > li:hover::before,
-ul:not(.toc ul) > li:focus-within::before,
-ul:not(.toc ul) > li.is-active::before {
+ul:not(.toc ul)>li:hover::before,
+ul:not(.toc ul)>li:focus-within::before,
+ul:not(.toc ul)>li.is-active::before {
     background-color: var(--ul-bullet-hover);
     transform: scale(1.25);
 }
 
-ul:not(.toc ul) > li.is-current::before {
+ul:not(.toc ul)>li.is-current::before {
     transform: scale(1.48);
     animation: bullet-pulse 1.2s infinite;
 }
 
-ul:not(.toc ul) > li:hover::after,
-ul:not(.toc ul) > li:focus-within::after,
-ul:not(.toc ul) > li.is-active::after {
+ul:not(.toc ul)>li:hover::after,
+ul:not(.toc ul)>li:focus-within::after,
+ul:not(.toc ul)>li.is-active::after {
     border-left-color: var(--ul-bullet-hover);
 }
 
-ul:not(.toc ul) ul > li:hover::before,
-ul:not(.toc ul) ul > li:focus-within::before,
-ul:not(.toc ul) ul > li.is-active::before {
+ul:not(.toc ul) ul>li:hover::before,
+ul:not(.toc ul) ul>li:focus-within::before,
+ul:not(.toc ul) ul>li.is-active::before {
     background-color: var(--ul-bullet-hover);
     border-color: var(--ul-bullet-hover);
     transform: scale(1.22);
 }
 
-ul:not(.toc ul) ul > li.is-current::before {
+ul:not(.toc ul) ul>li.is-current::before {
     transform: scale(1.4);
     animation: bullet-pulse 1.2s infinite;
 }
 
-ul:not(.toc ul) > li > p:last-child {
+ul:not(.toc ul)>li>p:last-child {
     margin-bottom: 0;
 }
 
@@ -415,7 +435,7 @@ ol:not(.toc ol) {
     margin-bottom: 20px;
 }
 
-ol:not(.toc ol) > li {
+ol:not(.toc ol)>li {
     position: relative;
     counter-increment: step-counter;
     padding-left: calc(var(--step-circle-size) + var(--step-gap)) !important;
@@ -426,11 +446,11 @@ ol:not(.toc ol) > li {
     box-shadow: none !important;
 }
 
-ol:not(.toc ol) > li:last-child {
+ol:not(.toc ol)>li:last-child {
     padding-bottom: 4px !important;
 }
 
-ol:not(.toc ol) > li::before {
+ol:not(.toc ol)>li::before {
     content: counter(step-counter);
     position: absolute;
     left: 0;
@@ -458,7 +478,7 @@ ol:not(.toc ol) > li::before {
         transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-ol:not(.toc ol) > li::after {
+ol:not(.toc ol)>li::after {
     content: "";
     position: absolute;
     left: calc(var(--step-circle-size) / 2);
@@ -471,43 +491,43 @@ ol:not(.toc ol) > li::after {
     transition: border-left-color 0.22s ease, opacity 0.22s ease;
 }
 
-ol:not(.toc ol) > li:last-child::after {
+ol:not(.toc ol)>li:last-child::after {
     display: none;
 }
 
-ol:not(.toc ol) > li:hover,
-ol:not(.toc ol) > li:focus-within,
-ol:not(.toc ol) > li.is-active {
+ol:not(.toc ol)>li:hover,
+ol:not(.toc ol)>li:focus-within,
+ol:not(.toc ol)>li.is-active {
     background-color: transparent !important;
     border: none !important;
     box-shadow: none !important;
 }
 
-ol:not(.toc ol) > li:hover::before,
-ol:not(.toc ol) > li:focus-within::before,
-ol:not(.toc ol) > li.is-active::before {
+ol:not(.toc ol)>li:hover::before,
+ol:not(.toc ol)>li:focus-within::before,
+ol:not(.toc ol)>li.is-active::before {
     border-color: var(--step-active-color);
     color: #ffffff;
     background-color: var(--step-active-color);
     transform: scale(1.06);
 }
 
-ol:not(.toc ol) > li.is-current::before {
+ol:not(.toc ol)>li.is-current::before {
     transform: scale(1.16);
     animation: step-pulse 1.2s infinite;
 }
 
-ol:not(.toc ol) > li:hover::after,
-ol:not(.toc ol) > li:focus-within::after,
-ol:not(.toc ol) > li.is-active::after {
+ol:not(.toc ol)>li:hover::after,
+ol:not(.toc ol)>li:focus-within::after,
+ol:not(.toc ol)>li.is-active::after {
     border-left-color: var(--step-active-color);
 }
 
-ol:not(.toc ol) > li > p:first-child {
+ol:not(.toc ol)>li>p:first-child {
     margin-bottom: 6px;
 }
 
-ol:not(.toc ol) > li > p:last-child {
+ol:not(.toc ol)>li>p:last-child {
     margin-bottom: 0;
 }
 
@@ -581,7 +601,10 @@ button:focus-visible {
     color: var(--accent-blue);
 }
 
-.toc summary::-webkit-details-marker { display: none; }
+.toc summary::-webkit-details-marker {
+    display: none;
+}
+
 .toc summary::before {
     content: "+";
     display: inline-grid;
@@ -602,12 +625,35 @@ button:focus-visible {
     color: #ffffff;
 }
 
-.toc[open] summary::before { content: "-"; }
-.toc summary strong { margin-right: auto; font-size: 1.05em; }
-.toc summary span { color: var(--text-muted); font-size: 0.85em; font-weight: 500; }
-.toc > ul { margin: 0; padding: 0 24px 18px 52px; }
-.toc ul ul { margin-top: 4px; padding-left: 22px; }
-.toc li { padding: 3px 0; margin-bottom: 0; }
+.toc[open] summary::before {
+    content: "-";
+}
+
+.toc summary strong {
+    margin-right: auto;
+    font-size: 1.05em;
+}
+
+.toc summary span {
+    color: var(--text-muted);
+    font-size: 0.85em;
+    font-weight: 500;
+}
+
+.toc>ul {
+    margin: 0;
+    padding: 0 24px 18px 52px;
+}
+
+.toc ul ul {
+    margin-top: 4px;
+    padding-left: 22px;
+}
+
+.toc li {
+    padding: 3px 0;
+    margin-bottom: 0;
+}
 
 .toc a {
     color: #334155;
@@ -622,8 +668,14 @@ button:focus-visible {
 }
 
 @media (max-width: 560px) {
-    .toc summary span { display: none; }
-    .toc > ul { padding-left: 42px; padding-right: 16px; }
+    .toc summary span {
+        display: none;
+    }
+
+    .toc>ul {
+        padding-left: 42px;
+        padding-right: 16px;
+    }
 }
 
 /* ==========================================================
@@ -659,7 +711,7 @@ blockquote:hover {
 }
 
 /* 2. TIP Style (Emerald Green Theme - Consecutive Blockquote or .tip) */
-blockquote + blockquote,
+blockquote+blockquote,
 blockquote.tip {
     background-color: var(--tip-bg) !important;
     border: 1px solid #a7f3d0 !important;
@@ -667,7 +719,7 @@ blockquote.tip {
     color: #064e3b !important;
 }
 
-blockquote + blockquote:hover,
+blockquote+blockquote:hover,
 blockquote.tip:hover {
     background-color: var(--tip-bg-hover) !important;
     border-color: #6ee7b7 !important;
@@ -743,26 +795,107 @@ pre::before {
 }
 
 /* Auto-detect Language Names for Badge */
-pre[class*="hcl"]::before, pre:has(> code.language-hcl)::before { content: "HCL"; }
-pre[class*="tf"]::before, pre[class*="terraform"]::before, pre:has(> code.language-tf)::before, pre:has(> code.language-terraform)::before { content: "TERRAFORM"; }
-pre[class*="powershell"]::before, pre[class*="ps1"]::before, pre:has(> code.language-powershell)::before, pre:has(> code.language-ps1)::before { content: "POWERSHELL"; }
-pre[class*="yaml"]::before, pre:has(> code.language-yaml)::before { content: "YAML"; }
-pre[class*="json"]::before, pre:has(> code.language-json)::before { content: "JSON"; }
-pre[class*="js"]::before, pre[class*="javascript"]::before, pre:has(> code.language-js)::before, pre:has(> code.language-javascript)::before { content: "JAVASCRIPT"; }
-pre[class*="bash"]::before, pre[class*="sh"]::before, pre[class*="shell"]::before, pre:has(> code.language-bash)::before, pre:has(> code.language-sh)::before, pre:has(> code.language-shell)::before { content: "BASH"; }
-pre[class*="python"]::before, pre[class*="py"]::before, pre:has(> code.language-python)::before, pre:has(> code.language-py)::before { content: "PYTHON"; }
-pre[class*="dockerfile"]::before, pre:has(> code.language-dockerfile)::before { content: "DOCKERFILE"; }
-pre[class*="html"]::before, pre:has(> code.language-html)::before { content: "HTML"; }
-pre[class*="css"]::before, pre:has(> code.language-css)::before { content: "CSS"; }
-pre[class*="toml"]::before, pre:has(> code.language-toml)::before { content: "TOML"; }
-pre[class*="ini"]::before, pre:has(> code.language-ini)::before { content: "INI"; }
-pre[class*="sql"]::before, pre:has(> code.language-sql)::before { content: "SQL"; }
-pre[class*="go"]::before, pre:has(> code.language-go)::before { content: "GO"; }
+pre[class*="hcl"]::before,
+pre:has(> code.language-hcl)::before {
+    content: "HCL";
+}
+
+pre[class*="tf"]::before,
+pre[class*="terraform"]::before,
+pre:has(> code.language-tf)::before,
+pre:has(> code.language-terraform)::before {
+    content: "TERRAFORM";
+}
+
+pre[class*="powershell"]::before,
+pre[class*="ps1"]::before,
+pre:has(> code.language-powershell)::before,
+pre:has(> code.language-ps1)::before {
+    content: "POWERSHELL";
+}
+
+pre[class*="yaml"]::before,
+pre:has(> code.language-yaml)::before {
+    content: "YAML";
+}
+
+pre[class*="json"]::before,
+pre:has(> code.language-json)::before {
+    content: "JSON";
+}
+
+pre[class*="js"]::before,
+pre[class*="javascript"]::before,
+pre:has(> code.language-js)::before,
+pre:has(> code.language-javascript)::before {
+    content: "JAVASCRIPT";
+}
+
+pre[class*="bash"]::before,
+pre[class*="sh"]::before,
+pre[class*="shell"]::before,
+pre:has(> code.language-bash)::before,
+pre:has(> code.language-sh)::before,
+pre:has(> code.language-shell)::before {
+    content: "BASH";
+}
+
+pre[class*="python"]::before,
+pre[class*="py"]::before,
+pre:has(> code.language-python)::before,
+pre:has(> code.language-py)::before {
+    content: "PYTHON";
+}
+
+pre[class*="dockerfile"]::before,
+pre:has(> code.language-dockerfile)::before {
+    content: "DOCKERFILE";
+}
+
+pre[class*="html"]::before,
+pre:has(> code.language-html)::before {
+    content: "HTML";
+}
+
+pre[class*="css"]::before,
+pre:has(> code.language-css)::before {
+    content: "CSS";
+}
+
+pre[class*="toml"]::before,
+pre:has(> code.language-toml)::before {
+    content: "TOML";
+}
+
+pre[class*="ini"]::before,
+pre:has(> code.language-ini)::before {
+    content: "INI";
+}
+
+pre[class*="sql"]::before,
+pre:has(> code.language-sql)::before {
+    content: "SQL";
+}
+
+pre[class*="go"]::before,
+pre:has(> code.language-go)::before {
+    content: "GO";
+}
 
 /* Custom Scrollbar for Terminal Blocks */
-pre::-webkit-scrollbar { height: 6px; width: 6px; }
-pre::-webkit-scrollbar-thumb { background: #484f58; border-radius: 3px; }
-pre::-webkit-scrollbar-thumb:hover { background: var(--accent-blue); }
+pre::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+}
+
+pre::-webkit-scrollbar-thumb {
+    background: #484f58;
+    border-radius: 3px;
+}
+
+pre::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-blue);
+}
 
 /* Inner Rounded Code Box */
 pre code,
@@ -820,9 +953,9 @@ code::selection {
    FIX: VS Code Markdown Preview Code Copy Button (Clean Terminal Feedback)
    ========================================================== */
 pre .inline-code-copy-button,
-pre code + button,
-.vscode-highlight > button,
-pre > button,
+pre code+button,
+.vscode-highlight>button,
+pre>button,
 .markdown-body pre button,
 [class*="copy"] {
     background-color: rgba(255, 255, 255, 0.12) !important;
@@ -888,7 +1021,8 @@ table:hover {
     box-shadow: 0 10px 28px rgba(9, 105, 218, 0.14) !important;
 }
 
-th, td {
+th,
+td {
     box-sizing: border-box !important;
     padding: 14px 16px !important;
     text-align: left !important;
@@ -917,7 +1051,8 @@ th:hover {
     background-color: var(--accent-blue-hover) !important;
 }
 
-th:last-child, td:last-child {
+th:last-child,
+td:last-child {
     border-right: none !important;
 }
 
@@ -976,19 +1111,19 @@ td code:not(pre code) {
 }
 
 /* Alternating Row Colors & Single Hovered Row Highlight */
-tbody > tr:nth-child(even) > td {
+tbody>tr:nth-child(even)>td {
     background-color: var(--bg-subtle) !important;
 }
 
-tbody > tr:nth-child(odd) > td {
+tbody>tr:nth-child(odd)>td {
     background-color: var(--bg-page) !important;
 }
 
-tbody > tr:last-child > td {
+tbody>tr:last-child>td {
     border-bottom: none !important;
 }
 
-tbody > tr:hover > td {
+tbody>tr:hover>td {
     background-color: var(--bg-soft-blue) !important;
 }
 
@@ -996,7 +1131,10 @@ tbody > tr:hover > td {
    Reduced Motion & Print Styling
    ========================================================== */
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    *,
+    *::before,
+    *::after {
         transition: none !important;
         animation: none !important;
     }
@@ -1006,6 +1144,7 @@ tbody > tr:hover > td {
     #md-reading-progress {
         display: none !important;
     }
+
     * {
         transform: none !important;
         box-shadow: none !important;
