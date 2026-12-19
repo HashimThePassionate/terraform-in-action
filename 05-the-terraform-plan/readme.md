@@ -38,13 +38,13 @@ Yeh baab kitab ke baqi abwaab ke muqablay mein thoda zyada nazariyati (theory wa
 
 ---
 
-## 5.1 Directed Acyclic Graphs
+# 5.1 Directed Acyclic Graphs
 
 Yeh agla hissa poori kitab ka sab se zyada nazariyati (theory wala) hissa hai, kyunke yahan hum **directed acyclic graphs (DAGs)** par baat kar rahe hain. **DAGs** computer science mein data rakhne aur jodhne ka aik khaas tareeqa (**data structure**) hain jo waqtan fawaqtan samne aata rehta hai. Is ke peeche aik bohat saada magar behad taqatwar soch hai: hamara **infrastructure**, aur khaaskar uske alag alag hisson ke darmiyan jo rishte hote hain, unhein **DAGs** ki shakal mein dikhaya ja sakta hai. Isi aik soch ne **Infrastructure as Code (IaC)** tools ka wajood mumkin banaya.
 
 Sirf **Terraform** hi akela **DAGs** istemal nahi karta. Zyadatar **declarative** zubanein (chahe woh **infrastructure** ki duniya mein hon ya us se bahar) **DAGs** ka sahara leti hain taake woh faisla kar sakein ke kaunsa kaam karna hai aur kis tarteeb mein karna hai. Iska faida uthane ke liye aapko **graph theory** ka bada mahir banne ki zaroorat nahi hai; bas agar aap graphs ki bunyadi saakht (structure) aur kaam karne ka tareeqa samajh lein, toh **Terraform plans** — khaaskar tab jab koi ghalti aa jaye — samajhna behad aasan ho jata hai.
 
-### 5.1.1 DAGs
+## 5.1.1 DAGs
 
 Computer science ki zuban mein aik **graph** kuch aur nahi balkay cheezon (jinhein **nodes** kaha jata hai) aur unke darmiyan joron/rishton (jinhein **edges** kaha jata hai) ka aik majmua hota hai. Bacchon ki tarah samjho: gol dayere ya dibbay **nodes** hain, aur unhein jodne wali lakeerein **edges** hain. Yeh rishte kisi bhi qism ke ho sakte hain. Haqeeqi duniya mein graphs har jagah milte hain — jaise khandani shajra (**family trees**), daftari ohdon ka naqsha (**corporate organization charts**), aur social media par aik doosre ko follow karne ka silsila (**social media followings**). Jab bhi kuch cheezon ke beech koi rishta ho, aap unhein graph ki shakal mein bana sakte hain.
 
@@ -79,9 +79,6 @@ Computer science ki zuban mein aik **graph** kuch aur nahi balkay cheezon (jinhe
 * **Mother** aur **Father** dono ke teer neeche **Root** (yani bache/asal shaks) ki taraf jate hain.
 
 
-
-
-
 Do **nodes** ke darmiyan rishte ko **edge** kehte hain (isay **links** ya **connections** bhi kaha jata hai). In **edges** ki aik khaas **simt (direction)** bhi ho sakti hai:
 
 * **Directed Graph:** Jis graph ke rishton mein teer ke zariye aik taraf ki simt batai gayi ho.
@@ -95,8 +92,6 @@ Teer ki simt ka matlab graph ke hisaab se badal sakta hai, lekin **IaC framework
 
 * **Directed (Baayein Dibba):** Yahan chaar gol **nodes** hain: **1**, **2**, **3**, aur **4**, aur sab ke beech teer lage hain. Teer **1** se **2** ki taraf, **2** se **3** ki taraf, **3** se **4** ki taraf, aur **2** se seedha **4** ki taraf bhi jata hai. Yani aap sirf teer ki simt mein hi aage badh sakte hain, ulta nahi aa sakte.
 * **Undirected (Daayein Dibba):** Yahan chaar gol **nodes** hain: **A**, **B**, **C**, aur **D**, lekin beech mein sirf saada lakeerein hain jin par koi teer nahi. **A** juda hai **B** se, **B** juda hai **C** se, **C** juda hai **D** se, aur **B** juda hai **D** se. Yahan se aap kisi bhi taraf aa ja sakte hain kyunke koi pabandi ya simt nahi hai.
-
-
 
 Ab aik aur bohat aham khoobi dekhte hain: koi graph **acyclic** bhi ho sakta hai aur **cyclic** bhi:
 
@@ -114,9 +109,7 @@ Pichli **Figure 5.2** wali misalon ko dekhein toh **Org Chart** aur **Family Tre
 * **Acyclic (Baayein Dibba):** Yahan chaar **nodes** aik seedhi zanjeer mein hain: **1** se teer **2** par, **2** se **3** par, aur **3** se **4** par. Yahan se ghoom kar wapas peeche aane ka koi raasta nahi hai.
 * **Cyclic (Daayein Dibba):** Yahan **1** se teer **2** par jata hai, **2** se **3** par, **3** se **4** par, aur phir **4** se aik teer wapas mud kar **2** par aa jata hai! Yani **2 -> 3 -> 4 -> 2** aik gol chakkar ban gaya hai. **Terraform** aise chakkar ki ijazat nahi deta kyunke phir usay samajh hi nahi aata ke pehle **2** banayein, **3** banayein, ya **4** banayein — yeh bilkul waisa hi uljhawa hai jaise "pehle murgi aayi ya anda".
 
-
-
-### 5.1.2 A Transport Layer Security Example
+## 5.1.2 A Transport Layer Security Example
 
 **Infrastructure** ka aik **DAG** hona sirf koi tasawuri misal nahi hai jisay hum **Terraform** samajhne ke liye istemal karein, balkay yeh **Terraform** ke poore bunyadi nazariye mein seedha bana hua hai. Is kitab ka aik bar bar doharaya jane wala bunyadi nuqta yahi hai ke **Terraform** aapke **infrastructure** ke beech ke inhisaar (**dependencies**) khud-ba-khud samajh leta hai. Musannif ne is baat ka zikr sab se pehle baab 1 mein **declarative** zubanon ke waqt kiya tha, aur wahan aik naqsha dikhaya tha jo yahan **Figure 5.5** ke tor par dobara diya gaya hai:
 
@@ -130,8 +123,6 @@ Pichli **Figure 5.2** wali misalon ko dekhein toh **Org Chart** aur **Family Tre
 * **Host** se do teer nikalte hain: aik **Application** ki taraf jata hai aur doosra **DNS** ki taraf jata hai.
 * Bacchon ki tarah samjho: is naqshay se foran pata chalta hai ke **Cache**, **Database**, aur **Host** kisi aur par munhasir nahi hain, lekin **Application** ko chalne ke liye in teeno ki zaroorat hai, aur **DNS** ko **Host** (yani uske IP ya patay) ki zaroorat hai. Isi tarah **Terraform** code ki tarteeb dekhe bina teeron ka naqsha khud bana leta hai.
 
-
-
 Ab aik asli kaam ki misal lete hain. Module banate hue kisi na kisi mod par aapko **Transport Layer Security (TLS)** certificate ki zaroorat zaroor padegi. **TLS** aik aisa miyaar (standard) hai jo do services ke beech aane jaane wale data ko tala laga kar mehfooz (**encrypt**) karta hai. Jab bhi aap kisi website par jate hain, zyadatar aap **TLS** hi istemal kar rahe hote hain (taake beech mein koi chor aapka password ya data na padh sake). Web servers ke ilawa aur bhi beshumar services isay istemal karti hain.
 
 **TLS** aik tareeqay par kaam karta hai jisay **asymmetric encryption** kehte hain. Is ke peeche jo mushkil riyazi (hisab-kitab) hoti hai usay samajhna bilkul zaroori nahi. Aapko sirf itna samajhna hai ke is mein do bunyadi cheezein hoti hain: **key pairs** (chabiyon ke joray) aur **certificates** (tasdeeqi sanadein):
@@ -139,8 +130,6 @@ Ab aik asli kaam ki misal lete hain. Module banate hue kisi na kisi mod par aapk
 * **Key Pair (Chabiyon Ka Joda):** Yeh raazdar chabiyon ka aik joda hota hai jis mein do chabiyan hoti hain:
   * **Private Key (Zaati Chabi):** Isay hamesha raaz (secret) aur mehfooz rakhna padta hai. Iska kaam dastavezon (documents) par apna pakka dastakhat (**sign**) karna hota hai.
   * **Public Key (Aam Chabi):** Yeh kisi ko bhi di ja sakti hai. Log is chabi se yeh jaanch sakte hain (**verify**) ke waqai dastakhat usi asli **private key** se kiye gaye hain ya nahi.
-
-
 * **Certificate (Tasdeeqi Sanad):** Yeh kaise banta hai? Sab se pehle apni **private key** ki madad se aik darkhwast (**certificate request**) banai jati hai. Phir aik bharosay-mand idaara — jisay **Certificate Authority (CA)** kaha jata hai — apni **private key** se us darkhwast par dastakhat (**sign**) kar deta hai. Is ka faida yeh hota hai ke baad mein koi bhi banda us **CA** ki **public key** laga kar yeh tasdeeq (**validate**) kar sakta hai ke yeh certificate asli hai aur bharosay ke qabil hai.
 
 **Figure 5.6** in tamam hisson ke aapsi talluq ko aik aasan naqshay mein dikhati hai:
@@ -157,10 +146,6 @@ Ab aik asli kaam ki misal lete hain. Module banate hue kisi na kisi mod par aapk
 * **CA** ke andar wali **Private Key** se bhi aik teer nikal kar **Certificate Request** ki taraf jata hai (yani dono chabiyan darkhwast banane aur us par dastakhat karne mein kaam aati hain).
 * Phir **Certificate Request** se aik teer oopar ja kar **Certificate** wale dibbay ke **Certificate Chain** box ki taraf jata hai (yani dastakhat hone ke baad mukammal certificate ki zanjeer ban jati hai).
 
-
-
-
-
 Aam tor par **Let's Encrypt** jaisi services ya cloud ke apne CAs (jaise **AWS ACM** service) ki madad se tasdeeq-shuda certificates lena bohat aasan hota hai. Lekin **development** aur tajurbaat ke dauran kai baar yeh zyada aasan rehta hai ke aap apna aik aarzi (temporary) **CA** khud hi bana lein. Musannif ne iski aik bohat aam haqeeqi misal di hai: aik **virtual private network (VPN)** service banana, jis ka GitHub link bhi diya gaya hai ([https://github.com/tedivm/terraform-aws-dev-vpn](https://github.com/tedivm/terraform-aws-dev-vpn)).
 
 **Terraform** ke paas taqreeban har cheez ke liye **provider** mojood hai, aur **TLS** bhi is se mustasna nahi. **TLS provider** humein woh tamam **resources** deta hai jin ki madad se hum apne modules test karne ke liye apna **development CA** bana sakte hain.
@@ -176,8 +161,6 @@ Aam tor par **Let's Encrypt** jaisi services ya cloud ke apne CAs (jaise **AWS A
 * `terraform init` (yeh `tls_` resources ko dekh kar khud hi zaroori `tls` provider download kar lega).
 * `terraform plan` (yeh aapko dikhayega ke **Terraform** kitne aur kaunse resources banane ja raha hai).
 * `terraform apply` (yeh un tamam chabiyon aur certificates ko asal mein bana dega; agar bina pooche seedha apply karna ho toh `terraform apply -auto-approve` bhi chala sakte hain).
-
-
 
 ```hcl
 variable "domains" {
@@ -264,15 +247,11 @@ resource "tls_locally_signed_cert" "child_certificate" {
 * `default = [ #A`: Yahan teen domains ki pehle se tay-shuda (default) fehrist di gayi hai. Musannif ki wazahat (`#A`) ke mutabiq aam tor par hum default value nahi set karte (kyunke bahar se user apni value deta hai), lekin is misal ko apne aap mein mukammal aur aasan banane ke liye aisa kiya gaya hai.
 * `"example.com",`, `"bravo.example.com",`, `"charilie.example.com",`: Yeh teen domains hain jin ke liye certificates banne hain. Note: teesre naam mein kitab ke code mein **`charilie.example.com`** (aik izafi `i` ke sath) likha hai — hum ne code bilkul waisa hi rakha hai jaisa kitab mein hai.
 * `]` aur `}`: List aur block ko band kar rahe hain.
-
-
 * **CA Ki Zaati Chabi `tls_private_key.ca_key` (`#B`):**
 * `resource "tls_private_key" "ca_key" { #B`: **Terraform** ko hukum diya ja raha hai ke aik zaati chabi (**private key**) banayi jaye jis ka androoni naam `ca_key` hai. Musannif ki wazahat (`#B`): hamari **Certificate Authority (CA)** ko apni aik zaati chabi ki zaroorat hoti hai taake woh baqi certificates par dastakhat kar sake.
 * `algorithm = "ED25519"`: Chabi banane ke riyaziati tareeqay (algorithm) ka intikhab — **ED25519** aik tez aur mazboot tareeqa hai.
 * `}`: Block band.
 * **Graph mein jagah:** Is resource ne kisi doosre resource ka hawala nahi diya, is liye yeh kisi par munhasir nahi hai aur **Terraform** isay shuru mein hi foran bana sakta hai.
-
-
 * **CA Ka Khud-Dastakhat-Shuda Certificate `tls_self_signed_cert.ca_cert` (`#C`–`#F`):**
 * `resource "tls_self_signed_cert" "ca_cert" { #C`: Yeh **root certificate** bana raha hai jis par **CA** khud apne hi haathon dastakhat karta hai (**self-signed**). Musannif ki wazahat (`#C`): oopar wali **private key** isi bunyadi certificate ko banane mein istemal hoti hai.
 * `private_key_pem = tls_private_key.ca_key.private_key_pem`: Yahan `ca_key` resource ki `private_key_pem` khoobi uthai ja rahi hai. **Yehi woh jagah hai jahan DAG mein aik teer (edge) banta hai:** `ca_key` -> `ca_cert`! Jab tak `ca_key` ban nahi jati, **Terraform** `ca_cert` nahi banayega.
@@ -283,27 +262,19 @@ resource "tls_locally_signed_cert" "child_certificate" {
 * `"digital_signature"`: Digital dastakhat karne ki ijazat.
 * `"cert_signing"`: Doosre (bachon wale/child) certificates par dastakhat karke unhein asli banane ki ijazat.
 * `"crl_signing"`: Mansookh kiye gaye certificates ki fehrist (Certificate Revocation List) par dastakhat karne ki ijazat.
-
-
 * `}`: Block band.
-
-
 * **Har Domain Ki Zaati Chabi `tls_private_key.child_key` (`#G`):**
 * `resource "tls_private_key" "child_key" {`: Yeh bhi zaati chabi banata hai, lekin har domain ke liye alag.
 * `for_each = var.domains #G`: Musannif ki wazahat (`#G`): yeh `var.domains` ke har naam par ghoomta hai aur teeno domains (`example.com`, `bravo.example.com`, `charilie.example.com`) ke liye teen alag **private keys** bana deta hai.
 * `algorithm = "ECDSA"`: Yahan chabi banane ka tareeqa **ECDSA** rakha gaya hai (jabke **CA** ke liye **ED25519** tha).
 * `}`: Block band.
 * **Graph mein jagah:** Is ne bhi kisi resource ka zikr nahi kiya (sirf `var.domains` liya hai), is liye **Terraform** `ca_key` aur yeh teeno `child_key` resources aik hi waqt mein sath sath (mutawazi tareeqay se) bana sakta hai!
-
-
 * **Har Domain Ki Certificate Request `tls_cert_request.child_request` (`#H`–`#I`):**
 * `resource "tls_cert_request" "child_request" {`: Yeh **CA** ko bhejne wali darkhwast banata hai.
 * `for_each = var.domains #H`: Musannif ki wazahat (`#H`): oopar banne wali har zaati chabi ko apni aik alag darkhwast chahiye, is liye yahan bhi teeno domains par loop chal raha hai.
 * `private_key_pem = tls_private_key.child_key[each.value].private_key_pem #I`: Musannif ki wazahat (`#I`): hum oopar banayi gayi **private keys** istemal kar rahe hain. Kyunke `var.domains` aik **set** hai, is liye `each.value` (jaise `"bravo.example.com"`) se theek usi domain ki chabi nikal kar aati hai. **Yahan DAG ka aik aur teer banta hai:** har domain ki `child_key` -> usi domain ki `child_request`!
 * `subject { ... }`: Darkhwast mein `common_name = "example.com"` aur `organization = "Terraform in Depth"` likha hai. Aik chhoti bareek baat: kitab ke code mein yahan `common_name` par sabit `"example.com"` likha hua hai halanke `for_each` teen mukhtalif domains ke liye chal raha hai (asli zindagi ke kaam mein aam tor par yahan `each.value` diya jata hai taake har certificate par uske apne domain ka naam likha ho).
 * `}`: Block band.
-
-
 * **Har Domain Ka Asli Signed Certificate `tls_locally_signed_cert.child_certificate` (`#J`–`#M`):**
 * `resource "tls_locally_signed_cert" "child_certificate" {`: Yeh aakhri aur asal kaam karta hai — **CA** se har domain ki darkhwast par dastakhat karwa kar mukammal certificate banata hai.
 * `for_each = var.domains`: Teeno domains ke liye aik aik signed certificate banta hai.
@@ -315,15 +286,14 @@ resource "tls_locally_signed_cert" "child_certificate" {
 * `"key_encipherment"`: Chabiyon ko khufiya rakhne ke liye.
 * `"digital_signature"`: Digital dastakhat karne ke liye.
 * `"server_auth"`: Web server ki asliyat sabit karne ke liye (taake browser us par bharosa kare).
-
-
 * `}`: Block band.
-
 
 
 Is poore code ke peeche **Terraform** jo **DAG** khud banata hai usay aik nazar mein dekho: sab se pehle `ca_key` aur teeno `child_key` tayyar hoti hain; jaise hi `ca_key` banti hai `ca_cert` ban jata hai, aur jaise hi har `child_key` banti hai uski `child_request` ban jati hai; aur aakhir mein jab `child_request`, `ca_key`, aur `ca_cert` teeno tayyar ho jate hain, tab ja kar `child_certificate` bante hain. Koi gol chakkar nahi, sirf saaf seedhe teer!
 
-## 5.2 The Terraform Resource Graph
+---
+
+# 5.2 The Terraform Resource Graph
 
 Androoni tor par **Terraform** jis graph ko istemal karta hai, usay **resource graph** kaha jata hai. Yeh graph **Terraform** ki poori machine ka markazi dimaagh aur bunyadi data structure hai — **Terraform** ke tamam kaam isi aik graph ke gird ghoomte hain.
 
@@ -338,9 +308,7 @@ Yeh **inhisaar (dependencies)** tay karte hain ke **Terraform** jin **resources*
 
 Lekin is **acyclic** fitrat ki aik pabandi (**limitation / trade-off**) bhi hai jis ka aapko bohat khayal rakhna padta hai: agar aap ghalti se do ya zyada **resources** ke beech koi **cyclic dependency** (gol chakkar wala rishta, jaise **A** ko **B** chahiye aur **B** ko **A** chahiye) daal dein, toh **Terraform** ulajh kar **error** ke sath nakam (**fail**) ho jayega.
 
----
-
-### 5.2.1 Nodes
+## 5.2.1 Nodes
 
 **Terraform** ke **resource graph** mein teen qism ke **nodes** (dibbay ya gol dayere) hote hain:
 
@@ -350,15 +318,13 @@ Lekin is **acyclic** fitrat ki aik pabandi (**limitation / trade-off**) bhi hai 
 
 Ab aik zaroori baat yaad rakhein: yeh sab **Terraform** ki **androoni (internal)** banaawat hai. Aapko rozmarra ke kaam mein har waqt in **nodes** ke baray mein sochne ki zaroorat nahi padegi. Is liye agar yeh baat aapko rozmarra ke code likhne se thodi alag aur door lage toh bilkul pareshan na hon — woh waqai alag hai! Lekin is andar ki kahani ko samajhna us waqt bohat kaam aata hai jab aap mukhtalif masail ko pakad kar theek kar rahe hon (**debugging**), jin par isi baab mein aage baat ki jayegi.
 
----
-
-### 5.2.2 `terraform graph` Command
+## 5.2.2 `terraform graph` Command
 
 **Terraform** ne aapke code se jo graph banaya hai usay samajhna **debugging** ke liye bohat mufeed sabit hota hai. Is se aap apni aankhon se dekh sakte hain ke **resources** ke beech kahan kahan **inhisaar (dependencies)** mojood hain — aur isi wajah se aapko samajh aata hai ke agar aap kisi aik **resource** ko badlein ge toh iska asar un doosre **resources** par kaise pad sakta hai jo oopar se dekhne mein seedhe jude hue nahi lagte. Is ke ilawa kuch khaas ghaltiyan, jaise **circular dependencies** (gol chakkar wale **inhisaar**), aisi hoti hain jinhein graph dekhe bina dhoondhna behad mushkil ho jata hai.
 
 **Terraform** ke banaye hue graph ko dekhne aur samajhne ka sab se behtareen tareeqa `terraform graph` command hai. Aap is command ko **GraphViz** naam ke aik program ke sath mila kar aisi tasveerein (**visualizations**) bana sakte hain jinhein aap seedha khol kar dekh sakte hain. Yeh tasveerein command-line interface (**CLI**) ka sookha text padhne ke muqablay mein kahin zyada aasan aur wazeh hoti hain. Lekin `terraform graph` par mazeed baat karne se pehle **GraphViz** ko samajh lein.
 
-**GraphViz** aik **open source** program hai jo khaas tor par graphs ko tasveer ki shakal mein dikhane ke liye banaya gaya hai. Is ka apna aik miyaari (**standard**) file format hai jisay bohat saare tools (jin mein `terraform graph` bhi shamil hai) graphs ki tasdeeqi ya naqsha shakal mehfooz (**save**) karne ke liye istemal karte hain. **Open source** hone ki wajah se yeh bilkul muft (**free**) hai aur taqreeban har us nizam par dastiyab hai jo aap istemal karte hain — chahe **MacOS** ho, **Windows** ho, ya **Linux** (isay `[https://graphviz.org/download/](https://graphviz.org/download/)` se download kiya ja sakta hai).
+**GraphViz** aik **open source** program hai jo khaas tor par graphs ko tasveer ki shakal mein dikhane ke liye banaya gaya hai. Is ka apna aik miyaari (**standard**) file format hai jisay bohat saare tools (jin mein `terraform graph` bhi shamil hai) graphs ki tasdeeqi ya naqsha shakal mehfooz (**save**) karne ke liye istemal karte hain. **Open source** hone ki wajah se yeh bilkul muft (**free**) hai aur taqreeban har us nizam par dastiyab hai jo aap istemal karte hain — chahe **MacOS** ho, **Windows** ho, ya **Linux** (isay [https://graphviz.org/download/](https://graphviz.org/download/) se download kiya ja sakta hai).
 
 **GraphViz** install hone par sath mein `dot` naam ka aik **CLI tool** bhi install karta hai. `dot` ki madad se aap **GraphViz** ki files par kaam kar sakte hain aur unhein doosri shakal (jaise **SVG** ya **PNG** tasveer) mein badal (**convert**) sakte hain. Isi wajah se aam tor par **GraphViz** files ke naam ke aakhir mein `.dot` lagaya jata hai.
 
@@ -379,22 +345,16 @@ Jab aap `terraform graph` chalate hain, toh aap aam tor par **GraphViz** — aur
 * `terraform graph`: Yeh **Terraform** se aapke code ka **resource graph** `.dot` text ki shakal mein nikalta hai.
 * `>`: Yeh nishan us saare text ko screen par dikhane ke bajaye aik file mein bhej (**redirect**) deta hai.
 * `graph.dot`: Yeh us file ka naam hai jis mein kacha graph text mehfooz ho jayega.
-
-
 * **Doosri Qataar (`SVG`):**
 * `terraform graph`: Graph ka `.dot` text banata hai.
 * `|`: **Pipe** ka nishan — yeh baayein taraf wali command ka nateeja (text) utha kar seedha daayein taraf wali command ko input ke tor par de deta hai.
 * `dot -Tsvg`: `dot` tool ko batata hai ke aanay wale `.dot` text ko **SVG** (vector tasveer jo zoom karne par phat'ti nahi) mein badal do (`-T` ka matlab **type/format** hota hai).
 * `> graph.svg`: Tayyar shuda tasveer ko `graph.svg` file mein mehfooz kar deta hai.
-
-
 * **Teesri Qataar (`PNG`):**
 * `terraform graph`: Graph ka `.dot` text banata hai.
 * `|`: Nateeja aage `dot` ko bhejta hai.
 * `dot -Tpng`: Is text ko aam **PNG** tasveer mein badal deta hai.
 * `> graph.png`: Tayyar shuda tasveer ko `graph.png` naam ki file mein mehfooz kar deta hai.
-
-
 
 `terraform graph` command ke paas graphs banane ke kai alag alag tareeqay (**modes**) hote hain. `-type` flag ki madad se aap in chaar **modes** ke darmiyan badal sakte hain:
 
@@ -407,7 +367,6 @@ Ab isay asli kaam mein dekhne ke liye hum apni **Listing 5.1** wali **TLS module
 
 ```bash
 terraform graph | dot -Tpng > graph.png
-
 ```
 
 * `terraform graph` ne **default `plan` mode** mein graph text banaya, `|` ne usay `dot` ko bheja, `-Tpng` ne tasveer banayi, aur `> graph.png` ne usay file mein mehfooz kar diya.
@@ -425,23 +384,14 @@ Is se jo tasveer milti hai, woh **Figure 5.7** mein dikhayi gayi hai. *(Chhoti b
 * **Teesri qataar (Mustateel / Rectangle):** `tls_locally_signed_cert.child_certificate` — ghor karein ke `for_each` ke bawajood `plan` mode mein yeh teeno domains ke liye alag alag nahi, balkay sirf **aik** baar dikh raha hai. Yahan se do teer neeche jate hain kyunke yeh signed certificate in dono cheezon par munhasir hai:
 * **Baayein taraf:** `tls_cert_request.child_request` (rectangle) — certificate darkhwast.
 * **Daayein taraf:** `tls_self_signed_cert.ca_cert` (rectangle) — **CA** ka bunyadi certificate.
-
-
 * **Baayein shaakh (Branch):**
 * `tls_cert_request.child_request` se aik teer neeche `tls_private_key.child_key` (rectangle) par jata hai (yani darkhwast apni chabi par munhasir hai).
 * `tls_private_key.child_key` se do teer neeche nikalte hain:
 * **Baayein teer:** aik kaghaz/note jaisi shakal wale box `var.domains` ki taraf (kyunke `for_each` ke zariye chabiyon ki taadad isi variable se aati hai).
 * **Daayein teer:** neeche maujood bare heere (**diamond**) ki shakal wale box `provider["registry.terraform.io/hashicorp/tls"]` ki taraf (kyunke har resource apne **provider configuration node** par munhasir hota hai).
-
-
-
-
 * **Daayein shaakh (Branch):**
 * `tls_self_signed_cert.ca_cert` se aik teer neeche `tls_private_key.ca_key` (rectangle) par jata hai (yani **CA** certificate **CA** ki chabi par munhasir hai).
 * `tls_private_key.ca_key` se aik teer neeche usi heere (**diamond**) ki shakal wale `provider["registry.terraform.io/hashicorp/tls"]` node par jata hai.
-
-
-
 
 
 Ab baat karte hain **apply graphs** ki. `terraform graph` command se aap **apply** graphs bhi bana sakte hain. Lekin yahan aik **bug** (technical kharaabi) ka khayal rakhna behad zaroori hai: **apply** graphs banate waqt aapko hamesha aik **mehfooz shuda mansooba (saved plan file)** dena lazmi hota hai — warna us **bug** ki wajah se **Terraform** aapko aik bilkul khali (**empty**) graph dikha deta hai!
@@ -450,7 +400,6 @@ Apne **TLS module** ki aik bilkul nayi aur taaza copy wale folder (maslan `tls-e
 
 ```bash
 terraform plan -out create.tfplan
-
 ```
 
 * `terraform plan`: Yeh aapke code ka jaiza le kar mansooba tayyar karta hai.
@@ -460,7 +409,6 @@ Uske baad **apply graph** banane ke liye usi folder mein yeh command chalayein:
 
 ```bash
 terraform graph -type=apply -plan=create.tfplan | dot -T png > graph.png
-
 ```
 
 * `terraform graph`: Graph ka `.dot` text nikalta hai.
@@ -482,22 +430,15 @@ Is command se **Terraform v1.7.0** aur uske baad wale versions mein jo tasveer m
 * **Is markazi box se 4 teer neeche nikalte hain:**
 * **3 teer baayein aur darmiyan mein:** Teen alag `tls_cert_request.child_request` boxes ki taraf.
 * **1 teer daayein taraf:** Aik `tls_self_signed_cert.ca_cert` box ki taraf.
-
-
 * **Baayein shaakh (`child_request` aur `child_key`):**
 * Teeno `tls_cert_request.child_request` boxes ke teer neeche aik markazi `tls_cert_request.child_request` box par ikatthay hote hain.
 * Is markazi box se 3 teer neeche teen alag `tls_private_key.child_key` boxes ki taraf jate hain.
 * Woh teeno `tls_private_key.child_key` boxes mil kar neeche aik markazi `tls_private_key.child_key` box ki taraf teer bhejte hain.
 * Is aakhri `tls_private_key.child_key` box se 2 teer neeche jate hain: baayein taraf note-shakal wale `var.domains` box ki taraf, aur daayein taraf bare diamond `provider["registry.terraform.io/hashicorp/tls"]` ki taraf.
-
-
 * **Daayein shaakh (`ca_cert` aur `ca_key`):**
 * Pehla `tls_self_signed_cert.ca_cert` box neeche doosre `tls_self_signed_cert.ca_cert` box par teer bhejta hai.
 * Us se teer neeche pehle `tls_private_key.ca_key` box par, aur wahan se neeche doosre `tls_private_key.ca_key` box par jata hai.
 * Aakhir mein wahan se teer neeche bare diamond `provider["registry.terraform.io/hashicorp/tls"]` par ja kar khatam hota hai.
-
-
-
 
 
 Musannif batate hain ke **Terraform v1.7.0 se pehle** yahi command chalane par bohat hi uljha hua aur peecheedah graph milta tha, jaisa ke **Figure 5.9** (`Figure 5.9 A Terraform graph in apply mode using Terraform before v1.7.0`) mein dikhaya gaya hai:
@@ -512,16 +453,10 @@ Musannif batate hain ke **Terraform v1.7.0 se pehle** yahi command chalane par b
 * Oopar ke teeno `tls_cert_request.child_request` boxes ke teer aapas mein kaat'te hue teeno `tls_private_key.child_key` boxes aur chauthe `tls_cert_request.child_request` box tak pahunchte hain.
 * Doosri qataar ka chautha `tls_locally_signed_cert.child_certificate` box do lambe teer seedha neeche `var.domains` aur `provider["registry.terraform.io/hashicorp/tls"]` diamond ki taraf pheinkta hai.
 * Doosri qataar ka paanchwan `tls_self_signed_cert.ca_cert` box apna aik teer `tls_private_key.ca_key` par aur doosra neeche chauthi qataar ke `tls_self_signed_cert.ca_cert` par bhejta hai.
-
-
 * **Chauthi aur aakhri qataar:**
 * Teeno `tls_private_key.child_key` boxes neeche aik `tls_private_key.child_key` box par jate hain (jo aage `var.domains` aur `provider["registry.terraform.io/hashicorp/tls"]` se judta hai).
 * Teesri qataar ka chautha box `tls_cert_request.child_request` bhi seedha `var.domains` aur `provider["registry.terraform.io/hashicorp/tls"]` par do lambe teer bhejta hai.
 * Daayein taraf chauthi qataar mein `tls_self_signed_cert.ca_cert` aur `tls_private_key.ca_key` dono seedhe `provider["registry.terraform.io/hashicorp/tls"]` diamond par teer bhejte hain.
-
-
-
-
 
 *(Farq dekho: **v1.7.0** se pehle itni saari lakeerein aik doosre ko kaat'ti thin ke graph padhna mushkil tha; **v1.7.0** ke baad beech mein saaf markazi boxes laga kar isay bohat aasan aur khoobsurat bana diya gaya!)*
 
@@ -529,9 +464,7 @@ Jaisa ke aap **Figure 5.8** aur **Figure 5.9** dono mein dekh sakte hain, in mei
 
 Yeh `terraform graph` command aur us se bani hui tasveerein aapke banaye hue systems ko aankhon se dekhne mein bohat madadgar sabit hoti hain. Yeh na sirf **debugging** ke liye kamal ki cheez hai, balkay mukhtalif teams ke beech apne system ki banaawat (**architecture**) share karne ke liye bhi kaam aati hai. Musannif ki asli duniya ki misal: agar aapko kisi bahari **security team** ko jaldi se aik naqsha (**diagram**) bana kar bhejna ho taake woh dekh sakein ke kya cheez kis se judi hai, toh aap `terraform graph` chala kar woh tasveer foran bana sakte hain.
 
----
-
-### 5.2.3 Modules in the Graph
+## 5.2.3 Modules in the Graph
 
 Jab aap oopar `5.2.1` mein **resource graph** ke **nodes** ki teeno qismein dekh rahe thay, toh shayad aap ne aik hairaan-kun baat mehsoos ki ho: un mein **module** ka koi tasawur ya wajood hi nahi hai! Halanke **modules** is baat ka bunyadi hissa hain ke **Terraform** mein code ki tarteeb (**structure**) kaise rakhi jati hai aur code ko dobara kaise istemal (**reuse**) kiya jata hai, lekin woh asli bunyadi data structure — yani **resource graph** — jo asal mein **Terraform** ko chalata hai, us ke andar **module** naam ki koi cheez mojood nahi hoti.
 
@@ -539,7 +472,9 @@ Is cheez ke bohat hi hairaan-kun aur aam soch ke khilaf (**counterintuitive**) n
 
 **Terraform** bahar se dekhne mein **modules** ko bilkul waisa hi band dibba dikhata hai, lekin **parde ke peeche (under the hood)** **modules** ke darmiyan ki deewarein mukammal tor par gayab ho jati hain! Is ka seedha nateeja yeh nikalta hai ke agar **module B**, **module A** par munhasir (**depends**) bhi ho, tab bhi yeh **mumkin hai** ke **module B** ke kuch **resources**, **module A** ke **resources** se **pehle** ban jayein! Aisa is liye hota hai kyunke **Terraform** graph mein **modules** nahi, sirf unke andar wale **resources** dalta hai; aur agar **resources** ke aapsi bunyadi rishton ko dekh kar usay lagay ke kisi **resource** ko pehle banaya ja sakta hai (bina kisi dependency ko tode), toh woh usay jaldi bana deta hai.
 
-## 5.3 Plan
+---
+
+# 5.3 Plan
 
 **Terraform** ka `plan` marhala woh jagah hai jahan **Terraform** apna sab se aham kaam karta hai: aapke likhe hue code (`configuration`) ko aapke asli chal rahe **infrastructure** se milata hai, aur phir aik aisa mansooba (**plan**) banata hai jis se asli **infrastructure** aapke code ke bilkul barabar aur ham-aahang (**in sync**) ho jaye.
 
@@ -553,7 +488,6 @@ Sab se saada shakal mein `plan` chalane ke liye sirf `terraform plan` command li
 
 ```bash
 terraform plan -out=example.tfplan
-
 ```
 
 Agar aap mansoobay ko kisi file mein mehfooz nahi karte, toh aap jo chala rahe hain usay aam tor par **speculative plan** (andaaza lagane wala ya jayeza lene wala mansooba) kaha jata hai. Yeh bas aik khoobsurat naam hai is baat ke liye ke aap sirf yeh dekhne ke liye plan chala rahe hain ke kya hoga, bina usay waqai **apply** karne ki niyat ke. **Development** aur **testing** ke dauran, khaas tor par jab mukhtalif teams mil kar kaam kar rahi hon, toh **speculative plans** bohat zyada aam hote hain. Is par baab 7 (**chapter 7**) mein mazeed tafseel se baat hogi.
@@ -655,7 +589,6 @@ guarantee to take exactly these actions if you run "terraform apply" now. #H
 #F To save space we're skipping a bunch of the listed attributed.
 #G Terraform displays a summary once the plan is complete.
 #H Terraform is giving us a warning because we did not save the plan to a file, so Terraform may not be able to replicate it perfectly.
-
 ```
 
 **Is Command Aur Output Ki Har Satar Aur Nishanat (#A Se #H) Ki Tafseel:**
@@ -670,15 +603,12 @@ guarantee to take exactly these actions if you run "terraform apply" now. #H
 * `+ subject { #E` ... `+ common_name = "example.com" #E` ... `+ organization = "Terraform in Depth" #E`: Musannif ki wazahat (`#E`): yeh qeematein mansoobay ke waqt (`plan time`) hi maloom hain aur raazdar (**sensitive**) bhi nahi hain, is liye yeh saaf saaf dikhayi ja rahi hain.
 * `+ truncated attribute list #F`: Musannif ki wazahat (`#F`): kitab ke safhay aur jagah bachane ke liye baqi saare **attributes** yahan chhor diye gaye hain (asli terminal mein woh sab dikhai denge).
 
-
 * **Baqi 10 resources:** Is fehrist mein kul **11 resources** gine ja sakte hain:
 * 3 `tls_cert_request.child_request` (`bravo.example.com`, `charilie.example.com`, `example.com`)
 * 3 `tls_locally_signed_cert.child_certificate` (`bravo.example.com`, `charilie.example.com`, `example.com`)
 * 1 `tls_private_key.ca_key`
 * 3 `tls_private_key.child_key` (`bravo.example.com`, `charilie.example.com`, `example.com`)
 * 1 `tls_self_signed_cert.ca_cert`
-
-
 * **`Plan: 11 to add, 0 to change, 0 to destroy. #G`:** Musannif ki wazahat (`#G`): jab poora mansooba ban jata hai toh aakhir mein **Terraform** khulasa (**summary**) dikhata hai — 11 cheezein naye sire se jori jayengi (`add`), 0 badli jayengi (`change`), aur 0 mitayi jayengi (`destroy`).
 * **`─────────────────────────────────────────────────────────────────────────────`:** Yeh lambi lakeer khulasay ko neeche ki tanbeeh (**note**) se alag karti hai.
 * **`Note: You didn't use the -out option... #H`:** Musannif ki wazahat (`#H`): kyunke hum ne `-out` flag de kar yeh plan file mein mehfooz nahi kiya, is liye **Terraform** khabardar kar raha hai ke agar aap abhi `terraform apply` chalayein ge toh yeh bilkul isi naqshay ki garantee nahi de sakta (kyunke beech ke chand second mein bhi cheezein badal sakti hain).
@@ -687,9 +617,7 @@ Halanke oopar se dekhne mein saaf maloom nahi hota, lekin musannif kehte hain ke
 
 Aik bohat aham baat zehen mein rakhein: yeh jo text terminal par dikhta hai, yeh sirf mansoobay ki aik tasveer/jhalki (**representation**) hai. Jab aap mansoobay ko `.tfplan` file mein save karte hain ya seedha `terraform apply` marhalay ko bhejte hain, toh aap **mukammal (full) plan** mehfooz kar rahe hote hain. Lekin woh `.tfplan` file insaan ke padhne ke qabil nahi hoti: us ke andar sirf **binary data** (0 aur 1 wala machine code) bhara hota hai jisay sirf **Terraform** khud hi samajh sakta hai. Yehi wajah hai ke insaani aankhon se mansoobay ko padhne ke liye hum `terraform plan` ke output ke sath sath `terraform graph` aur `terraform show` jaisi commands par bharosa karte hain.
 
----
-
-### 5.3.1 Planning Modes
+## 5.3.1 Planning Modes
 
 **Terraform** mansoobay ke teen alag alag tareeqay (**planning modes**) hote hain:
 
@@ -705,7 +633,6 @@ Yeh teeno modes alag alag qism ke mansoobay aur bilkul mukhtalif nateeje paida k
 
 ```bash
 terraform plan -out=destroy.tfplan -destroy
-
 ```
 
 **Terraform** ke sab se bade faidon mein se aik yeh hai ke aap **development environments** bohat tezi se bana sakte hain — aur jaise jaise aap **Terraform** ke sath zyada kaam karein ge, aap apne development chakkar mein yeh **destroy plans** kaafi aksar chalate hue khud ko payein ge (taake test karne ke baad cheezein saaf ki ja sakein aur bill na bane).
@@ -809,7 +736,6 @@ Plan: 0 to add, 0 to change, 11 to destroy. #F
 #D Since Terraform is delete the resources it expects their values to be removed.
 #E Just like in other examples, we're going to truncate the attribute lists for readability.
 #F For this plan the summary only includes destroy actions.
-
 ```
 
 **Is Command Aur Output Ki Har Satar Aur Nishanat (#A Se #F) Ki Tafseel:**
@@ -839,9 +765,7 @@ Aam (`default`) planning mode ki tarah yahan bhi kam **inhisaar (dependencies)**
 
 Teesra mode **`refresh-only` planning mode** hai, jis ka istemal thoda khaas aur mehdood (`niche`) hai. Isay us waqt chalaya jata hai jab aap asli **infrastructure** mein koi tabdeeli kiye bina sirf apni **local state** ko update karna chahte hon. Is mode mein shuruati maloomat ki talash (`initial lookups` / refresh) zaroor hoti hai, magar uske baad koi aur tabdeeli nahi ki jati. Kyunke `default` aur `destroy` modes bhi khud refresh chalate hain, is liye taaza mansoobay banane ke liye is mode ki zaroorat nahi padti. Bara farq yahi hai ke yeh sirf refresh karke ruk jata hai aur aage koi tabdeeli nahi karta. Yeh tab kaam aata hai jab aapko pata ho ke kisi ne **infrastructure** mein haath se (`manual`) tabdeeliyan kar di hain ya jab aap **state drift** (state aur asli haalat ka farq) pakadna chahte hon — is par agle baab mein mazeed baat hogi.
 
----
-
-### 5.3.2 Replace (Previously Known as Taint)
+## 5.3.2 Replace (Previously Known as Taint)
 
 Kai baar aisa hota hai ke aapko **infrastructure** ke kisi aik hissay ko mita kar bilkul naya lagana (`replace`) padta hai. Misal ke tor par ho sakta hai aapka koi **database** kharab (**corrupted**) ho gaya ho, ya aap ne testing ke dauran (umeed hai **development environment** mein!) kisi **virtual machine** par haath se koi tabdeeliyan kar di hon aur ab us ki jagah aik bilkul taaza aur saaf **instance** lagana chahte hon. **Terraform** aapko yeh sahulat deta hai ke aap khaas **resources** ko nishana bana kar badalwa sakein taake aapko yeh kaam haath se na karna pade.
 
@@ -922,7 +846,6 @@ guarantee to take exactly these actions if you run "terraform apply" now.
 #H This is the resource we wanted to replace. It's at the bottom of the plan because it's the first action to take place.
 #I The summary includes the resources erases and the ones created.
 #J We didn't save this to disk so Terraform is giving us this warning again.
-
 ```
 
 **Is Command Aur Output Ki Har Satar Aur Nishanat (#A Se #J) Ki Tafseel:**
@@ -952,9 +875,7 @@ Dekha aap ne? Sirf aik **private key** badalne se kul teen **resources** mita ka
 
 **`terraform taint` ka bada nuqsaan (`trade-off`):** Iska masla yeh hai ke yeh aapko koi aisa plan dikhaye bina (jis se aap tabdeeli ke asraat dekh sakein) seedha aur foran aapki **`state`** badal deti hai! State badalne se pehle `terraform taint` ke nateeje test karna taqreeban namumkin hota hai. Is liye isay chalane ki koi achhi wajah nahi hai — hamesha `-replace` flag ke sath `terraform plan` hi istemal karna chahiye.
 
----
-
-### 5.3.3 Resource Targeting
+## 5.3.3 Resource Targeting
 
 Musannif is hissay ka aaghaz aik sakht **tanbeeh (warning)** se karte hain: **resource targeting** sirf bohat hi ghair-mamooli (**exceptional**) halaat mein istemal honi chahiye, aur yeh koi aisi cheez nahi jis par aap rozmarra ke aam kaam mein bharosa karein. Aise **Terraform modules** jin ko chalane ke liye **resource targeting** ki zaroorat pade, aik bohat bada ghalat design (**massive antipattern**) hain — kyunke iska matlab hota hai ke aap us module ko baqi aam modules ki tarah seedha istemal nahi kar sakte. Musannif apna zati tajurba batate hain ke apne poore career mein **development** ke maqasid ke ilawa unhein kabhi isay istemal karne ki koi jaiz wajah nahi mili. Afsos ki baat yeh hai ke kabhi kabhar **Terraform** apne kuch **error messages** mein **resource targeting** ki maloomat dikha deta hai — lekin haqeeqat mein agar aapko woh message nazar aaye toh iska matlab hai ke aapke paas doosre asal masail hain jinhein hal karna hai, aur aapko un se bach nikalne ke liye **resource targeting** ka sahara nahi lena chahiye.
 
@@ -964,9 +885,7 @@ Is tanbeeh ke baad ab dekhte hain ke **resource targeting** hoti kya hai. Yeh **
 
 **Aik aur aam istemal:** Jab kisi **developer** ko pata ho ke koi tabdeeli bohat zyada waqt legi, toh woh chhote hisson (**batches**) mein target karke kaam karta hai. Halanke yeh kuch had tak aam baat hai, magar yeh is baat ki nishani hai ke aapka project bohat zyada bada ho chuka hai aur usay chhote tukron mein baant dena chahiye. Is mozoo par **baab 9 (chapter 9)** mein mazeed baat hogi.
 
----
-
-### 5.3.4 Disabling Refresh
+## 5.3.4 Disabling Refresh
 
 **Terraform plan** banate waqt aapke paas yeh ikhtiyar hota hai ke **`-refresh=false`** flag de kar **refresh** marhalay ko chhor (**skip**) dein. Yeh taqreeban **`-refresh-only`** flag ka bilkul ulat (**opposite**) hai.
 
@@ -974,9 +893,7 @@ Musannif kehte hain ke is flag ko istemal karte waqt sath aik bohat bada **`DANG
 
 Sirf aik hi waqt aisa ho sakta hai jab yeh flag istemal karna jaiz lage: jab aap kisi **development environment** mein kaam kar rahe hon aur pakka jaante hon ke tabdeeliyan karne wale akele sirf aap hi hain. Us halat mein apna **development cycle** tez karne ke liye isay chalane ka dil kar sakta hai. Lekin musannif phir bhi **ehtiyat** ka mashwara dete hain — kyunke agar aap us mahaul mein kaam karne wale akele insaan hon tab bhi yeh mumkin hai ke jis system par aap kaam kar rahe hain us ki androoni **automation** aapki la-ilmi mein cheezein badal de!
 
----
-
-### 5.3.5 `terraform refresh` Command
+## 5.3.5 `terraform refresh` Command
 
 Aapke **infrastructure** mein koi bhi tabdeeli kiye bina **state file** ko update karne ke do tareeqon mein se aik tareeqa **`terraform refresh`** command hai. Yeh behad khatarnak command hai kyunke yeh aapki **state** update karne se pehle aapko tabdeeliyon ki tasdeeq (**validate**) karne ki ijazat nahi deti. **`terraform refresh`** command **deprecated** (matrook) ho chuki hai aur sirf purani mutabiqat (**backward compatibility**) ke liye mojood hai — lekin internet par **Terraform state** refresh karne ka tareeqa search karein toh aksar sab se pehla nateeja yahi command aati hai! **Terraform documentation** ki tamam tanbeehon ke bawajood log ab bhi isay istemal kar lete hain.
 
@@ -1017,7 +934,6 @@ No changes. Your infrastructure still matches the configuration. #C
 #B Terraform is checking to see if any resources have changed.
 #C Terraform is letting us know there were no changes.
 #D Terraform stops here. Even though we made changes to our code Terraform is ignoring them in this planning mode.
-
 ```
 
 **Is Command Aur Output Ki Har Satar Aur Nishanat (#A Se #D) Ki Tafseel:**
@@ -1029,22 +945,18 @@ No changes. Your infrastructure still matches the configuration. #C
 
 Is sab ke bawajood hadsaat ho hi jate hain! Agle baab (**chapter 6**) mein hum baat karein ge ke apni **`state`** ko kaise sambhala aur mehfooz (**safeguard**) rakha jaye taake jab koi masla samne aaye toh aap wapas sab theek kar sakein.
 
----
-
-### 5.3.6 Reviewing Plan Files With `terraform show`
+## 5.3.6 Reviewing Plan Files With `terraform show`
 
 **`terraform show`** aik bohat hi umdah aur chhoti si command hai jo aapko mehfooz ki gayi **Terraform plan** files ka jaiza lene deti hai. Yeh bilkul saada command hai aur sirf **plan file** ka raasta (**path**) apni daleel (**argument**) ke tor par leti hai. Misal ke tor par, usi folder mein jahan aapka code hai, agar aap pehle yeh command chalayein:
 
 ```bash
 terraform plan -out test.tfplan
-
 ```
 
 Aur us ke baad yeh command chalayein:
 
 ```bash
 terraform show test.tfplan
-
 ```
 
 * Pehli command `test.tfplan` naam ki **binary** plan file banati hai.
@@ -1052,7 +964,9 @@ terraform show test.tfplan
 
 Is command ka aik doosra faida bhi hai — jo shayad asli irade mein na tha magar bohat kaam ka hai: yeh **Terraform plan** files ko un ke **binary format** se **`JSON`** format mein badal sakti hai. Yeh us waqt behad mufeed sabit hota hai jab aap aise programs banana chahte hon jo **Terraform plans** ka khud jaiza lein, kyunke zyadatar programming zubanon mein **`JSON`** padhne ki sahulat pehle se mojood hoti hai. Yeh aik kaafi aala darjay (**advanced**) ka istemal hai jo rozmarra mein zyada samne nahi aata, magar agar kabhi aapko kisi program ke zariye khudkar tareeqay se **Terraform plans** check karne hon, toh yahi sab se aasan raasta hai.
 
-## 5.4 Root-Level Module Input Variables
+---
+
+# 5.4 Root-Level Module Input Variables
 
 Kisi bhi **Terraform plan** ko badalne ka sab se aam tareeqa **root-level module input variables** ka istemal hai. Bilkul bacchon ki tarah samjho: jaise aapke paas cake banane ka aik hi saancha (code) ho, lekin kabhi us mein chocolate daal do aur kabhi vanilla — yeh **input variables** wahi alag alag ajza hain!
 
@@ -1078,9 +992,7 @@ Yehi woh khoobi hai jis ki madad se **Terraform** bilkul **aik hi code** istemal
 * **Variable file** (alag file mein likh kar dena)
 * **Environment variables** (system ke maholiyaati variables ke zariye)
 
----
-
-### 5.4.1 Interactive
+## 5.4.1 Interactive
 
 Jab aap `terraform plan` command chalate hain, toh **Terraform** ka bunyadi (**default**) rawaiya yeh hota hai ke jin **input variables** ka jawab usay kahin se nahi mila, woh un ke baray mein terminal par aap se seedha pooch leta hai. Is ka matlab yeh hai ke agar aap ne us **input variable** ko kisi aur tareeqay se set kar diya ho — yahan tak ke agar apne code mein hi us ki koi **default** value likh di ho — toh **Terraform** aap se us ka sawal nahi karega.
 
@@ -1092,7 +1004,6 @@ Jab aap `terraform plan` command chalate hain, toh **Terraform** ka bunyadi (**d
 
 ```bash
 terraform plan -input=false
-
 ```
 
 * `terraform plan`: Mansooba banata hai.
@@ -1100,15 +1011,12 @@ terraform plan -input=false
 
 Yeh flag us waqt taqreeban lazmi hota hai jab aap **Terraform** ko **automated environments** ke andar chala rahe hon — is par **baab 7 (chapter 7)** mein mazeed tafseel se baat hogi.
 
----
-
-### 5.4.2 Variable Flag
+## 5.4.2 Variable Flag
 
 **Input variables** ko seedha **command line** par **`-var`** flag ke zariye bhi diya ja sakta hai. Aap jitne chahein utne variables dene ke liye is flag ko baar baar laga sakte hain. Musannif ki asli command:
 
 ```bash
 terraform plan -var 'vpc=vpc-01234567890abcdef' -var 'num_instances=2'
-
 ```
 
 **Yeh Command Kahan Aur Kaise Chalani Hai:**
@@ -1130,9 +1038,7 @@ terraform plan -var 'vpc=vpc-01234567890abcdef' -var 'num_instances=2'
 * **Alag alag shells ka farq:** Agar aap **Linux** machine par kaam kar rahe hain aur apni command kisi **Windows** user ke sath share karein, toh aapko pata chalega ke dono jagah **quoting style** (single aur double quotes lagane ke tareeqay) alag hone ki wajah se command toot sakti hai ya rukawat dal sakti hai.
 * **Sab se bada masla — peecheedah data types (`complex data types`):** `-var` flag **complex data types** (jaise bare objects, lists, ya maps) ko achhe se nahi sambhal pata! Aapko majbooran apni script mein **JSON objects** jaisa lamba text likhna padta hai, magar sath hi yeh fikar bhi karni padti hai ke sahih characters ko **escape** kaise karein (aur yeh **escape** karne ka tareeqa bhi **Windows** aur **Linux** par bilkul mukhtalif hota hai). Is ke ilawa aapko bina **syntax highlighting** (code editor ke rang-birange madadgar rangon) ke dher saara text type karna padta hai, jis se ghalti pakadna mushkil ho jata hai.
 
----
-
-### 5.4.3 Variable Files
+## 5.4.3 Variable Files
 
 Apne **input variables** ki qeematein mehfooz rakhne ka sab se behtareen tareeqa **variable files** ka istemal hai. Yeh files **HashiCorp Configuration Language (HCL)** format ki aik thodi si mukhtalif shakal istemal karti hain. Ab tak aap ne jo **HCL** code dekha hai us ke bar-aks, in files mein koi **`blocks`** (jaise `resource { }` ya `variable { }`) nahi hote — balkay sirf saada **"key = value"** (naam barabar hai qeemat) ki satrein hoti hain.
 
@@ -1153,7 +1059,6 @@ num_instances = 2
 
 #A It's common to put a comment at the top of tfvar files.
 #B Formatting, specifically indenting, is similar to other Terraform files.
-
 ```
 
 **Is File Ki Har Satar Aur Nishanat (#A Aur #B) Ki Tafseel:**
@@ -1186,7 +1091,6 @@ num_instances = 2
 #A JSON files do not support comments.
 #B There aren't any rules in Terraform on JSON formatting as long as it is valid.
 #C JSON is not very forgiving: leaving a trailing comma will result in an error.
-
 ```
 
 **Is File Ki Har Satar Aur Nishanat (#A Se #C) Ki Tafseel:**
@@ -1200,7 +1104,6 @@ num_instances = 2
 
 ```bash
 terraform plan -var-file=production.tfvars
-
 ```
 
 Aap is flag ko **aik se zyada baar** bhi laga sakte hain taake mukhtalif files shamil ki ja sakein.
@@ -1235,9 +1138,7 @@ Is ke ilawa kuch khaas naamon ke tareeqay (**file patterns**) bhi hain jinhein a
 
 **Aik bohat badi ehtiyat:** Agar aap variable files istemal kar rahe hain, toh in mein **koi bhi raazdar ya hassas (`sensitive`) value** bilkul na rakhein — khaas tor par us waqt jab yeh files **source control** mein rakhi ja rahi hon! Kyunke jis kisi ke paas bhi un files tak rasayi (**access**) hogi, woh un raazon ko khol kar dekh sakega.
 
----
-
-### 5.4.4 Environment Variables
+## 5.4.4 Environment Variables
 
 **Input variables** set karne ka chautha aur aakhri tareeqa **environment variables** ka istemal hai. Is ke liye aapko aise **environment variables** banane hote hain jin ke shuru mein **`TF_VAR_`** likha ho aur us ke foran baad aapke variable ka asli naam aaye.
 
@@ -1250,9 +1151,7 @@ Is ke ilawa kuch khaas naamon ke tareeqay (**file patterns**) bhi hain jinhein a
 
 Is liye **provider authentication** ki values aam tor par woh mushtarka systems sambhalte hain jo **Terraform** chalate hain — yani aapke **continuous integration / continuous delivery (CI/CD)** systems — aur woh inhein **environment variables** ki shakal mein andar bhej dete hain. Yeh aik kaafi peecheedah mozoo hai jis par **baab 7 (chapter 7)** mein tafseel se baat hogi; filhal sirf itna zehen mein rakhein ke zyadatar aam **input variables** sambhalne ke liye doosre tareeqay zyada aasan rehte hain.
 
----
-
-### 5.4.5 Input Precedence
+## 5.4.5 Input Precedence
 
 Oopar bataye gaye tamam tareeqay aik hi waqt mein mil kar bhi istemal kiye ja sakte hain. Ab sawal yeh uthta hai ke agar aik hi variable do ya teen jagahon se de diya jaye toh **Terraform** kis ki baat manega?
 
@@ -1267,9 +1166,7 @@ Bacchon ki tarah samjho: yeh aik qataar (tarjeeh / **precedence**) hai. Jab **Te
 
 **Yeh tarteeb yaad rakhna kyun zaroori hai:** Musannif kehte hain ke agar aap pareshani aur uljhawat se bachna chahte hain toh is tarjeeh (**precedence**) ko hamesha yaad rakhein. Yeh baat waqai bohat tang karne wali hoti hai jab aap aik jagah par variable ki value badlein lekin woh laagu hi na ho, sirf is liye ke kisi ziyada taqatwar (**higher precedence**) jagah par pehle se koi aur value likhi hui hai! Is se bachne ka sab se aasan tareeqa yeh hai ke koi **aik** tareeqa chunein — jaise hamesha **variable files** istemal karna — aur bas usi par qayam rahein.
 
----
-
-### 5.4.6 A Note on Secrets and Inputs
+## 5.4.6 A Note on Secrets and Inputs
 
 Agar aap ka taluq **security** ke sho'bay se hai, toh shayad aap ne in tamam tareeqon ke baray mein aik pareshan-kun baat mehsoos kar li ho: taqreeban in mein se har aik tareeqay se raaz (**data**) bahar **leak** ho sakta hai!
 
@@ -1296,7 +1193,9 @@ In systems ke andarooni kaam karne ka tareeqa thoda mukhtalif ho sakta hai, leki
 
 Is tareeqay ka aik bohat bada faida yeh hai ke bohat se systems seedha **secret managers** ke sath jodhne (**integrate**) ki salahiyat rakhte hain. Musannif ki misal: agar aap **Kubernetes** ya **ECS** jaisa koi **orchestration system** istemal kar rahe hon, toh aap sirf raaz ka **path** bata dete hain aur aapka **orchestrator** khud hi us raaz ko nikal kar seedha aapke **containers** ke andar rakh (**embed**) deta hai. Agar aap apna code is tareeqay se design karte hain, toh **Terraform** ko aapke raaz ki asli value ka **kabhi pata hi nahi chalta**, jo intehai hassas (**really sensitive**) data ke liye **security** ka aik izafi tah (**layer**) bana deta hai! Aur agar kisi wajah se aapko waqai woh value **Terraform** ke andar khinchni hi pade, toh aap tab bhi **data sources** ki madad se aisa kar sakte hain.
 
-## 5.5 Apply
+---
+
+# 5.5 Apply
 
 Aakhir kar woh lamha aa hi gaya jis ka sab ko intezar tha: ab waqt hai apne banaye hue mansoobay (**plan**) ko asliyat mein **lagoo (`apply`)** karne ka! Is marhalay mein **Terraform** us **graph** ke har aik **node** par chalta hai jo **`plan`** ke dauran banaya gaya tha, aur aapke **infrastructure** mein zaroori tabdeeliyan karta hai taake woh bilkul aapke code ke barabar aur ham-aahang ho jaye.
 
@@ -1345,7 +1244,6 @@ Apply complete! Resources: 11 added, 0 changed, 0 destroyed. #F
 #D The CA is using a different kind of resource to create its certificate.
 #E Now that the CA Certificate is available the other certificates can all be created.
 #F Terraform displays a summary message once it finished an apply.
-
 ```
 
 **Is Output Ki Aik Aik Satar Aur Nishanat (`#A` Se `#F`) Ki Tafseeli Wazahat:**
@@ -1397,9 +1295,7 @@ Apply complete! Resources: 11 added, 0 changed, 0 destroyed. #F
 
 Yahan aap dekh sakte hain ke hum ne **11** mukhtalif resources bana liye hain. Kyunke **`TLS` provider** sab kuch aapke apne computer (**local**) par hi karta hai (kisi bahari internet server ya cloud par request nahi jati), is liye yeh saare resources behad tezi se (**0s** mein) ban gaye.
 
----
-
-### 5.5.1 Plan and Apply in a Single Command
+## 5.5.1 Plan and Apply in a Single Command
 
 Agar **`terraform apply`** command ko bina kisi mehfooz kiye hue mansoobay ki file (**plan file**) ke chalaya jaye, toh **Terraform** khud hi aapke liye pehle aik **`plan`** chala deta hai. Yeh asal mein pehle file save karne aur phir us file ko doosri alag command mein load karne ki jhanjhat se bachne ka aik aasan chhota raasta (**shortcut**) hai.
 
@@ -1419,9 +1315,7 @@ Agar **`terraform apply`** command ko bina kisi mehfooz kiye hue mansoobay ki fi
 
 **CI/CD aur khudkar nizam ka sawal:** Aap shayad soch rahe hon ge ke kya yahi usool **CI/CD** (khudkar deployment ke nizam) par bhi lagoo hota hai ya sirf insaan ke haath se `Terraform` chalane par? Is par **baab 7 (chapter 7)** mein gehrai se baat hogi, lekin filhal itna jaan lein ke is mamlay mein mukhtalif logon ki apni apni raye hoti hai — aapko apne project aur apni team ke mutabiq dekhna padega ke kya behtar chalta hai. Zyadatar **Terraform** mil-kar-kaam-karne aur khudkar chalane wale tools mein lagoo karne se pehle aik **manzoori (`approval`)** ka qadam zaroor shamil hota hai, magar kuch khaas halaat mein khud-ba-khud manzoori (**auto approve**) bhi mufeed sabit ho sakti hai.
 
----
-
-### 5.5.2 Using a Plan File
+## 5.5.2 Using a Plan File
 
 Agar aap `plan` aur `apply` ko aik hi qadam mein nahi chalana chahte, toh aap `terraform plan` ka tayyar mansooba aik file mein mehfooz kar ke baad mein `terraform apply` ko de sakte hain. Khudkar nizam (**automation**) mein **Terraform** chalane ka sab se aam tareeqa yahi hai, kyunke is se `plan` aur `apply` ke marhalay alag alag ho jate hain aur logon ko asal mein apne mansoobay ka jaiza lene ka poora mauqa mil jata hai.
 
@@ -1429,7 +1323,6 @@ Agar aap `plan` aur `apply` ko aik hi qadam mein nahi chalana chahte, toh aap `t
 
 ```bash
 terraform apply plan.tfplan
-
 ```
 
 **Kahan Aur Kaise Chalani Hai:**
@@ -1446,9 +1339,7 @@ terraform apply plan.tfplan
 * **Dobara manzoori nahi mangta:** Jab aap aik **plan file** dete hain, toh **Terraform** aap se dobara manzoori (`approval`) nahi mangta, kyunke woh maan leta hai ke aap ne `terraform plan` chalane ke baad usay pehle hi dekh kar manzoor kar liya hai.
 * **Extension ki koi sakhti nahi:** **Terraform** ko is baat se koi farq nahi padta ke plan file ke naam ke aakhir mein kya extension lagayi gayi hai — albatta **`tfplan`** is ke liye aik aam ghair-rasmi miyaar (**de facto standard**) ban chuka hai.
 
----
-
-### 5.5.3 Destroy
+## 5.5.3 Destroy
 
 **`terraform destroy`** command asal mein **`terraform apply -destroy`** ka hi aik doosra aasan naam (**alias**) hai! Yeh apne sath koi pehle se bani hui **plan file** nahi leti, is liye yeh khud pehle **`destroy`** mode mein aik mansooba banati hai aur phir usi banaye hue mansoobay par **`apply`** chala deti hai. Baqi tamam aisi `terraform apply` commands ki tarah jo apna mansooba khud banati hain, yeh bhi tay-shuda tor par mansooba dikhane ke baad usay lagoo karne se pehle aap se tasdeeq (**confirmation**) mangti hai.
 
@@ -1569,7 +1460,6 @@ Destroy complete! Resources: 11 destroyed. #F
 #D Terraform still displays the summary, even with auto approve enabled.
 #E Terraform immediately starts an apply phase.
 #F Terraform is finished destroying the resources.
-
 ```
 
 **Is Command Aur Output Ki Aik Aik Satar Aur Nishanat (`#A` Se `#F`) Ki Tafseeli Wazahat:**
@@ -1603,13 +1493,13 @@ Is sirf aik command ke sath hum ne woh tamam resources mita diye jo **Terraform*
 1. **Mansooay ka jaiza lena (`Reviewing the plan`):** Lagoo karne se pehle har dafa plan ko ghor se check karein.
 2. **Markazi `CI/CD` nizam aur `direct logins` ka khatma:** Apne asli (**production**) mahaul ko sambhalne ke liye aik markazi **CI/CD** nizam istemal karein, aur apne zaati computer (**development machine**) se un **production** mahaul ke tamam seedhe logins (**direct logins**) hata dein. Baat bilkul seedhi hai: agar aapke **development machine** se us **infrastructure** tak rasayi (**access**) hi nahi hogi, toh aap ghalti se bhi usay mita nahi sakein ge!
 
-## 5.6 Apply and Plan Options
+---
+
+# 5.6 Apply and Plan Options
 
 **`apply`** aur **`plan`** dono commands kuch khaas **flags** (izafi hukam) aapas mein share karti hain. Zyadatar waqt rozmarra ke kaam mein yeh flags istemal nahi hote, lekin kuch bilkul khaas halaat mein yeh bohat zyada kaam aa sakte hain.
 
----
-
-### 5.6.1 Parallelism
+## 5.6.1 Parallelism
 
 **Parallelism** (aik hi waqt mein kai kaam sath sath chalana) aik bohat dilchasp mozoo hai. **Tay-shuda (`default`)** tor par **Terraform** aik hi waqt mein zyada se zyada **10 amaal (actions)** aik sath chalane ki koshish karta hai. Yahan **`actions`** se murad aam tor par **provider calls** hoti hain — jaise kisi **resource** ya **data source** ko banana, badalna, mitana, ya us ki taaza haalat padhna.
 
@@ -1628,7 +1518,6 @@ Har **provider** ke paas aik jaisi umdah **error messages** dene ki salahiyat na
 
 ```bash
 TF_LOG=debug terraform plan -parallelism=1
-
 ```
 
 **Kahan Aur Kaise Chalani Hai:**
@@ -1641,9 +1530,7 @@ TF_LOG=debug terraform plan -parallelism=1
 * `terraform plan`: Mansooba tayyar karne ka hukum.
 * `-parallelism=1`: **Terraform** ko sakhti se batata hai ke aik waqt mein sirf **`1`** kaam (action) chalao (default `10` ke bajaye), taake tamam **logs** aik saaf aur seedhi qataar mein aayein aur aap asaani se ghalti pakad sakein.
 
----
-
-### 5.6.2 Locking
+## 5.6.2 Locking
 
 **Terraform** par koi amal chalane se aksar aapki **`state`** ko tala lag (**lock**) jata hai. Is ka matlab bilkul aasan hai: **Terraform** aapke **`backend`** (jahan **state** file rakhi hoti hai) ko hukam deta hai ke is waqt sirf yahi chalne wala **process** is **`state`** ko istemal kar sakta hai.
 
@@ -1653,9 +1540,7 @@ TF_LOG=debug terraform plan -parallelism=1
 
 **Sirf aik hi jaiz istisna (`exception`):** Jab aap **`speculative plans`** bana rahe hon (is par agle baab mein mazeed baat hogi). **Speculative plan** woh hota hai jahan aap mansooba sirf dekhne ke liye chalate hain aur aapko pata hota hai ke aap isay waqai **apply** karne wale nahi hain — jaise testing ke waqt, **pull requests** mein, ya sirf yeh janne ke liye ke code tabdeel karne ka kya asar padega. Is soorat mein **locking** band karna qabil-e-qubool hai kyunke aap koi asli tabdeeli nahi kar rahe hote aur is wajah se **state file** kharab hone ka koi khatra nahi hota. **Automation** ke zariye **speculative runs** banate waqt **locking** band rakhna bohat aam baat hai.
 
----
-
-### 5.6.3 JSON
+## 5.6.3 JSON
 
 **Terraform** ki aik bohat dilchasp baat — jis ka halka sa zikr pehle baab mein bhi hua tha — yeh hai ke **`Terraform CLI`** hi asal mein **Terraform** ka poora **engine** hai! Koi alag **`SDK`** mojood nahi hai jisay aap apni program mein jodh kar **Terraform** code ko `plan` aur `apply` kar sakein. Is ka matlab yeh hai ke agar aap **automation** mein **Terraform** chalana chahte hain, toh aapko seedha **`CLI`** ko hi chalana padega.
 
@@ -1663,9 +1548,7 @@ Is kaam ko aasan banane ke liye **Terraform** mein yeh salahiyat rakhi gayi hai 
 
 **`JSON`** ke zariye **`CLI`** ke sath baat cheet karna is baab ke daayere se thoda bahar hai, lekin is par **baab 11 (chapter 11)** mein kaafi gehri tafseel ke sath baat hogi.
 
----
-
-### 5.6.4 Formatting Flags
+## 5.6.4 Formatting Flags
 
 Chand aise **flags** bhi hain jo **Terraform** ke kaam karne ke tareeqay ko bilkul nahi badalte — woh sirf us ke wapas aane wale **output** ki shakal aur sajawat (**formatting**) ko badalte hain:
 
@@ -1676,13 +1559,11 @@ Musannif kehte hain ke in mein koi khaas jaadu nahi hai aur in ke baray mein keh
 
 ---
 
-## 5.7 Common Pitfalls and Errors
+# 5.7 Common Pitfalls and Errors
 
 **Terraform** istemal karte waqt aapka samna kuch aisi ghaltiyon se ho sakta hai jo doosri programming zubanon se thodi mukhtalif hoti hain. Yeh bohat saare halaat is liye paida hote hain kyunke **Terraform** **`resource graph`** istemal karta hai — jis ke beshumar taqatwar faide toh hain, lekin is ke apne kuch nuqsaanat (**downsides**) bhi hain. Ab hum graphs ke apne ilm ki madad se samjhein ge ke jab yeh masail samne aayein toh in se kaise nikla jaye.
 
----
-
-### 5.7.1 Circular Dependencies
+## 5.7.1 Circular Dependencies
 
 **Terraform** ka **`DAGs`** istemal karna faiday-mand toh hai, magar is se kuch masail bhi paida ho sakte hain. In mein se aik **`circular dependencies`** (gol chakkar wale inhisaar) hai. Yeh tab hota hai jab **resources** ki aik zanjeer aik doosre par is tarah munhasir ho jaye ke woh ghoom kar aik **band chakkar (`loop`)** bana le.
 
@@ -1746,7 +1627,6 @@ resource "null_resource" "charlie" {
 #C This creates a dependency between alpha and charlie
 #D Now bravo depends on alpha.
 #E Y With this charlie depends on brava, which depends on alpha, which depends on charlie.
-
 ```
 
 **Is Code Ki Har Satar Aur Nishanat (`#A` Se `#E`) Ki Tafseel:**
@@ -1795,7 +1675,6 @@ resource "null_resource" "charlie" {
 
 #A Create a variable that can be changed to trigger a rebuild.
 #B Now use the variable instead of references to the other resources.
-
 ```
 
 **Is Code Ki Har Satar Aur Nishanat (`#A` Aur #B) Ki Tafseel:**
@@ -1805,9 +1684,7 @@ resource "null_resource" "charlie" {
 
 **Doosre tareeqay (aur un ki khami):** Kuch aur tareeqay bhi mojood hain, jaise kisi **resource** ko **Terraform** ke bahar alag se banana aur phir usay **import** kar lena. Lekin yeh tareeqay **Infrastructure as Code** ki asal rooh ko tod dete hain aur **Terraform** istemal karne ke bohat saare faide khatam kar dete hain! Agar aap kabhi aisi jagah phans jayein jahan oopar batayi gayi chhoti tabdeeliyon se **circular dependencies** khatam na ho sakein, toh aap ko waqai apne project ki banaawat (**structure**) aur **architecture** par dobara ghor karna chahiye ke usay thoda saada kaise banaya jaye.
 
----
-
-### 5.7.2 Cascading Changes
+@# 5.7.2 Cascading Changes
 
 **Cascading changes** ka matlab hai **aik cheez ko chhune se line mein lagi saari agli cheezon ka girte/badalte jana** — bilkul dominoes ki tarah! **Terraform** aur us ka **graphs** istemal karna aap ko is baat par sochne par majboor karta hai ke aapki tabdeeliyan neeche aane wale **inhisaaron (`downstream dependencies`)** par kya asar dalengi. **`terraform graph`** command yeh dekhne ke liye bohat mufeed hai ke project ke tamam **resources** aik doosre se kaise jude hue hain, aur waqtan fawaqtan usay dekhte rehna chahiye taake aapko apne poore system ki wus'at (**scope**) ka andaaza rahe.
 
@@ -1897,7 +1774,6 @@ Plan: 5 to add, 0 to change, 5 to destroy. #H
 #F This certificate has the same changes detected by the others.
 #G The change we made is forcing this private key to be replaced instead of updated.
 #H Our one change has caused five resources to be replaced.
-
 ```
 
 **Is Command Aur Output Ki Har Satar Aur Nishanat (`#A` Se `#H`) Ki Tafseel:**
@@ -1922,9 +1798,7 @@ Jaisa ke aap yahan dekh sakte hain, code — ya yahan tak ke **input variables**
 
 Agar aap ko koi ghair-mutawaqqa (**unexpected**) **replacement** nazar aaye, toh apne aap se yeh sawal zaroor poochein: kya aap waqai chahte hain ke woh **resource** badal diya jaye, ya purane **resources** ko apni jagah rehne dena theek hai? Yehi woh maqam hai jahan **baab 2 (chapter 2)** mein padha hua **`ignore_changes`** lifecycle rule kaam aata hai: agar aap chahte hain ke tabdeeli sirf naye banne wale **resources** par lage magar mojooda **resources** ko **replace** hone par majboor na kare, toh aap hamesha us wajah banne wale **attribute** ko ignore kar sakte hain.
 
----
-
-### 5.7.3 Hidden Dependencies
+## 5.7.3 Hidden Dependencies
 
 **Cascading changes** se milta julta aik aur masla **`hidden dependencies`** (chhupe hue inhisaar) ka hai. **Hidden dependencies** us waqt paida hoti hain jab asli **infrastructure** ki aik cheez doosri par munhasir hoti hai, **lekin code mein un ke beech koi jor/link mojood nahi hota** (yani aik **resource** ka koi **attribute** utha kar doosre ko nahi diya gaya hota).
 
@@ -1938,9 +1812,7 @@ In links ke baghair **Terraform** ko pata hi nahi chalta ke pehle kis ko banana 
 
 **Aik aham tawazun (`balancing act`):** Bareek been padhne walon ne ghor kiya hoga ke yeh mashwara bilkul pichle hissay (`5.7.2 Cascading Changes`) ke ulat lag raha hai! Wahan hum ne **dependencies** kam karne ko kaha tha, aur yahan **explicit dependency** dalne ko keh rahe hain! Musannif kehte hain ke yeh woh jagah hai jahan hamesha tawazun (**balance**) rakhna padta hai: system jitna zyada saada hoga usay samajhna aur sambhalna utna hi aasan hoga, lekin system ko jitne zyada **features** dene honge woh utna hi zyada peecheedah banta jayega. Asli kaam mein yeh kaisa chalega, is ke liye tajurba karna aur apne banaye hue system ko samajhna zaroori hota hai.
 
----
-
-### 5.7.4 Always Detected Changes
+## 5.7.4 Always Detected Changes
 
 Musannif is qism ke **bug** ko **`eternal drift`** (kabhi na khatam hone wala farq) kehte hain — jahan chahe aap kitni hi baar `plan` aur `apply` chala lein, **Terraform** phir bhi tabdeeli pakadta rehta hai! Musannif ko yeh bug sab se kam pasand hai aur woh isay **provider** ki satah ka bug mante hain. Yeh is liye hota hai kyunke **provider**, **Terraform** aur apni istemal ki hui **API** ke darmiyan sahi tarah tarjuma (**translate**) nahi kar raha hota.
 
@@ -1962,9 +1834,7 @@ Musannif is qism ke **bug** ko **`eternal drift`** (kabhi na khatam hone wala fa
 * Agar **API** koi **list** aik khaas tarteeb mein de, toh apni list ko bhi usi tarteeb mein laga kar (**sort** karke) dein.
 * Us ke baad us **provider** ke **problem tracker** (jaise GitHub issues) par jayein, aur agar kisi aur ne yeh masla report nahi kiya ho toh khud darj (**file**) kar dein taake developers ko is ka pata chal sake.
 
----
-
-### 5.7.5 Calculated Values and Iterations
+## 5.7.5 Calculated Values and Iterations
 
 **Terraform** mein aap ka samna jis sab se badi pabandi (**limitation**) se ho sakta hai, woh hai **`for_each`** aur **`count`** meta arguments ka hisaab lagana. Yaad dahani ke liye: yeh dono meta arguments tay karte hain ke aap kitne **resources** banana aur sambhalna chahte hain:
 
@@ -2049,7 +1919,6 @@ resource "aws_route53_record" "example" {
 #E Here we create our instance.
 #F This is where we run into problems. The use_eip local uses the domain from the dns record, which isn't available during planning.
 #G The error is also going to show up here.
-
 ```
 
 **Is Code Ki Har Satar Aur Nishanat (`#A` Se `#G`) Ki Tafseel:**
@@ -2133,7 +2002,6 @@ resource "aws_route53_record" "example" {
 #A Rather than depend on the resource, we're using the variable directly.
 #B Now this will work, as the value can be resolved during the planning phase.
 #C This will also work.
-
 ```
 
 **Is Code Ki Badli Hui Satron Aur Nishanat (`#A` Se `#C`) Ki Tafseel:**
@@ -2146,9 +2014,7 @@ resource "aws_route53_record" "example" {
 
 **Aik aur jugaad (jis se musannif sakhti se mana karte hain):** Is maslay se nikalne ka aik aur tareeqa bhi hai, magar musannif kehte hain ke woh **waqai mashwara dete hain ke aisa kabhi na karein!** Aap **`resource targeting`** (jis ka zikr is baab ke Plan section mein hua tha) ki madad se pehle woh resources bana sakte hain jin ki zaroorat `for_each` ya `count` ko hai; us ke baad jab agla `plan` chalayein ge toh un mojooda values ki bunyad par iterator calculate ho jayega. **Is ka bada nuqsaan:** is ka matlab hota hai ke aapke **Terraform modules** bina kisi izafi shuruati logic (**bootstrapping logic**) ke nahi chal sakte! Is se aapke code ka istemal aur dekh-bhaal (**maintenance**) bohat peecheedah ho jati hai. Is jugaad se kahin behtar hai ke code ko sudhar kar (**refactor** karke) is maslay ko jadh se hal kar diya jaye.
 
----
-
-### 5.7.6 Failed State Updates
+## 5.7.6 Failed State Updates
 
 **Terraform** mein aap ka samna jin sab se ziyada tang karne wali aur ghair-mutawaqqa (**unpredictable**) ghaltiyon se ho sakta hai, un mein se aik yeh hai ke **asli duniya mein tabdeeli toh ho jaye, magar usay dikhane ke liye `state` update hi na ho sake!**
 
