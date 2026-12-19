@@ -137,8 +137,8 @@ Ab aik asli kaam ki misal lete hain. Module banate hue kisi na kisi mod par aapk
 **TLS** aik tareeqay par kaam karta hai jisay **asymmetric encryption** kehte hain. Is ke peeche jo mushkil riyazi (hisab-kitab) hoti hai usay samajhna bilkul zaroori nahi. Aapko sirf itna samajhna hai ke is mein do bunyadi cheezein hoti hain: **key pairs** (chabiyon ke joray) aur **certificates** (tasdeeqi sanadein):
 
 * **Key Pair (Chabiyon Ka Joda):** Yeh raazdar chabiyon ka aik joda hota hai jis mein do chabiyan hoti hain:
-* **Private Key (Zaati Chabi):** Isay hamesha raaz (secret) aur mehfooz rakhna padta hai. Iska kaam dastavezon (documents) par apna pakka dastakhat (**sign**) karna hota hai.
-* **Public Key (Aam Chabi):** Yeh kisi ko bhi di ja sakti hai. Log is chabi se yeh jaanch sakte hain (**verify**) ke waqai dastakhat usi asli **private key** se kiye gaye hain ya nahi.
+  * **Private Key (Zaati Chabi):** Isay hamesha raaz (secret) aur mehfooz rakhna padta hai. Iska kaam dastavezon (documents) par apna pakka dastakhat (**sign**) karna hota hai.
+  * **Public Key (Aam Chabi):** Yeh kisi ko bhi di ja sakti hai. Log is chabi se yeh jaanch sakte hain (**verify**) ke waqai dastakhat usi asli **private key** se kiye gaye hain ya nahi.
 
 
 * **Certificate (Tasdeeqi Sanad):** Yeh kaise banta hai? Sab se pehle apni **private key** ki madad se aik darkhwast (**certificate request**) banai jati hai. Phir aik bharosay-mand idaara — jisay **Certificate Authority (CA)** kaha jata hai — apni **private key** se us darkhwast par dastakhat (**sign**) kar deta hai. Is ka faida yeh hota hai ke baad mein koi bhi banda us **CA** ki **public key** laga kar yeh tasdeeq (**validate**) kar sakta hai ke yeh certificate asli hai aur bharosay ke qabil hai.
@@ -161,7 +161,7 @@ Ab aik asli kaam ki misal lete hain. Module banate hue kisi na kisi mod par aapk
 
 
 
-Aam tor par **Let's Encrypt** jaisi services ya cloud ke apne CAs (jaise **AWS ACM** service) ki madad se tasdeeq-shuda certificates lena bohat aasan hota hai. Lekin **development** aur tajurbaat ke dauran kai baar yeh zyada aasan rehta hai ke aap apna aik aarzi (temporary) **CA** khud hi bana lein. Musannif ne iski aik bohat aam haqeeqi misal di hai: aik **virtual private network (VPN)** service banana, jis ka GitHub link bhi diya gaya hai (`[https://github.com/tedivm/terraform-aws-dev-vpn](https://github.com/tedivm/terraform-aws-dev-vpn)`).
+Aam tor par **Let's Encrypt** jaisi services ya cloud ke apne CAs (jaise **AWS ACM** service) ki madad se tasdeeq-shuda certificates lena bohat aasan hota hai. Lekin **development** aur tajurbaat ke dauran kai baar yeh zyada aasan rehta hai ke aap apna aik aarzi (temporary) **CA** khud hi bana lein. Musannif ne iski aik bohat aam haqeeqi misal di hai: aik **virtual private network (VPN)** service banana, jis ka GitHub link bhi diya gaya hai ([https://github.com/tedivm/terraform-aws-dev-vpn](https://github.com/tedivm/terraform-aws-dev-vpn)).
 
 **Terraform** ke paas taqreeban har cheez ke liye **provider** mojood hai, aur **TLS** bhi is se mustasna nahi. **TLS provider** humein woh tamam **resources** deta hai jin ki madad se hum apne modules test karne ke liye apna **development CA** bana sakte hain.
 
@@ -254,7 +254,6 @@ resource "tls_locally_signed_cert" "child_certificate" {
 #K The CA private key needs to be used. It will sign the Certificate Request.
 #L The CA certificate is needed to build the certificate chain
 #M Since this is just for development we give it a lower time to live.
-
 ```
 
 **Is Code Ki Aik Aik Satar Aur Nishanat (#A Se #M) Ki Tafseeli Wazahat:**
