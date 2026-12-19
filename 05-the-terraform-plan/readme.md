@@ -121,7 +121,7 @@ Pichli **Figure 5.2** wali misalon ko dekhein toh **Org Chart** aur **Family Tre
 **Infrastructure** ka aik **DAG** hona sirf koi tasawuri misal nahi hai jisay hum **Terraform** samajhne ke liye istemal karein, balkay yeh **Terraform** ke poore bunyadi nazariye mein seedha bana hua hai. Is kitab ka aik bar bar doharaya jane wala bunyadi nuqta yahi hai ke **Terraform** aapke **infrastructure** ke beech ke inhisaar (**dependencies**) khud-ba-khud samajh leta hai. Musannif ne is baat ka zikr sab se pehle baab 1 mein **declarative** zubanon ke waqt kiya tha, aur wahan aik naqsha dikhaya tha jo yahan **Figure 5.5** ke tor par dobara diya gaya hai:
 
 <div align="center">
-  <img src="./images/5.5.png" width="600"/>
+  <img src="./images/5.5.png" width="300"/>
 </div>
 
 * Is tasveer mein paanch gol **nodes** hain: **Cache**, **Database**, **Host**, **Application**, aur **DNS**.
