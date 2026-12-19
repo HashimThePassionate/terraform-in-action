@@ -119,9 +119,9 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     user-select: none;
     transition: right 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-                border-radius 0.24s ease,
-                padding 0.24s ease,
-                opacity 0.2s ease;
+        border-radius 0.24s ease,
+        padding 0.24s ease,
+        opacity 0.2s ease;
 }
 
 #md-floating-hud .md-hud-body {
@@ -134,8 +134,8 @@
     overflow: hidden !important;
     white-space: nowrap !important;
     transition: max-width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.16s ease,
-                margin-right 0.2s ease;
+        opacity 0.16s ease,
+        margin-right 0.2s ease;
 }
 
 #md-floating-hud.is-collapsed {
@@ -161,6 +161,7 @@
     font-size: 16px !important;
     flex-shrink: 0 !important;
 }
+
 .md-hud-stat {
     font-size: 12px;
     font-weight: 700;
@@ -363,21 +364,23 @@
 }
 
 /* ==========================================================
-   Image Lightbox Modal & Toast Notification
+   Image Lightbox Modal (With Zoom & Pan) & Toast Notification
    ========================================================== */
 #md-lightbox {
     position: fixed;
     inset: 0;
     z-index: 2147483645;
-    background: rgba(15, 23, 42, 0.86);
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 28px;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s ease;
+    user-select: none;
 }
 
 #md-lightbox.is-open {
@@ -385,43 +388,182 @@
     pointer-events: auto;
 }
 
-#md-lightbox-img {
-    max-width: 92vw;
-    max-height: 82vh;
-    border-radius: 10px;
-    border: 2px solid rgba(255, 255, 255, 0.8);
-    background: #ffffff;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-}
-
-#md-lightbox-caption {
-    margin-top: 12px;
-    color: #e2e8f0;
-    font-size: 13.5px;
-    font-weight: 600;
-    text-align: center;
-}
-
-#md-lightbox-close {
+#md-lightbox-toolbar {
     position: fixed;
-    top: 18px;
-    right: 22px;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    background: rgba(15, 23, 42, 0.75);
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2147483647;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.md-lb-btn {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
     color: #ffffff;
-    font-size: 22px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.md-lb-btn:hover:not(:disabled) {
+    background: var(--accent-blue);
+    border-color: var(--accent-border-soft);
+}
+
+.md-lb-btn:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+#md-lightbox-zoom-label {
+    min-width: 56px;
+    padding: 6px 8px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#md-lightbox-zoom-label:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.md-lb-divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.25);
+    margin: 0 2px;
+}
+
+#md-lightbox-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 68px 24px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    touch-action: none;
+}
+
+#md-lightbox-img {
+    max-width: 92vw;
+    max-height: calc(100vh - 140px);
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    background: #ffffff;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    transform-origin: center center;
+    transform: translate3d(0px, 0px, 0px) scale(1);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+    cursor: zoom-in;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+#md-lightbox-img.is-zoomed {
+    cursor: grab;
+}
+
+#md-lightbox-img.is-dragging {
+    cursor: grabbing !important;
+    transition: none !important;
+}
+
+#md-lightbox-img.is-instant {
+    transition: none !important;
+}
+
+#md-lightbox-caption {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    z-index: 2147483646;
+    max-width: min(92vw, 780px);
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e2e8f0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+}
+
+#md-lightbox-close {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    z-index: 2147483647;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(15, 23, 42, 0.82);
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 #md-lightbox-close:hover {
     background: var(--accent-blue);
     border-color: var(--accent-border-soft);
+}
+
+@media (max-width: 560px) {
+    #md-lightbox-toolbar {
+        left: 16px;
+        transform: none;
+        gap: 4px;
+        padding: 4px 7px;
+    }
+
+    #md-lightbox-caption {
+        font-size: 11.5px;
+        padding: 5px 11px;
+    }
 }
 
 #md-toast {
@@ -1300,14 +1442,14 @@ code::selection {
 /* ==========================================================
    Images Hover & Lightbox Cursor
    ========================================================== */
-img {
+img:not(#md-lightbox-img) {
     border-radius: 10px;
     border: 1px solid var(--border-light);
     cursor: zoom-in;
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-img:hover {
+img:not(#md-lightbox-img):hover {
     border-color: var(--accent-blue);
     box-shadow: 0 8px 24px rgba(9, 105, 218, 0.14);
     transform: none;
@@ -1433,6 +1575,7 @@ tbody>tr:hover>td {
    Reduced Motion & Print Styling
    ========================================================== */
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -1442,6 +1585,7 @@ tbody>tr:hover>td {
 }
 
 @media print {
+
     #md-reading-progress-track,
     #md-floating-hud,
     #md-toc-drawer,
