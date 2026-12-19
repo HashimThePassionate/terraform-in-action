@@ -163,6 +163,15 @@ Aam tor par **Let's Encrypt** jaisi services ya cloud ke apne CAs (jaise **AWS A
 * `terraform apply` (yeh un tamam chabiyon aur certificates ko asal mein bana dega; agar bina pooche seedha apply karna ho toh `terraform apply -auto-approve` bhi chala sakte hain).
 
 ```hcl
+terraform {
+  required_providers {
+    tls = {
+      source  = "hashicorp/tls"
+      version = "~> 4.0"
+    }
+  }
+}
+
 variable "domains" {
   type = set(string)
   default = [ #A
