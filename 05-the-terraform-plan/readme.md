@@ -334,9 +334,9 @@ Jab aap `terraform graph` chalate hain, toh aap aam tor par **GraphViz** — aur
 
 | File output | Command |
 | --- | --- |
-| GraphViz dot file | `terraform graph > graph.dot` |
-| SVG | `terraform graph | dot -Tsvg > graph.svg` |
-| PNG | `terraform graph | dot -Tpng > graph.png` |
+| `GraphViz dot file` | `terraform graph > graph.dot` |
+| `SVG` | `terraform graph` | `dot -Tsvg > graph.svg` |
+| `PNG` | `terraform graph` | `dot -Tpng > graph.png` |
 
 **Is Table Ki Har Qataar Aur Command Ki Aasan Tafseel:**
 
