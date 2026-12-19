@@ -325,7 +325,7 @@ Is poore code ke peeche **Terraform** jo **DAG** khud banata hai usay aik nazar 
 
 ## 5.2 The Terraform Resource Graph
 
-Androoni tor par **Terraform** jis graph ko istemal karta hai, usay **resource graph** kaha jata hai (kitab mein is ka mazeed hawala `[https://mng.bz/pKBG](https://mng.bz/pKBG)` par diya gaya hai). Bilkul bacchon ki tarah samjho: yeh graph **Terraform** ki poori machine ka markazi dimaagh aur bunyadi data structure hai — **Terraform** ke tamam kaam isi aik graph ke gird ghoomte hain.
+Androoni tor par **Terraform** jis graph ko istemal karta hai, usay **resource graph** kaha jata hai. Yeh graph **Terraform** ki poori machine ka markazi dimaagh aur bunyadi data structure hai — **Terraform** ke tamam kaam isi aik graph ke gird ghoomte hain.
 
 **Terraform state** asal mein isi graph mein mojood tamam **resources** ki aik kheench kar rakhi gayi tasveer (**snapshot**) hoti hai (yani kisi khaas waqt par graph ke andar kya kuch maujood tha aur uski haalat kya thi).
 
