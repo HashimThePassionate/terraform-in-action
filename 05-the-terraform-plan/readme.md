@@ -1693,7 +1693,7 @@ resource "null_resource" "charlie" {
 
 **Doosre tareeqay (aur un ki khami):** Kuch aur tareeqay bhi mojood hain, jaise kisi **resource** ko **Terraform** ke bahar alag se banana aur phir usay **import** kar lena. Lekin yeh tareeqay **Infrastructure as Code** ki asal rooh ko tod dete hain aur **Terraform** istemal karne ke bohat saare faide khatam kar dete hain! Agar aap kabhi aisi jagah phans jayein jahan oopar batayi gayi chhoti tabdeeliyon se **circular dependencies** khatam na ho sakein, toh aap ko waqai apne project ki banaawat (**structure**) aur **architecture** par dobara ghor karna chahiye ke usay thoda saada kaise banaya jaye.
 
-@# 5.7.2 Cascading Changes
+## 5.7.2 Cascading Changes
 
 **Cascading changes** ka matlab hai **aik cheez ko chhune se line mein lagi saari agli cheezon ka girte/badalte jana** — bilkul dominoes ki tarah! **Terraform** aur us ka **graphs** istemal karna aap ko is baat par sochne par majboor karta hai ke aapki tabdeeliyan neeche aane wale **inhisaaron (`downstream dependencies`)** par kya asar dalengi. **`terraform graph`** command yeh dekhne ke liye bohat mufeed hai ke project ke tamam **resources** aik doosre se kaise jude hue hain, aur waqtan fawaqtan usay dekhte rehna chahiye taake aapko apne poore system ki wus'at (**scope**) ka andaaza rahe.
 
