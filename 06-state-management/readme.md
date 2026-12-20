@@ -913,6 +913,10 @@ Writer batate hain ke yahan hum **har alag backend ko step-by-step configure** k
 
 Albatta, is se pehle ke aap Terraform ko apna backend istemal karne ka hukam dein, backend tayyar karte waqt **kuch buniyadi usoolon aur themes** par ghaur karna behad zaroori hota hai. Is ke liye writer ne **Figure 6.1** ka hawala diya hai.
 
+<div align="center">
+  <img src="./images/6.1.png" width="600"/>
+</div>
+
 **Figure 6.1 Basic backend configuration requirements (Step-by-step breakdown):**
 
 Yeh tasveer upar se neeche teen bade dabbon (**boxes**) aur neeche ki taraf ishara karte teeron (**arrows**) ke zariye dikhati hai ke backend set up karte waqt teen buniyadi zarooratein aur un ke andar ke zaroori iqdamat kya hain:
@@ -1814,6 +1818,10 @@ Ek baar jab aap maslay ko pehchan lein, to aap usay hal karna shuru kar sakte ha
 
 **Figure 6.2 Types of state drift:**
 
+<div align="center">
+  <img src="./images/6.2.png" width="600"/>
+</div>
+
 Yeh tasveer do bare white boxes (categories ke groups) dikhati hai, aur har bare box ke andar do neelay chote boxes (makhsoos drift types) upar-neeche rakhe hue hain:
 
 * **Baayein taraf wala bara box — `Machine Error` (machine ya automation ki wajah se hone wala drift):**
@@ -2018,6 +2026,10 @@ Albatta performance se bhi zyada aksar project baatne ki asal wajah **Conway’s
 * **Cross-project state ki zaroorat:** Is tarah ki banawat wali companies mein aam taur par application teams apna network infrastructure khud seedha manage **nahi** kartin — is liye unhein apne systems ke andar istemal karne ke liye **`virtual private cloud (VPC) ID`** jaisi values bahir se mangwane ka koi rasta chahiye hota hai (is ki tasveer **Figure 6.3** mein dikhayi gayi hai).
 
 **Figure 6.3 An example of how organization structure can mirror module ownership (Step-by-step breakdown):**
+
+<div align="center">
+  <img src="./images/6.3.png" width="600"/>
+</div>
 
 Yeh diagram upar se neeche teen sathon (levels) mein dikhata hai ke company ki teams kis tarah Terraform modules ki zimmedari aapas mein baantti hain:
 
