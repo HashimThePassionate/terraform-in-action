@@ -902,7 +902,7 @@ Musannif kehte hain ke is flag ko istemal karte waqt sath aik bohat bada **`DANG
 
 Sirf aik hi waqt aisa ho sakta hai jab yeh flag istemal karna jaiz lage: jab aap kisi **development environment** mein kaam kar rahe hon aur pakka jaante hon ke tabdeeliyan karne wale akele sirf aap hi hain. Us halat mein apna **development cycle** tez karne ke liye isay chalane ka dil kar sakta hai. Lekin musannif phir bhi **ehtiyat** ka mashwara dete hain — kyunke agar aap us mahaul mein kaam karne wale akele insaan hon tab bhi yeh mumkin hai ke jis system par aap kaam kar rahe hain us ki androoni **automation** aapki la-ilmi mein cheezein badal de!
 
-## 5.3.5 `terraform refresh` Command
+## 5.3.5 terraform refresh Command
 
 Aapke **infrastructure** mein koi bhi tabdeeli kiye bina **state file** ko update karne ke do tareeqon mein se aik tareeqa **`terraform refresh`** command hai. Yeh behad khatarnak command hai kyunke yeh aapki **state** update karne se pehle aapko tabdeeliyon ki tasdeeq (**validate**) karne ki ijazat nahi deti. **`terraform refresh`** command **deprecated** (matrook) ho chuki hai aur sirf purani mutabiqat (**backward compatibility**) ke liye mojood hai — lekin internet par **Terraform state** refresh karne ka tareeqa search karein toh aksar sab se pehla nateeja yahi command aati hai! **Terraform documentation** ki tamam tanbeehon ke bawajood log ab bhi isay istemal kar lete hain.
 
@@ -954,7 +954,7 @@ No changes. Your infrastructure still matches the configuration. #C
 
 Is sab ke bawajood hadsaat ho hi jate hain! Agle baab (**chapter 6**) mein hum baat karein ge ke apni **`state`** ko kaise sambhala aur mehfooz (**safeguard**) rakha jaye taake jab koi masla samne aaye toh aap wapas sab theek kar sakein.
 
-## 5.3.6 Reviewing Plan Files With `terraform show`
+## 5.3.6 Reviewing Plan Files With terraform show
 
 **`terraform show`** aik bohat hi umdah aur chhoti si command hai jo aapko mehfooz ki gayi **Terraform plan** files ka jaiza lene deti hai. Yeh bilkul saada command hai aur sirf **plan file** ka raasta (**path**) apni daleel (**argument**) ke tor par leti hai. Misal ke tor par, usi folder mein jahan aapka code hai, agar aap pehle yeh command chalayein:
 
