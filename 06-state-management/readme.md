@@ -73,13 +73,11 @@ Halaanke state ko sambhalne se **Terraform ko chalana (run karna) thora sa mushk
 Pichle hissay (`6.1.1`) mein hum ne ishara diya tha ke agar Terraform khud-ba-khud resources ko dhoond kar apne code ke sath jorta, to is mein kitni zyada **complexity (pecheedgi)** paida hoti. Is ke liye code ke andar **multiple paths (mukhtalif raste)** banane parte, kyunke har vendor ki salahiyatein (capabilities) ek doosre se bilkul alag hoti hain.
 
 * **Software development ka sunehri usool:** Developers ke darmiyan ek mashhoor baat kahi jati hai ke agar kisi ek maslay ke **do mumkina hal (two potential solutions)** hon, to jo hal **sab se zyada aasan (simplest)** ho wahi **behtareen (ideal)** intekhab hota hai.
-* **Aasan misal:** Agar kamre mein roshni lane ke liye ek taraf seedha switch lagane ka tareeqa ho aur doosri taraf 10 taaron aur sensors wala machine lagane ka tareeqa ho, to samajhdar engineer seedha switch hi chunta hai kyunke us mein kharab hone ki gunjaish kam hoti hai.
-
-
+  * **Aasan misal:** Agar kamre mein roshni lane ke liye ek taraf seedha switch lagane ka tareeqa ho aur doosri taraf 10 taaron aur sensors wala machine lagane ka tareeqa ho, to samajhdar engineer seedha switch hi chunta hai kyunke us mein kharab hone ki gunjaish kam hoti hai.
 * **Pecheedgi (Complexity) kyun khatarnak hai?**
-* **Naye features banana mushkil:** Pecheeda system mein kisi purani cheez ko tooray baghair (**without breaking things**) naya feature shamil karna bohat mushkil ho jata hai, kyunke us mein zyada **surface areas** (aise hissay jahan bugs/kharabi aa sake) aur **edge cases** (wo anokhe ya kone wale halat jo kam hi samne aate hain) hote hain jin ki fikar karni parti hai.
-* **Debugging mushkil:** Jab code ke andar bohat zyada mukhtalif raste (**different paths**) hon, to yeh dhoondna ke ghalti kahan hui (**debugging**) intehai mushkil aur waqt talab kaam ban jata hai.
-* **Ehtiyat ka taqaza:** Yeh sach hai ke kuch projects ki zarooratein poori karne ke liye waqai complexity zaroori hoti hai, lekin usay hamesha **bohat soch samajh kar aur ehtiyat se (with care)** istemal karna chahiye.
+  * **Naye features banana mushkil:** Pecheeda system mein kisi purani cheez ko tooray baghair (**without breaking things**) naya feature shamil karna bohat mushkil ho jata hai, kyunke us mein zyada **surface areas** (aise hissay jahan bugs/kharabi aa sake) aur **edge cases** (wo anokhe ya kone wale halat jo kam hi samne aate hain) hote hain jin ki fikar karni parti hai.
+  * **Debugging mushkil:** Jab code ke andar bohat zyada mukhtalif raste (**different paths**) hon, to yeh dhoondna ke ghalti kahan hui (**debugging**) intehai mushkil aur waqt talab kaam ban jata hai.
+  * **Ehtiyat ka taqaza:** Yeh sach hai ke kuch projects ki zarooratein poori karne ke liye waqai complexity zaroori hoti hai, lekin usay hamesha **bohat soch samajh kar aur ehtiyat se (with care)** istemal karna chahiye.
 
 
 
@@ -95,7 +93,7 @@ Pichle hissay (`6.1.1`) mein hum ne ishara diya tha ke agar Terraform khud-ba-kh
 State ko store karne ka **performance (raftaar aur tez kaam karne ki salahiyat)** par bohat bara aur **musbat (positive)** asar parta hai.
 
 * **Seedhi pehchan hamesha tez hoti hai:** Kisi bhi resource ko khud-ba-khud dhoondne aur Terraform ke code ke sath link karne ka koi bhi tareeqa, us tareeqe se **lazman sust (slower)** hoga jismein pehle se mehfooz (**saved**) identifier (jaise ID/ARN) ki madad se seedha resource ko pakar liya jaye.
-* **Aasan misal:** Ek library mein agar aap ko pehle se pata ho ke kitab "Almari #4, Khana #2" par rakhi hai (saved identifier), to aap seedha 5 second mein le aayenge. Agar yeh pata na ho, to har kitab utha kar dekhni paregi ke aap ke kaam ki hai ya nahi — is mein ghanton lag jayenge.
+  * **Aasan misal:** Ek library mein agar aap ko pehle se pata ho ke kitab **"Almari #4, Khana #2"** par rakhi hai (saved identifier), to aap seedha 5 second mein le aayenge. Agar yeh pata na ho, to har kitab utha kar dekhni paregi ke aap ke kaam ki hai ya nahi — is mein ghanton lag jayenge.
 
 
 * **Terraform ki subcommands ka tez chalna:** State ko store karne se bohat si subcommands ko chalana bhi aasan aur tez ho jata hai — **misaal ke taur par `terraform graph`**. Yeh subcommand har cheez ko cloud se dobara pehchanne ke liye poora **full refresh** chalane ki bajaye seedha state file ka istemal kar sakti hai. (Yani `terraform graph` sirf state ke record ko parh kar aap ke resources ke aapas ke rishton ka naqsha bana deta hai, cloud ko baar-baar pareshaan nahi karta.)
@@ -111,7 +109,7 @@ Software development ka ek bohat aham usool yeh hai ke apne **developers ka waqt
 Is silsilay mein jitni kam **rukawatein (interruptions)** hongi — aur is mein Terraform ke chalne ka intezar karne jaisi rukawatein bhi shamil hain — utna hi behtar hoga. Jab intezar nahi karna parta, to developers apne kaam ke dauran poore project ka ek **mental model** (zehni naqsha/tasveer) apne dimagh mein joray rakh sakte hain. Is se woh **zyada efficient** (behtar aur tez kaam karne wale) bante hain aur **aam taur par zyada khush** bhi rehte hain.
 
 * **Chapter 1 ki yaad-dihani:** Yehi woh khoobi hai jo Terraform ko itna taqatwar banati hai. Chapter 1 mein writer ne us **jadu (magic)** ki baat ki thi jis ki wajah se aise pecheeda systems sirf **minutes** mein khare ho jate hain jin par pehle **kai din (days)** lagte thay. Yehi faida seedha developer ke rozmarra waqt par bhi lagoo hota hai.
-* **Real-world misal (Module development):** Jab aap kisi naye module par kaam kar rahe hote hain, to code mein ki gayi choti-choti tabdeeliyon ke darmiyan **Terraform `plan` ko bar-bar chalana** ek bilkul aam baat hai. Us waqt kisi bhi qisam ki **deri (delay)** developer ki raftaar ko sust kar deti hai aur is baat ka khatra paida kar deti hai ke us ki **tawajjuh (concentration)** toot jaye (yani woh bhool jaye ke woh kis cheez par kaam kar raha tha).
+  * **Real-world misal (Module development):** Jab aap kisi naye module par kaam kar rahe hote hain, to code mein ki gayi choti-choti tabdeeliyon ke darmiyan **Terraform `plan` ko bar-bar chalana** ek bilkul aam baat hai. Us waqt kisi bhi qisam ki **deri (delay)** developer ki raftaar ko sust kar deti hai aur is baat ka khatra paida kar deti hai ke us ki **tawajjuh (concentration)** toot jaye (yani woh bhool jaye ke woh kis cheez par kaam kar raha tha).
 
 ## 6.1.4 State-Only Resources
 
