@@ -37,6 +37,7 @@
     --ul-bullet-hover: var(--bullet-yellow);
     --ul-line-color: #cbd5e1;
     --ul-sub-bullet-color: #94a3b8;
+    --pencil-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpolygon points='6.3,5.8 12.3,9.0 22.8,24.8 17.5,28.4 7.0,12.6' fill='%23000000' fill-opacity='0.12'/%3E%3Cpolygon points='5.6,5.0 11.6,8.2 22.1,24.0 16.8,27.6 6.3,11.8' fill='%23000000' fill-opacity='0.26'/%3E%3Cpolygon points='4,3 10,6.2 20.5,22 15.2,25.6 4.7,9.8' fill='%230b0f14' stroke='%23000000' stroke-width='0.7' stroke-linejoin='round'/%3E%3Cpolygon points='5.0,4.2 9.6,7.1 19.0,21.5 17.0,22.8 7.6,8.5' fill='%2300d9ff' fill-opacity='0.35'/%3E%3Cpolygon points='5.4,4.7 9.3,7.4 18.7,21.6 17.3,22.5 7.9,8.4' fill='%2300eeff'/%3E%3Cline x1='8.6' y1='7.9' x2='18.0' y2='22.0' stroke='%2399faff' stroke-width='0.7' stroke-linecap='round'/%3E%3Cpath d='M4.2,3.4 L6.0,5.2' stroke='%2300eeff' stroke-width='0.75' stroke-linecap='round'/%3E%3C/svg%3E") 4 3, auto;
 
     /* Stepper / Timeline Ordered List Variables */
     --step-circle-size: 26px;
@@ -849,7 +850,7 @@ ul:not(.toc ul)>li {
     background-color: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    cursor: pointer;
+    cursor: var(--pencil-cursor);
 }
 
 ul:not(.toc ul)>li:last-child {
@@ -867,7 +868,7 @@ ul:not(.toc ul)>li::before {
     border-radius: 50%;
     background-color: var(--ul-bullet-color);
     z-index: 2;
-    cursor: pointer;
+    cursor: var(--pencil-cursor);
     transition:
         background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
