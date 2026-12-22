@@ -1426,7 +1426,7 @@ locals {
 #B Each key should correspond to a workspace.
 #C Different environments tend to use different networks.
 #D It's a good idea to set a default, since this is what local development will use.
-#E We populate our current settings from our big list using the Workspace variable.
+#E We populate our current settings from our big list using the Workspace variable.Markdown Cumulative Stepper
 ```
 
 *(Choti si syntax tip: yahan map ke andar writer ne `=` ki bajaye `:` istemal kiya hai; HCL dono accept karta hai, halaanke aam taur par `=` likha jata hai.)*
