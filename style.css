@@ -29,6 +29,9 @@
     --terminal-inner: #000000;
     --bullet-yellow: #af1aff;
     --bullet-glow: rgba(175, 26, 255, 0.45);
+    --hl-yellow-bg: #FFFF0066;
+    --hl-yellow-hover: #FFFF0088;
+    --hl-yellow-solid: #FFFF00;
 
     /* Unordered Bullet & Vertical Dot Connector Variables */
     --ul-bullet-size: 9px;
@@ -37,7 +40,7 @@
     --ul-bullet-hover: var(--bullet-yellow);
     --ul-line-color: #cbd5e1;
     --ul-sub-bullet-color: #94a3b8;
-    --pencil-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpolygon points='6.3,5.8 12.3,9.0 22.8,24.8 17.5,28.4 7.0,12.6' fill='%23000000' fill-opacity='0.12'/%3E%3Cpolygon points='5.6,5.0 11.6,8.2 22.1,24.0 16.8,27.6 6.3,11.8' fill='%23000000' fill-opacity='0.26'/%3E%3Cpolygon points='4,3 10,6.2 20.5,22 15.2,25.6 4.7,9.8' fill='%230b0f14' stroke='%23000000' stroke-width='0.7' stroke-linejoin='round'/%3E%3Cpolygon points='5.0,4.2 9.6,7.1 19.0,21.5 17.0,22.8 7.6,8.5' fill='%2300d9ff' fill-opacity='0.35'/%3E%3Cpolygon points='5.4,4.7 9.3,7.4 18.7,21.6 17.3,22.5 7.9,8.4' fill='%2300eeff'/%3E%3Cline x1='8.6' y1='7.9' x2='18.0' y2='22.0' stroke='%2399faff' stroke-width='0.7' stroke-linecap='round'/%3E%3Cpath d='M4.2,3.4 L6.0,5.2' stroke='%2300eeff' stroke-width='0.75' stroke-linecap='round'/%3E%3C/svg%3E") 4 3, auto;
+    --pencil-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg transform='scale(1.375)'%3E%3Cpolygon points='6.3,5.8 12.3,9.0 22.8,24.8 17.5,28.4 7.0,12.6' fill='%23000000' fill-opacity='0.12'/%3E%3Cpolygon points='5.6,5.0 11.6,8.2 22.1,24.0 16.8,27.6 6.3,11.8' fill='%23000000' fill-opacity='0.26'/%3E%3Cpolygon points='4,3 10,6.2 20.5,22 15.2,25.6 4.7,9.8' fill='%230b0f14' stroke='%23000000' stroke-width='0.7' stroke-linejoin='round'/%3E%3Cpolygon points='5.0,4.2 9.6,7.1 19.0,21.5 17.0,22.8 7.6,8.5' fill='%2300d9ff' fill-opacity='0.35'/%3E%3Cpolygon points='5.4,4.7 9.3,7.4 18.7,21.6 17.3,22.5 7.9,8.4' fill='%2300eeff'/%3E%3Cline x1='8.6' y1='7.9' x2='18.0' y2='22.0' stroke='%2399faff' stroke-width='0.7' stroke-linecap='round'/%3E%3Cpath d='M4.2,3.4 L6.0,5.2' stroke='%2300eeff' stroke-width='0.75' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") 6 4, auto;
 
     /* Stepper / Timeline Ordered List Variables */
     --step-circle-size: 26px;
@@ -97,9 +100,6 @@
 }
 
 /* ==========================================================
-   Floating Reading HUD (Bottom-Right Quick Toolbar)
-   ========================================================== */
-/* ==========================================================
    Floating Reading HUD (Bottom-Right Collapsible Toolbar)
    ========================================================== */
 #md-floating-hud {
@@ -130,7 +130,7 @@
     align-items: center !important;
     gap: 5px !important;
     margin-right: 6px !important;
-    max-width: 460px !important;
+    max-width: 580px !important;
     opacity: 1 !important;
     overflow: hidden !important;
     white-space: nowrap !important;
@@ -171,6 +171,14 @@
     white-space: nowrap;
 }
 
+.md-hud-divider {
+    width: 1px;
+    height: 18px;
+    background: #cbd5e1;
+    margin: 0 2px;
+    flex-shrink: 0;
+}
+
 .md-hud-steps {
     display: none;
     font-size: 11px;
@@ -183,6 +191,23 @@
 }
 
 .md-hud-steps.is-visible {
+    display: inline-block;
+}
+
+.md-hud-hl-count {
+    display: none;
+    font-size: 11px;
+    font-weight: 800;
+    color: #111827;
+    background: #fde047;
+    border: 1px solid #eab308;
+    padding: 1px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+
+.md-hud-hl-count.is-visible {
     display: inline-block;
 }
 
@@ -200,13 +225,19 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 }
 
-.md-hud-btn:hover {
+.md-hud-btn:hover:not(:disabled) {
     background: var(--accent-blue);
     border-color: var(--accent-blue);
     color: #ffffff;
+}
+
+.md-hud-btn:disabled {
+    opacity: 0.36;
+    cursor: default;
 }
 
 .md-hud-btn.has-active-steps {
@@ -214,9 +245,40 @@
     color: var(--bullet-yellow);
 }
 
-.md-hud-btn.has-active-steps:hover {
+.md-hud-btn.has-active-steps:hover:not(:disabled) {
     background: var(--bullet-yellow);
     color: #ffffff;
+}
+
+.md-hud-btn.is-hl-on {
+    background: #fef08a;
+    border-color: #eab308;
+    color: #111827;
+}
+
+.md-hud-btn.is-hl-on:hover:not(:disabled) {
+    background: #facc15;
+    border-color: #ca8a04;
+    color: #000000;
+}
+
+.md-hud-btn.has-highlights {
+    border-color: #eab308;
+    color: #854d0e;
+    background: #fefce8;
+}
+
+.md-hud-btn.has-highlights:hover:not(:disabled) {
+    background: #ef4444;
+    border-color: #dc2626;
+    color: #ffffff;
+}
+
+.md-hud-btn.is-confirming {
+    background: #ef4444 !important;
+    border-color: #dc2626 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.28);
 }
 
 /* ==========================================================
@@ -623,8 +685,34 @@ p {
 
 /* Selection Highlight (Global) */
 ::selection {
-    background: #FFFF0066;
+    background: var(--hl-yellow-bg);
     color: black;
+}
+
+/* Permanent Yellow Highlight (Persisted via preview.js) */
+mark.md-perm-highlight {
+    background-color: var(--hl-yellow-bg) !important;
+    color: #000000 !important;
+    font: inherit;
+    font-weight: inherit !important;
+    line-height: inherit;
+    padding: 0;
+    border-radius: 2px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition: background-color 0.14s ease, outline-color 0.14s ease;
+}
+
+mark.md-perm-highlight:hover {
+    background-color: var(--hl-yellow-hover) !important;
+}
+
+/* Hold Alt + Hover to Preview Single Highlight Removal */
+body.is-alt-pressed mark.md-perm-highlight:hover {
+    background-color: rgba(239, 68, 68, 0.24) !important;
+    outline: 1.5px dashed #dc2626;
+    outline-offset: 1px;
+    cursor: pointer !important;
 }
 
 /* ==========================================================
@@ -967,7 +1055,7 @@ ol:not(.toc ol)>li {
     background-color: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    cursor: pointer;
+    cursor: var(--pencil-cursor);
 }
 
 ol:not(.toc ol)>li:last-child {
@@ -993,7 +1081,7 @@ ol:not(.toc ol)>li::before {
     justify-content: center;
     box-sizing: border-box;
     z-index: 2;
-    cursor: pointer;
+    cursor: var(--pencil-cursor);
     transition:
         border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
         color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1279,6 +1367,11 @@ code:not(pre code).is-copied-inline {
     border-color: var(--tip-green) !important;
 }
 
+code:not(pre code) mark.md-perm-highlight {
+    background-color: var(--hl-yellow-hover) !important;
+    color: #000000 !important;
+}
+
 /* ==========================================================
    TERMINAL DARK CODE BLOCKS (Outer Box + Badge + Actions + Inner Box)
    ========================================================== */
@@ -1431,12 +1524,27 @@ pre [class*="token"],
     opacity: 1 !important;
 }
 
+/* Permanent Yellow Highlight inside Pre Blocks (Overrides white-token reset above) */
+pre code mark.md-perm-highlight,
+pre code mark.md-perm-highlight * {
+    background-color: var(--hl-yellow-solid) !important;
+    color: #000000 !important;
+    border-radius: 2px !important;
+}
+
+body.is-alt-pressed pre code mark.md-perm-highlight:hover,
+body.is-alt-pressed pre code mark.md-perm-highlight:hover * {
+    background-color: #fca5a5 !important;
+    color: #000000 !important;
+    outline: 1.5px dashed #ef4444 !important;
+}
+
 /* Code Selection Highlight inside Pre Blocks */
 pre ::selection,
 pre *::selection,
 code ::selection,
 code::selection {
-    background-color: #FFFF00 !important;
+    background-color: var(--hl-yellow-solid) !important;
     color: #000000 !important;
 }
 
@@ -1596,6 +1704,13 @@ tbody>tr:hover>td {
     .md-code-actions,
     .md-anchor-link {
         display: none !important;
+    }
+
+    mark.md-perm-highlight {
+        background-color: var(--hl-yellow-bg) !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
     }
 
     * {
