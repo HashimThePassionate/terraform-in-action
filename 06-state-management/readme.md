@@ -846,13 +846,11 @@ Is aakhri tukre ki har line ko aasan lafzon mein samajhte hain:
 By default (jab aap khud kuch alag configure nahi karte), **Terraform** aap ki state ko usi computer par ek **`tfstate` file** ke andar store karta hai jis par Terraform chalaya ja raha ho — aur is nizam ko yeh **`local` backend** kehta hai.
 
 * **Yeh sirf development ke liye hai:** `local` backend sirf aur sirf **development (tajurbat aur coding ke dauran)** ke liye banaya gaya hai.
-* **Pichle section (`6.2`) ke teeno paimanon par yeh kyun fail hota hai?**
-1. **Resilient nahi hai:** Local state files bilkul mazboot nahi hotin — agar aap ke laptop ya computer ka sirf **ek hardware kharab** ho jaye (jaise hard drive jal jaye), to aap ki poori state hamesha ke liye ghayab ho sakti hai.
-2. **Mehfooz (Secure) nahi ho sakti:** Local file kitni mehfooz hai, yeh is baat par munhasir hai ke jis machine par Terraform chal raha hai us par kya hifazati intizam (protections) lagaye gaye hain.
-3. **Dastiyab (Available) nahi hai:** Yeh file us akele computer ke users ke ilawa **kisi doosre shakhs ke liye bilkul dastiyab nahi hoti** (yani team ka koi doosra engineer apna kaam nahi chala sakta).
-
-
-* **Aasan misal:** Apni company ka poora hisaab-kitaab kisi ek clerk ke ghar ke laptop mein save kar dena — laptop toot gaya to sab khatam, chori ho gaya to raaz faash, aur agar clerk chhutti par ho to poora daftar band!
+  * **Pichle section (`6.2`) ke teeno paimanon par yeh kyun fail hota hai?**
+    1. **Resilient nahi hai:** Local state files bilkul mazboot nahi hotin — agar aap ke laptop ya computer ka sirf **ek hardware kharab** ho jaye (jaise hard drive jal jaye), to aap ki poori state hamesha ke liye ghayab ho sakti hai.
+    2. **Mehfooz (Secure) nahi ho sakti:** Local file kitni mehfooz hai, yeh is baat par munhasir hai ke jis machine par Terraform chal raha hai us par kya hifazati intizam (protections) lagaye gaye hain.
+    3. **Dastiyab (Available) nahi hai:** Yeh file us akele computer ke users ke ilawa **kisi doosre shakhs ke liye bilkul dastiyab nahi hoti** (yani team ka koi doosra engineer apna kaam nahi chala sakta).
+  * **Aasan misal:** Apni company ka poora hisaab-kitaab kisi ek clerk ke ghar ke laptop mein save kar dena — laptop toot gaya to sab khatam, chori ho gaya to raaz faash, aur agar clerk chhutti par ho to poora daftar band!
 
 Lekin yeh nakami koi pareshani ki baat nahi hai, kyunke `local` backend **production mein istemal karne ke liye banaya hi nahi gaya**. `local` backend hone se Terraform shuru karna aasan ho jata hai aur local development asaan rehti hai — magar **kisi bhi production environment ke liye** aap ko `local` backend ke ilawa koi doosra backend chunna hoga.
 
@@ -1019,11 +1017,11 @@ services:
   consul:
     image: hashicorp/consul:latest #A
     volumes:
-- consul-data:/consul/data #B
+      - consul-data:/consul/data #B
     environment:
-- CONSUL_HTTP_TOKEN="01a56e2d-a96a-4ca5-9d39-d5152015f533" #C
+      - CONSUL_HTTP_TOKEN=01a56e2d-a96a-4ca5-9d39-d5152015f533 #C
     ports:
-- 8500:8500/tcp
+      - "8500:8500/tcp"
 
 volumes:
   consul-data:
@@ -1031,10 +1029,7 @@ volumes:
 #A We want to pull the latest version of the Hashicorp Consul image.
 #B A volume allows us to upgrade the container without losing our state.
 #C This token was created with the uuidgen shell utility.
-
 ```
-
-*(Ahem YAML tip: kitab ke PDF se copy karte waqt `- consul-data:/consul/data`, `- CONSUL_HTTP_TOKEN=...`, aur `- 8500:8500/tcp` ki shuruati spaces urh gayi hain. Asli YAML file mein `docker compose` chalane ke liye in teeno `-` wali lines ko apne upar wale labels `volumes:`, `environment:`, aur `ports:` se thora aage — yani 2 spaces extra — indent karna hota hai, warna YAML syntax error aata hai.)*
 
 Ab is file ki har line ko aasan lafzon mein samajhte hain:
 
@@ -1052,11 +1047,10 @@ Ab is file ki har line ko aasan lafzon mein samajhte hain:
 
 **Is Consul service ko run kaise karna hai:**
 
-Usi directory (folder) mein jahan aap ne `docker-compose.yml` file banayi hai, pehle yaqeeni banayein ke aap ke system par Docker install hai (install karne ki hidayat Docker website **`[https://docs.docker.com/engine/install/](https://docs.docker.com/engine/install/)`** par mil jayengi). Us ke baad terminal mein yeh command chalayein:
+Usi directory (folder) mein jahan aap ne `docker-compose.yml` file banayi hai, pehle yaqeeni banayein ke aap ke system par Docker install hai (install karne ki hidayat Docker website **[https://docs.docker.com/engine/install/](https://docs.docker.com/engine/install/)** par mil jayengi). Us ke baad terminal mein yeh command chalayein:
 
 ```bash
 docker compose up -d
-
 ```
 
 * **`docker compose up -d`:** `up` compose file parh kar Consul container ko tayyar aur chalu karta hai, aur **`-d`** (detached mode) ka matlab hai ke container **background mein** chalta rahega taake aap ka terminal azaad rahe aur aap agli Terraform commands chala sakein.
@@ -1071,20 +1065,35 @@ Isay apne project ke **root folder** mein **`backend.tf`** ya **`main.tf`** file
 
 ```hcl
 terraform { #A
+  required_providers {
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.6"
+    }
+  }
+
   backend "consul" { #B
     address      = "localhost:8500" #C
     scheme       = "http" #D
-    path         = "path/to/save/state"
+    path         = "terraform/my-password"
     access_token = "01a56e2d-a96a-4ca5-9d39-d5152015f533" #E
   }
+}
+
+module "my_password" {
+  source = "./modules/password"
+}
+
+output "password" {
+  value     = module.my_password.password
+  sensitive = true
 }
 
 #A This Terraform block should only be in the Root Level Module, as backends can only be defined once per project.
 #B The block label, in this case consul, tells Terraform what backend to use.
 #C All of these options are Consul specific, and other backends use their own parameters.
-#D This should normally bt HTTPS for security reasons, but we're running Consul locally.
+#D This should normally be HTTPS for security reasons, but we're running Consul locally.
 #E Hardcoding credentials is a very bad practice. We'll discuss how to avoid this in the next example.
-
 ```
 
 Is code ko root folder mein chalane ke liye **`terraform init`** command chalayi jati hai. Ab har line ko samajhte hain:
@@ -1121,10 +1130,8 @@ terraform {
     scheme = "https" #B
   }
 }
-
 #A In this case we've removed the address, path, and access_token so we can define them for each project.
 #B If we wanted to enforce HTTPS we could hard code it here.
-
 ```
 
 Ab is ki har line dekhte hain:
@@ -1143,7 +1150,6 @@ Jab aap partial configuration istemal karte hain, to Terraform ko baaqi data kis
 
 ```bash
 terraform init -backend-config=PATH
-
 ```
 
 * **`terraform init -backend-config=PATH`:** `PATH` ki jagah aap apni backend config file ka asli naam/rasta likhte hain (jaise `terraform init -backend-config=backend.tfvars`).
@@ -1162,7 +1168,6 @@ access_token = "01a56e2d-a96a-4ca5-9d39-d5152015f533" #C
 #A Moving the address to our backend config file makes it easier to deploy in test environments.
 #B Each project will end up with a different path to specify a unique state file.
 #C Sensitive data in tfvars files is still dangerous, but there's an alternative in 6.4.4.
-
 ```
 
 Is file ki har line dekhein:
@@ -1187,7 +1192,6 @@ terraform init \
 
 #A Each project needs it's own unique path.
 #B Sensitive values in CLI flags can be dangerous as commands are often logged.
-
 ```
 
 *(Ahem terminal tip: agar aap ise asli bash shell mein copy-paste karein, to `#A` aur `#B` ke comments aur `\` ke darmiyan hone ki wajah se shell line continuation toot jayegi — asli run karte waqt `#A` aur `#B` wali annotations hata dein.)*
@@ -1277,7 +1281,6 @@ terraform {
 
 #A This field is required with OpenTofu but with Hashicorp Terraform it defaults to app.terraform.io.
 #B When Tags are used the terraform workspace command can be used to switch between matching workspaces.
-
 ```
 
 Ab is ki har line dekhte hain:
@@ -1314,7 +1317,6 @@ terraform {
 
 #A The Cloud block works with vendors like Scalr, not just with Hashicorp.
 #B When a name is provided then only that workspace can be managed and the terraform workspace command will not function.
-
 ```
 
 Is ki har line ko samajhte hain:
@@ -1332,7 +1334,6 @@ Aap ne ghaur kiya hoga ke in dono `cloud` blocks ke andar **kahin bhi koi passwo
 
 ```bash
 terraform login acme.scalr.io
-
 ```
 
 * **Yeh command kya karti hai?** Chalane par yeh aap ko us cloud service ke zariye login karne par majboor karegi (browser khul jata hai). Login hone ke baad yeh aap ki **disk par ek authentication token save** kar deti hai. Jab bhi Terraform chalta hai, woh khud-ba-khud us token ko parh leta hai — aur yun aap **bina kisi credential ko hardcode kiye** locally rehte hue apne cloud service ke khilaf commands chala sakte hain.
@@ -1426,7 +1427,6 @@ locals {
 #C Different environments tend to use different networks.
 #D It's a good idea to set a default, since this is what local development will use.
 #E We populate our current settings from our big list using the Workspace variable.
-
 ```
 
 *(Choti si syntax tip: yahan map ke andar writer ne `=` ki bajaye `:` istemal kiya hai; HCL dono accept karta hai, halaanke aam taur par `=` likha jata hai.)*
