@@ -37,7 +37,7 @@
     --ul-bullet-size: 9px;
     --ul-bullet-gap: 16px;
     --ul-bullet-color: #64748b;
-    --ul-bullet-hover: var(--bullet-yellow);
+    --ul-bullet-hover: var(--accent-blue);
     --ul-line-color: #cbd5e1;
     --ul-sub-bullet-color: #94a3b8;
     --pencil-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg transform='scale(1.375)'%3E%3Cpolygon points='6.3,5.8 12.3,9.0 22.8,24.8 17.5,28.4 7.0,12.6' fill='%23000000' fill-opacity='0.12'/%3E%3Cpolygon points='5.6,5.0 11.6,8.2 22.1,24.0 16.8,27.6 6.3,11.8' fill='%23000000' fill-opacity='0.26'/%3E%3Cpolygon points='4,3 10,6.2 20.5,22 15.2,25.6 4.7,9.8' fill='%230b0f14' stroke='%23000000' stroke-width='0.7' stroke-linejoin='round'/%3E%3Cpolygon points='5.0,4.2 9.6,7.1 19.0,21.5 17.0,22.8 7.6,8.5' fill='%2300d9ff' fill-opacity='0.35'/%3E%3Cpolygon points='5.4,4.7 9.3,7.4 18.7,21.6 17.3,22.5 7.9,8.4' fill='%2300eeff'/%3E%3Cline x1='8.6' y1='7.9' x2='18.0' y2='22.0' stroke='%2399faff' stroke-width='0.7' stroke-linecap='round'/%3E%3Cpath d='M4.2,3.4 L6.0,5.2' stroke='%2300eeff' stroke-width='0.75' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") 6 4, auto;
@@ -871,20 +871,20 @@ h3:hover .md-anchor-link,
 @keyframes bullet-pulse {
     0% {
         box-shadow:
-            0 0 0 0 rgba(175, 26, 255, 0.5),
-            0 0 12px rgba(175, 26, 255, 0.45);
+            0 0 0 0 rgba(9, 105, 218, 0.5),
+            0 0 12px rgba(9, 105, 218, 0.45);
     }
 
     70% {
         box-shadow:
-            0 0 0 7px rgba(175, 26, 255, 0),
-            0 0 16px rgba(175, 26, 255, 0.6);
+            0 0 0 7px rgba(9, 105, 218, 0),
+            0 0 16px rgba(9, 105, 218, 0.6);
     }
 
     100% {
         box-shadow:
-            0 0 0 0 rgba(175, 26, 255, 0),
-            0 0 12px rgba(175, 26, 255, 0.45);
+            0 0 0 0 rgba(9, 105, 218, 0),
+            0 0 12px rgba(9, 105, 218, 0.45);
     }
 }
 
