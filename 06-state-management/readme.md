@@ -172,11 +172,11 @@ Halaanke state storage ka maamla pecheeda ho sakta hai, lekin apne liye koi stat
 Ek Terraform developer ke liye sab se buri aur pareshan kun halaton mein se ek yeh hai ke us ki **state gum (lost) ho jaye ya kharab (corrupted) ho jaye**.
 
 * **State kyun itni laazmi hai?** Kisi bhi qisam ka upgrade plan (tabdeeli wala plan) chalane ke liye Terraform ke paas state ka hona laazmi hota hai. Agar state na ho, to do mein se ek khatarnak cheez hogi:
-* Ya to Terraform apna plan mukammal karne mein **nakaam (fail)** ho jayega,
-* Ya phir woh ek aisa plan bana dega jis mein woh yeh farz kar lega ke usay **sab kuch bilkul shuru se (zero se) naya banana hai** (chahe aap ke cloud mein sab servers pehle se hi chal rahe hon).
+  * Ya to Terraform apna plan mukammal karne mein **nakaam (fail)** ho jayega,
+  * Ya phir woh ek aisa plan bana dega jis mein woh yeh farz kar lega ke usay **sab kuch bilkul shuru se (zero se) naya banana hai** (chahe aap ke cloud mein sab servers pehle se hi chal rahe hon).
 
 
-* **Aasan misal:** Farz karein ek engineer ko ek 10-manzila imarat ka naya kamra banana hai, lekin us ke paas imarat ka maujooda naqsha (register) kho jaye. Ab ya to woh kaam karne se inkar kar dega, ya yeh samajh baithega ke zameen khali pari hai aur shuru se 10 manzilein dobara banana shuru kar dega!
+    * **Aasan misal:** Farz karein ek engineer ko ek 10-manzila imarat ka naya kamra banana hai, lekin us ke paas imarat ka maujooda naqsha (register) kho jaye. Ab ya to woh kaam karne se inkar kar dega, ya yeh samajh baithega ke zameen khali pari hai aur shuru se 10 manzilein dobara banana shuru kar dega!
 
 **State kho jane se wapas sanbhalna aasan nahi hota:**
 
