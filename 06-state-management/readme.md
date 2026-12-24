@@ -2122,6 +2122,21 @@ Jab aap `terraform_remote_state` istemal karte hain, to aap ko us ke andar bhi e
 
 Yeh code us **application wale project ke root folder** mein **`main.tf`** (ya `data.tf`) ke andar banaya jata hai jisay doosre RDS project se data lena ho. *(Yaad rahe: yeh kitab ki misal hai — isay asli AWS par chalane ke liye aap ke paas `var.state_bucket_name`, `var.rds_state_path`, `var.state_region` ke variables, `./modules/service` child module, aur AWS authentication pehle se tayyar honi chahiye; phir usi root folder ke terminal mein **`terraform init`**, **`terraform plan`**, aur **`terraform apply`** chalaya jata hai.)*
 
+**Example**
+```text	
+app-project-root/
+├── providers.tf         <-- terraform { required_providers ... } aur provider "aws"
+├── data.tf              <-- data "terraform_remote_state" "rds" (ya main.tf mein)
+├── main.tf              <-- module "service" call aur remote state outputs ki wiring
+├── variables.tf         <-- state_bucket_name, rds_state_path, state_region
+├── outputs.tf           <-- Optional: app ke final outputs
+└── modules/
+    └── service/
+        ├── main.tf        <-- Child module resources
+        ├── variables.tf   <-- DB endpoint, port, secret/ARN inputs
+        └── outputs.tf     <-- Optional: service outputs
+```
+
 **Listing 6.19 Reading an RDS instance from another state**
 
 ```hcl
