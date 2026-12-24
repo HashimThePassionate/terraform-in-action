@@ -1955,6 +1955,15 @@ Bilkul yehi woh buniyadi wajah hai jis ke liye **`ignore_changes` lifecycle rule
 
 Is code ko aap apne Terraform project ke **root folder** mein **`main.tf`** (ya maslan `ec2.tf`) file mein rakhte hain. *(Ahem baat: yeh book ka ek mukhtasar **code snippet** hai — isay akayle chalane ke liye aap ko is mein `aws` provider configuration, zaroori attributes jaise `ami` aur `instance_type`, aur `var.name` / `var.application` ki variable definitions pehle se maujood rakhni hongi; us ke baad root folder ke terminal mein **`terraform init`**, **`terraform plan`**, aur **`terraform apply`** chala kar check kiya jata hai.)*
 
+**Example**
+```text	
+project-root/
+├── providers.tf     <-- terraform { required_providers ... } aur provider "aws"
+├── ec2.tf           <-- aws_instance block (ya main.tf)
+├── variables.tf     <-- variable "name", variable "application", ami, instance_type
+└── outputs.tf       <-- Optional: instance IDs / public IPs
+```
+
 **Listing 6.18 Ignoring changes**
 
 ```hcl
@@ -1973,7 +1982,6 @@ resource "aws_instance" "main" {
 #B The name tag is special in AWS, as it makes the name visible in the console.
 #C A lot of teams use application tags to track expenses.
 #D If the tags change outside of Terraform we will ignore that change.
-
 ```
 
 Ab is snippet ki har line ko aasan lafzon mein samajhte hain:
@@ -2142,7 +2150,6 @@ module "service" {
 #E In our mock example we pass an image name that points to a container.
 #F Services usually get information from environment variables.
 #G We pass the output from the other project in to our service.
-
 ```
 
 Ab is code ki har line ko bilkul aasan lafzon mein samajhte hain:
@@ -2207,7 +2214,6 @@ data "terraform_remote_state" "rds" {
 
 #A By setting these values we make sure it is present even if the remote state does not have it.
 #B A null values makes it so the output will exist, although it will be null.
-
 ```
 
 Ab is code ki har line ko samajhte hain:
@@ -2335,7 +2341,6 @@ output "public_subnet_ids" {
 #C Since there is only one server the scheme can also be hardcoded.
 #D The network name is added to complete the path to the state.
 #E To make this available outside the module it has to be put in an output block.
-
 ```
 
 Ab is poori listing ki har line ko aasan lafzon mein dekhte hain:
@@ -2451,7 +2456,6 @@ resource "random_uuid" "example" { #A
 #A Create a UUID.
 #B Keepers are optional, but when provided they allow the random values to be regenerated.
 #C If the input variable name ever changes the number will be regenerated.
-
 ```
 
 Ab is code ki har line ko aasan lafzon mein samajhte hain:
@@ -2511,7 +2515,6 @@ output "suffix" {
 #E Creates human readable names like "sage-longhorn".
 #F We are stating that our name should include at least two words.
 #G Unlike the other resources, random_pet saves the results in the id attribute.
-
 ```
 
 Ab is poori listing ki har line ko ghaur se dekhte hain:
@@ -2564,7 +2567,6 @@ resource "random_password" "password" {
 #B These parameters allow you to disable certain types of characters.
 #C These parameters allow you to set requirements for the generated password.
 #D You can also specify which specific special characters to include.
-
 ```
 
 Ab is listing ki har line ko samajhte hain:
@@ -2637,7 +2639,6 @@ output "instance_last_update" {
 #G The triggers parameter forces the timestamp to update if it ever changes. Lifecycle rules can also be used.
 #H When the ARN of the instance changes update this resource.
 #I RFC3339 is a standard for saving dates as strings.
-
 ```
 
 Ab is poori listing ki har line ko bilkul aasan lafzon mein samajhte hain:
@@ -2692,7 +2693,6 @@ resource "aws_instance" "dependent" {
 #C This resource will not be created until aws_instance.main is created.
 #D Truncating attributes for this example.
 #E This dependency means that this resource won't be created until after time_sleep.delay finishes creation.
-
 ```
 
 Ab is poori tarteeb ko line-by-line dekhte hain:
@@ -2733,7 +2733,6 @@ resource "null_resource" "nothing" { #A
 
 #A This resource has a full lifecycle, but does absolutely nothing.
 #B By setting the trigger to be the timestamp function we ensure this specific null_resource will get recreated every run.
-
 ```
 
 Ab is chote se code ki har line ko dekhte hain:
@@ -2790,7 +2789,6 @@ resource "terraform_data" "nothing" {
 
 #A This resource uses triggers_replace instead of triggers, but otherwise functions just like the Null Resource.
 #B Just like in the null example, we're using a timestamp to force a recreation each time.
-
 ```
 
 Ab is code ki har line ko dekhte hain:
@@ -2838,7 +2836,6 @@ resource "aws_instance" "myinstance" {
 #A If the local.is_even value changes then this resource is replaced.
 #B If the terraform_data resource is replaced then replace this resource.
 #C Even though we can't use locals directly we were able to use a local to trigger this replacement through terraform_data.
-
 ```
 
 Ab is poori listing ki har line ko bilkul aasan karke samajhte hain:
@@ -2893,7 +2890,6 @@ resource "terraform_data" "provision" {
 #C This resource will not be created until the delay resource is finished.
 #D If the instance is replaced we want to rerun this script.
 #E The provisioner block lets us specify a script to run.
-
 ```
 
 Ab is listing ki har line aur **zaroori bareek ghaltiyon** ko dhyan se samajhte hain:
