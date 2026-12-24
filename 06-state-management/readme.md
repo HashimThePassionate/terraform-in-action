@@ -1515,7 +1515,6 @@ Apne Terraform project ke **root folder** (jahan backend configure hai) ke termi
 
 ```bash
 terraform state pull > my_backup.tfstate
-
 ```
 
 Ab is command ke har hissay ko dekhte hain:
@@ -1538,7 +1537,6 @@ Pehle save kiye gaye backup ko restore karne ke liye aap neeche di gayi **dono m
 ```bash
 cat my_backup.tfstate | terraform state push -
 terraform state push my_backup.tfstate
-
 ```
 
 Ab in dono commands ki har tafseel samajhte hain:
@@ -1562,11 +1560,10 @@ Ek bohat aham baat zehen mein rakhein ke **`terraform state push`** ke andar **k
 * **`lineage` mukhtalif ho** (yani kisi aur project ki state file lag rahi ho), ya
 * **`serial` number chhota (lower) ho** us state ke muqable mein jo is waqt backend mein rakhi hai.
 * **Backup restore karte waqt masla kyun aata hai?** Farz karein aap ne backup liya tha jab `serial` `6` tha; phir aap ne koi ghalat tabdeeli kar di jis se backend mein `serial` `7` ho gaya. Ab jab aap `serial` `6` wala backup wapas push karenge, to Terraform sochega "arey yeh to purani file hai!" aur error de dega.
-* **Hal (`-force` flag):** Agar aap apni ki gayi tabdeeliyon ke baad backup wapas laa kar state ko pehle jaisa karna chahte hain, to aap ko in hifazati checks (*book mein yahan chota sa typo hai `those projects`, jis ka asal matlab `those protections` hai*) ko nazar-andaz (bypass) karne ke liye **`-force`** flag lagana parega:
+* **Hal (`-force` flag):** Agar aap apni ki gayi tabdeeliyon ke baad backup wapas laa kar state ko pehle jaisa karna chahte hain, to aap ko in hifazati checks`those protections` hai ko nazar-andaz (bypass) karne ke liye **`-force`** flag lagana parega:
 
 ```bash
 terraform state push -force my_backup.tfstate
-
 ```
 
 Is command ki har cheez ko dekhte hain:
@@ -1587,12 +1584,12 @@ State mein tabdeeliyan karne ka **sab se behtareen tareeqa** yeh hai ke aap unhe
 In dono maslon ko hal karne ke liye Terraform ne pehle **`moved` block** aur phir baad mein **`removed` block** mutaarif karwaya.
 
 * **`moved` block kaise kaam karta hai?** Yeh ek khaas block hai jo Terraform ko batata hai ke ek resource apni ek jagah se badal kar doosri jagah chala gaya hai.
-* Is ke **do parameters** hote hain: **`from`** (purana address) aur **`to`** (naya address).
-* Yeh block **sirf usi waqt process** hota hai jab **`from` wala resource state ke andar maujood ho** — is liye pehli migration mukammal ho jane ke baad yeh block **kuch bhi karna band kar deta hai** (yani baar-baar nuksan nahi pohnchata).
+  * Is ke **do parameters** hote hain: **`from`** (purana address) aur **`to`** (naya address).
+  * Yeh block **sirf usi waqt process** hota hai jab **`from` wala resource state ke andar maujood ho** — is liye pehli migration mukammal ho jane ke baad yeh block **kuch bhi karna band kar deta hai** (yani baar-baar nuksan nahi pohnchata).
 
 
 * **`removed` block kaise kaam karta hai?** Yeh bhi **`from`** parameter leta hai — farq sirf yeh hai ke is baar yeh resource ko kisi nayi jagah le jane ki bajaye **sirf state se hata (remove kar)** deta hai.
-* Is ke sath aap ko **laazmi taur par ek `lifecycle` block** bhi likhna parta hai, jo Terraform ko yeh batata hai ke resource ko **asli cloud mein destroy karna hai ya nahi** (`destroy = false` ya `true`).
+  * Is ke sath aap ko **laazmi taur par ek `lifecycle` block** bhi likhna parta hai, jo Terraform ko yeh batata hai ke resource ko **asli cloud mein destroy karna hai ya nahi** (`destroy = false` ya `true`).
 
 
 
@@ -1600,9 +1597,33 @@ In dono maslon ko hal karne ke liye Terraform ne pehle **`moved` block** aur phi
 
 Is code ko aap apne root project folder mein **`main.tf`** (ya alag **`moved.tf`** / **`refactoring.tf`**) file mein bana sakte hain. Chalane ke liye usi root folder ke terminal mein pehle `terraform init` (agar naya folder ho), phir `terraform plan` aur aakhir mein **`terraform apply`** chalaya jata hai.
 
+**Example**
+```text	
+project-root/
+├── main.tf          <-- Root module resources / module calls
+├── moved.tf         <-- Listing 6.15 ke moved blocks (refactoring ke waqt)
+├── variables.tf     <-- Optional: input variables
+├── outputs.tf       <-- Optional: root outputs
+└── modules/
+    └── ...          <-- Child modules (agar use ho rahe hon)
+```
+
 **Listing 6.15 moved and removed blocks and resources**
 
 ```hcl
+terraform {
+  required_providers {
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.6"
+    }
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
 resource "random_password" "main" { #A
   length = 12
 }
@@ -1627,7 +1648,6 @@ removed {
 #E This resource is no longer in the configuration, but we don't want to destroy it.
 #F We always have to specify a lifecycle with the removed block.
 #G This will prevent Terraform from destroying the resource.
-
 ```
 
 Ab is poori listing ki har line ko tafseel se samajhte hain:
@@ -1654,6 +1674,16 @@ Ab is poori listing ki har line ko tafseel se samajhte hain:
 
 Is code ko aap apne **root project folder** mein **`main.tf`** (ya `moved.tf`) mein rakhein, jabke `./modules/password` folder ke andar us child module ki `.tf` file maujood ho jis mein `resource "random_password" "main"` likha hai. Isay root folder mein **`terraform plan`** aur **`terraform apply`** chala kar apply kiya jata hai.
 
+**Example**
+```text	
+project-root/
+├── main.tf          <-- Root module (aur chahein to yahan bhi moved/removed blocks)
+├── moved.tf         <-- Listing 6.16 ke refactoring blocks (recommended)
+└── modules/
+    └── password/
+        └── main.tf    <-- Child module jis mein resource "random_password" "main" hai
+```
+
 **Listing 6.16 moved block and modules**
 
 ```hcl
@@ -1670,7 +1700,6 @@ moved { #B
 #B This block will only do something if the from resource is in state.
 #C This is the old name of the resource.
 #D This is where the resource now lives.
-
 ```
 
 Ab is code ki har line ko aasan lafzon mein samajhte hain:
@@ -1719,7 +1748,6 @@ Successfully removed 1 resource instance(s).
 
 #A The terraform state list command is useful for finding the addresses of resources.
 #B Using the address above we remove this resource from our state file.
-
 ```
 
 Ab is poore terminal output aur commands ki har line ko ghaur se samajhte hain:
@@ -1756,7 +1784,6 @@ Apne Terraform project ke **root folder** ke terminal mein yeh command chalayein
 
 ```bash
 terraform state replace-provider hashicorp/random registry.custom_registry.io/hashicorp/random
-
 ```
 
 Ab is command ke har tukre ko dekhte hain:
