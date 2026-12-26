@@ -2201,6 +2201,20 @@ Agar mumkin ho to aap ko `terraform_remote_state` ka **`defaults`** parameter za
 
 Isay bhi usi application project ke root folder mein **`main.tf`** (ya `data.tf`) mein **`Listing 6.19`** wale `data "terraform_remote_state" "rds"` block ki jagah rakha jata hai, aur **`terraform plan`** / **`terraform apply`** se chalaya jata hai.
 
+**Example**
+```text	
+app-project/
+├── providers.tf          <-- terraform { required_providers ... } aur provider "aws"
+├── variables.tf          <-- Optional: db_identifier / parameter names / region
+├── data.tf               <-- Listing 6.19 ki jagah data "aws_db_instance" (ya ssm_parameter)
+├── main.tf               <-- module "service" call aur env map wiring
+├── outputs.tf            <-- Optional: service outputs
+└── modules/
+    └── service/
+        ├── variables.tf    <-- image, env (map(string))
+        └── main.tf         <-- Service / container definition
+```
+
 **Listing 6.20 Defaults**
 
 ```hcl
@@ -2252,6 +2266,21 @@ Aam taur par aap ka **top-level (root) module** doosre chote modules ko aapas me
 
 Is code ko aap apne **root project folder** mein **`main.tf`** (root-level module) ke andar banate hain. Isay run karne ke liye GCS backend ki authentication, variables (`var.state_bucket_name`, `var.network_prefix`), aur `./modules/service` child module maujood hona chahiye, aur phir root folder mein `terraform init` / `terraform plan` / `terraform apply` chalaya jata hai.
 
+**Example**
+```text	
+app-project/
+├── providers.tf          <-- terraform { required_providers ... } aur google provider
+├── variables.tf          <-- state_bucket_name, network_prefix, project/region
+├── data.tf               <-- Optional: data "terraform_remote_state" (backend = "gcs")
+├── main.tf               <-- Root-level module: module "service" call aur wiring
+├── outputs.tf            <-- Optional: root outputs
+└── modules/
+    └── service/
+        ├── variables.tf    <-- image, env, network inputs
+        ├── main.tf         <-- Service / workload resources
+        └── outputs.tf      <-- Optional: module outputs
+```
+
 **Listing 6.21 Remote state on the top-level module**
 
 ```hcl
@@ -2274,7 +2303,6 @@ module "service" {
 #A The GCS backend is used by teams on Google Cloud Platform.
 #B The configuration is similar, but slightly different, than the S3 configuration.
 #C Since we didn't use any defaults terraform will fail if these values aren't present.
-
 ```
 
 Ab is code ki har line ko ghaur se samajhte hain:
@@ -2295,7 +2323,7 @@ Ab is code ki har line ko ghaur se samajhte hain:
 
 **Tareeqa #2: Tamam `terraform_remote_state` calls ko khaas (dedicated) shared modules mein rakhna**
 
-Ek aur option jo acha kaam kar sakta hai woh yeh hai ke aap apni tamam `terraform_remote_state` calls ko **alag khaas (dedicated) modules** ke andar daal dein *(book mein yahan chota sa typo `playing` likha hai, jis ka asal matlab `placing` hai)*.
+Ek aur option jo acha kaam kar sakta hai woh yeh hai ke aap apni tamam `terraform_remote_state` calls ko **alag khaas (dedicated) modules** ke andar daal dein `placing`.
 
 * **Yeh tareeqa kahan mushkil/ghair-munasib hai?**
 * Backend configuration ki zarooriyat ki wajah se yeh thora **tricky (pecheeda)** ho sakta hai.
@@ -2304,13 +2332,29 @@ Ek aur option jo acha kaam kar sakta hai woh yeh hai ke aap apni tamam `terrafor
 
 * **Phir yeh kahan behtareen hai?**
 * Aise modules jo **sirf ek hi company (single organization) ke andar** baantne ke liye hon, un ke liye yeh idea bohat samajhdari wala hai.
-* **Real-world misal:** Agar aap ke paas ek team ho jo networks ko baqi infrastructure se alag banati ho, to woh ek aisa helper module bana kar de sakti hai jo baqi teams ke liye un network projects ki state parhna behad aasan bana de.
+  * **Real-world misal:** Agar aap ke paas ek team ho jo networks ko baqi infrastructure se alag banati ho, to woh ek aisa helper module bana kar de sakti hai jo baqi teams ke liye un network projects ki state parhna behad aasan bana de.
 
 
 
 **File kahan aur kis naam se banani hai (`Listing 6.22`):**
 
 Is code ko aap ek **alag shared/reusable module ke folder** mein (maslan **`./modules/network_lookup/main.tf`** ya company ki private Git repo mein) banate hain. Isay seedha akayle nahi, balkay kisi root module se `module "..." { source = "...", network_name = "..." }` likh kar call kiya jata hai (aur root folder mein **`terraform init`**, **`terraform plan`**, **`terraform apply`** chalate hain — yaqeen rakhein ke aap ka Consul server `consul.internal` par rasai ke qabil ho).
+
+**Example**
+```text	
+├── root-project/                <-- Ya app repo jahan terraform init/plan/apply chalta hai
+│   ├── providers.tf             <-- terraform { required_providers ... } aur Consul/cloud provider config
+│   ├── variables.tf             <-- Optional: network_name, consul_address, etc.
+│   ├── main.tf                  <-- module "network" { source = "../modules/network_lookup" ... }
+│   └── outputs.tf               <-- Optional: root outputs
+└── modules/
+    └── network_lookup/          <-- Ya private Git repo (e.g. git::https://.../network_lookup.git)
+        ├── versions.tf          <-- required_providers (e.g. hashicorp/consul)
+        ├── variables.tf         <-- variable "network_name" (aur optional consul endpoint)
+        ├── data.tf              <-- Consul data source / KV lookup (consul.internal)
+        ├── main.tf              <-- Normalization/locals (agar zaroori ho)
+        └── outputs.tf           <-- vpc_id, subnet_ids, waghera exports
+```
 
 **Listing 6.22 Remote state with a shared module**
 
