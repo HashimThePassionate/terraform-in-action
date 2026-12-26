@@ -2463,7 +2463,7 @@ Is poore amal ki sab se dilchasp aur hairan kun baat yeh thi ke hum kisi bhi **t
 
 **TLS provider** ek **state-only provider** ki misal hai. **State-only providers** kisi doosre system ya cloud se barah-e-raast rabta (interact) **nahi** karte. Is ki bajaye, yeh apne andarooni code ke zariye (**programmatically**) values calculate karte hain aur unhein pakka karke **state ke andar mehfooz (persist)** kar dete hain.
 
-* **Aasan misal:** Jaise kisi cloud company ko phone karne ki bajaye aap khud apni diary mein koi random ticket number ya chabi bana kar likh lein — woh ticket bahir kisi server par nahi bana, sirf aap ki diary (state) ke andar rehta hai aur aap wahin se dekh kar usay doosri jagah use kar sakte hain.
+  * **Aasan misal:** Jaise kisi cloud company ko phone karne ki bajaye aap khud apni diary mein koi random ticket number ya chabi bana kar likh lein — woh ticket bahir kisi server par nahi bana, sirf aap ki diary (state) ke andar rehta hai aur aap wahin se dekh kar usay doosri jagah use kar sakte hain.
 
 ## 6.8.1 Random Provider
 
@@ -2486,12 +2486,19 @@ Random functions ke bar-aks, **`random` resources** apni paida ki gayi randomnes
 2. Us ke baad agli dafa yeh us data ko **sirf aur sirf tabhi badalte hain** jab **`keepers`** naam ka parameter tabdeel ho.
 
 **`keepers` parameter kya hota hai?**
-
 **`keepers`** ek object (map) hota hai jis ke andar aap apni marzi ki **koi bhi values** rakh sakte hain. Jab tak woh values same rehti hain, random resource apna purana data nahi badalta; magar jaise hi **`keepers` ke andar rakhi koi bhi value badalti hai**, woh is random resource ko **naya data dobara paida karne par majboor (trigger)** kar deta hai.
 
 **File kahan aur kis naam se banani hai (`Listing 6.23`):**
-
 Is code ko apne Terraform project ke **root folder** mein **`main.tf`** file mein banayein (sath hi `variable "name" { type = string }` define karein kyunke yahan `var.name` istemal hua hai). Chalane ke liye usi root folder ke terminal mein **`terraform init`**, **`terraform plan`**, aur **`terraform apply`** chalayein.
+
+**Example**
+```text	
+project-root/
+├── providers.tf      <-- Optional: terraform { required_providers ... } aur provider config
+├── variables.tf      <-- variable "name" { type = string } (aur optional defaults)
+├── main.tf           <-- Tumhara HCL code jo var.name use karta hai
+└── outputs.tf        <-- Optional: final values ya IDs
+```
 
 **Listing 6.23 Some random resources**
 
@@ -2517,9 +2524,7 @@ Ab is code ki har line ko aasan lafzon mein samajhte hain:
 * **Annotations `#A` se `#C`:** Kitab ki taraf se lines ki mukhtasar wazahat hain.
 
 **`random` provider ke deegar resources:**
-
 `random` provider mein bohat saare resources maujood hain. Isay in cheezon ke liye istemal kiya ja sakta hai:
-
 * **Bytes** paida karne ke liye,
 * **Integers** (poore numbers) paida karne ke liye,
 * **Naam** paida karne ke liye (**`pets`** resource istemal karke),
@@ -2527,8 +2532,14 @@ Ab is code ki har line ko aasan lafzon mein samajhte hain:
 * Aur kisi items ki list ko **be-tarteeb aage-peeche (randomly shuffle)** karne ke liye bhi.
 
 **File kahan aur kis naam se banani hai (`Listing 6.24`):**
-
 Isay bhi apne project ke **root folder** mein **`main.tf`** file mein banayein. Is ke liye kisi login ya cloud account ki zaroorat nahi — seedha root folder ke terminal mein **`terraform init`**, **`terraform plan`**, aur **`terraform apply`** chala kar output dekh sakte hain.
+
+**Example**
+```text	
+project-root/
+├── main.tf          <-- Local resources (random, time, terraform_data) aur outputs
+└── variables.tf     <-- Optional: input variables (agar snippet mein var.* ho)
+```
 
 **Listing 6.24 More random resources**
 
@@ -2571,28 +2582,30 @@ Ab is poori listing ki har line ko ghaur se dekhte hain:
 
 * **`resource "random_integer" "number" {` (`#A`):** `random_integer` resource ek poora number chunta hai.
 * **`min = 0` aur `max = 10`:** Batata hai ke tayyar shuda number **`0` se `10` ke darmiyan** (0 aur 10 samet) hona chahiye.
-
-
 * **`output "number" {` aur `value = random_integer.number.result` (`#B`):** Tayyar shuda random number **`result`** attribute ke andar save hota hai aur yahan output ke taur par dikhaya ja raha hai.
 * **`resource "random_uuid" "uuid" { }` (`#C`):** Yahan koi `keepers` nahi diya gaya, is liye yeh UUID sirf **ek baar** paida hoga aur phir state mein **hamesha ke liye mehfooz (persist)** rahega.
 * **`output "uuid" {` aur `value = random_uuid.uuid.result` (`#D`):** Tayyar shuda UUID bhi **`result`** attribute ke andar rehta hai.
 * **`resource "random_pet" "uniqueish-suffix" {` (`#E`):** `random_pet` insanon ke parhne ke qabil mazaydar aur taqreeban unique naam banata hai — **jaise `"sage-longhorn"`** (yeh cloud resources ke aakhir mein unique suffix lagane ke liye bohat kaam aata hai).
 * **`length = 2` (`#F`):** Hum bata rahe hain ke banne wale naam mein **kam az kam 2 alfaz** shamil hone chahiye (jaise `sage` aur `longhorn`, jo dash `-` se juray hote hain).
-
-
 * **`output "suffix" {` aur `value = random_pet.uniqueish-suffix.id` (`#G`):** **Intehai zaroori bareek farq!** Doosre random resources (`result`) ke bar-aks, **`random_pet` apna nateeja `id` attribute ke andar save karta hai**, is liye yahan `.result` ki bajaye **`.id`** likha jata hai!
 * **Annotations `#A` se `#G`:** Kitab ki taraf se upar wali lines ki mukhtasar wazahat hain.
 
 **Khaas resource — `random_password`:**
-
 Is provider mein ek khaas resource bhi hai jis ka naam **`random_password`** hai:
-
 * **Cryptographic security:** Yeh is provider ke andar **wahid (akayli)** aisi resource hai jis ke bare mein **guarantee** hai ke yeh **cryptographic random number generator** (yane asli mehfooz aur andaza na lagaye ja sakne wale math algorithm) ka istemal karti hai — isi liye isay **asli passwords banane** ke liye istemal kiya ja sakta hai.
 * **`sensitive` protection:** Password wala attribute (`result`) **`sensitive`** mark kiya gaya hota hai — is liye woh logs mein zahir nahi hona chahiye, aur agar aap isay root-level module output ke taur par bahir bhejein to Terraform warning (ya `sensitive = true` na lagane par error) deta hai.
 
 **File kahan aur kis naam se banani hai (`Listing 6.25`):**
 
 Isay bhi apne project ke **root folder** mein **`main.tf`** file mein banayein aur **`terraform init`**, **`terraform plan`**, aur **`terraform apply`** se chalayein.
+
+**Example**
+```text	
+project-root/
+├── main.tf          <-- Root HCL code (providers/resources/outputs yahan)
+├── variables.tf     <-- Optional: sirf agar snippet mein var.* use hua ho
+└── outputs.tf       <-- Optional: agar outputs ko alag file mein rakhna ho
+```
 
 **Listing 6.25 Random password**
 
@@ -2630,27 +2643,31 @@ Ab is listing ki har line ko samajhte hain:
 * **Annotations `#A` se `#D`:** Kitab ki taraf se upar wali lines ki mukhtasar wazahat hain.
 
 **Security ki zaroori yaad-dihani:**
-
 Yaad rakhein ke **`sensitive` values abhi bhi state file ke andar plain text mein store hoti hain!** Is liye jab bhi aap `random_password` ko **asli credentials (passwords)** banane ke liye istemal karein, to aap ko **had se zyada mohtat** rehna hoga ke aap apni state ko kaise store kar rahe hain aur us tak **kis-kis ko rasai** hasil hai.
 
 ## 6.8.2 Time Provider
 
 **`time` provider** aap ko kisi bhi waqay ya event ka **waqt (time) record** karne ki sahulat deta hai — **baghair kisi state drift ko paida kiye**.
-
 * **Chapter 4 ki yaad-dihani:** Jab hum ne functions ka taaruf karwaya tha, to hum ne dekha tha ke **`timestamp()` function** istemal karne se masla khara hota hai kyunke woh **har baar alag (different) waqt** wapas karta hai (impure function!).
 * **`time` provider ka hal:** Yeh is maslay se is tarah bachta hai ke yeh timestamp **sirf us waqt generate karta hai jab resource pehli baar bane**, ya phir jab us ka **`triggers` parameter tabdeel ho** (bilkul usi tarah jaise `random` resources apne `keepers` parameter ke badalne par naye bante thay).
 
 **`time` provider ke char resources:**
-
 Is provider mein kul **4 resources** hain, jin mein se **3 waqt (times) record karne** ke liye istemal hote hain:
-
 1. **`time_static`:** Yeh sab se sada resource hai — yeh sirf apne **banne ka waqt (creation time)** record kar leta hai (aur sirf tab naya banata hai jab `triggers` tabdeel hon).
 2. **`time_rotating`:** Yeh aise parameters leta hai jo batate hain ke apni purani value ko **kitne arse tak sambhal kar rakhna** hai. Jab Terraform chalta hai, to yeh check karta hai ke kya woh muqarrara waqt **khatam (expire)** ho chuka hai — aur agar haan, to yeh ek **nayi value** paida kar deta hai.
 3. **`time_offset`:** Yeh `time_static` se milta-julta kaam karta hai, bas farq yeh hai ke yeh aap ko **kisi aage ya peeche ke waqt** ko specify karne deta hai — **misal ke taur par** aap isay keh sakte hain ke ek aisa waqt set karo jo **aaj se 7 ghantay aage (future mein)** ho, aur yeh bilkul waisa hi kar dega.
 
 **File kahan aur kis naam se banani hai (`Listing 6.26`):**
-
 Isay apne project ke **root folder** mein **`main.tf`** mein banaya jata hai. *(Ehtiyat: yeh kitab ka aik **adhora/snippet example** hai — is mein `aws_instance` ke zaroori attributes chhupaye/truncate kiye gaye hain aur **`aws_instance.dependent`** ka block asal mein agli listing `Listing 6.27` mein dikhaya gaya hai. Asli AWS par chalane ke liye aap ko `aws` aur `time` providers, instance attributes, aur `aws_instance.dependent` dono define karke **`terraform init`**, **`terraform plan`**, aur **`terraform apply`** chalana hoga.)*
+
+**Example**
+```text	
+project-root/
+├── providers.tf      <-- terraform { required_providers { aws, time } } aur provider "aws"
+├── variables.tf      <-- ami_id, instance_type, propagation_delay (optional defaults)
+├── main.tf           <-- Primary aws_instance, time_sleep, aur aws_instance.dependent (Listing 6.27)
+└── outputs.tf        <-- Primary aur dependent instance IDs / private IPs
+```
 
 **Listing 6.26 Time stamps with the time provider**
 
@@ -2692,33 +2709,32 @@ output "instance_last_update" {
 ```
 
 Ab is poori listing ki har line ko bilkul aasan lafzon mein samajhte hain:
-
 * **`resource "time_offset" "two_hours_after_now" {` (`#A`):** Yeh resource mojooda waqt **jama (plus)** diye gaye offset ko record karega.
 * **`offset_hours = 2` (`#B`):** Jo waqt save hoga woh is resource ke banne ke waqt se bilkul **2 ghantay aage** ka hoga.
-
-
 * **`resource "time_rotating" "every_two_days" {` aur `rotation_days = 2` (`#C`):** Yeh resource check karega ke kya us ke pichle banne ke waqt se **2 din se zyada** guzar chuke hain — agar haan, to Terraform chalne par yeh khud ko **update** kar lega.
 * **`resource "aws_instance" "rotating_machine" {` (`#D`):** Ek AWS EC2 server jis ke aam attributes (`ami`, `instance_type` waghera) misal choti rakhne ke liye kaat (truncate kar) diye gaye hain.
 * **`lifecycle {` aur `replace_triggered_by = [time_rotating.every_two_days.id]` (`#E`):** Nihayat kamal ka pattern! Jab bhi `time_rotating.every_two_days` do din ke baad update hoga, to us ki `.id` badalne ki wajah se yeh EC2 machine **khud-ba-khud replace (nayi) ho jayegi**!
-
-
 * **`resource "time_static" "on_creation" {` (`#F`):** Yeh resource banne ke waqt ka current timestamp hamesha ke liye save kar leta hai.
 * **`triggers = {` (`#G`):** `triggers` parameter is timestamp ko tabhi update karne par majboor karta hai jab is ke andar ki koi value badle. (Writer comment mein batate hain ke is ki jagah `lifecycle` rules bhi istemal kiye ja sakte hain.)
 * **`"name" = aws_instance.dependent.arn` (`#H`):** Jab bhi `aws_instance.dependent` ka **ARN** badlega (maslan woh machine replace hogi), to yeh `time_static` resource dobara ban kar naya waqt note kar lega.
-
-
 * **`output "instance_last_update" {` aur `value = time_static.on_creation.rfc3339` (`#I`):** Us mehfooz shuda waqt ko **`rfc3339`** format mein bahir dikhaya ja raha hai — **RFC3339** tareekhon aur waqt ko text string ke taur par save karne ka ek aalmi standard format hai (jaise `2026-12-20T20:07:00Z`).
 * **Annotations `#A` se `#I`:** Kitab ki taraf se lines ki mukhtasar wazahat hain.
 
 **Chotha resource — `time_sleep` (Execution ko rok kar intezar karwana):**
-
 `time` provider ke paas ek chotha (4th) resource **`time_sleep`** hota hai, jo Terraform ke chalne mein **waqfa (delay)** dalne ke liye istemal hota hai.
-
-* **Real-world misal:** Farz karein aap **do AWS instances** launch karna chahte hain. Pehli machine ko chalu hone ke baad kuch **provisioning scripts** (setup programs) chalani hain, aur aap **bilkul nahi chahte ke doosri machine tab tak launch ho** jab tak pehli machine ki scripts mukammal na ho jayein. Aap pehli aur doosri machine ke darmiyan ek `time_sleep` resource laga kar **waqfa (delay)** daal sakte hain!
+  * **Real-world misal:** Farz karein aap **do AWS instances** launch karna chahte hain. Pehli machine ko chalu hone ke baad kuch **provisioning scripts** (setup programs) chalani hain, aur aap **bilkul nahi chahte ke doosri machine tab tak launch ho** jab tak pehli machine ki scripts mukammal na ho jayein. Aap pehli aur doosri machine ke darmiyan ek `time_sleep` resource laga kar **waqfa (delay)** daal sakte hain!
 
 **File kahan aur kis naam se banani hai (`Listing 6.27`):**
-
 Isay apne project ke **root folder** mein **`main.tf`** mein banaya jata hai. *(Is mein bhi `aws_instance` attributes truncate kiye gaye hain; asli AWS ke liye zaroori `ami`, `instance_type` aur `aws` provider jor kar **`terraform init`**, **`terraform plan`**, aur **`terraform apply`** chalaya jata hai.)*
+
+**Example**
+```text	
+project-root/
+├── providers.tf      <-- terraform { required_providers { aws } } aur provider "aws" (region)
+├── variables.tf      <-- ami_id, instance_type, tags/name variables
+├── main.tf           <-- aws_instance resource (ami, instance_type, aur zaroori arguments)
+└── outputs.tf        <-- instance_id aur public/private IP outputs
+```
 
 **Listing 6.27 Delaying resource creation with time_sleep**
 
@@ -2751,18 +2767,13 @@ Ab is poori tarteeb ko line-by-line dekhte hain:
 * **`resource "time_sleep" "delay" {`:** Beech mein rakha gaya intezar karwane wala resource.
 * **`create_duration = "2m"` (`#B`):** Hum chahte hain ke `aws_instance.main` ke mukammal hone aur `aws_instance.dependent` ke shuru hone ke darmiyan poore **2 minute (`"2m"`)** ka waqfa ho.
 * **`depends_on = [aws_instance.main]` (`#C`):** Yeh `time_sleep` resource us waqt tak shuru (create) hi nahi hoga jab tak **`aws_instance.main`** mukammal na ban jaye.
-
-
 * **`resource "aws_instance" "dependent" {` (`#D`):** Doosri EC2 machine (attributes yahan bhi truncated hain).
 * **`depends_on = [time_sleep.delay]` (`#E`):** Is dependency ka matlab yeh hai ke doosri machine us waqt tak banna shuru nahi hogi jab tak **`time_sleep.delay`** apna 2 minute ka creation waqfa poora na kar le!
-
-
 * **Annotations `#A` se `#E`:** Kitab ki taraf se lines ki mukhtasar wazahat hain.
 
 ## 6.8.3 Null Provider
 
 Writer batate hain ke **`null` provider** un ke **zaati pasandeeda (personal favorite)** providers mein se ek hai — khaas taur par us waqt jab woh Terraform ke upar bani kisi **nayi automation ya tools ko test** kar rahe hon.
-
 * **Ek hi resource (`null_resource`):** Is provider ke andar sirf ek resource hota hai: **`null_resource`**, jo aise resources banata hai jo **asliyat mein bilkul kuch bhi nahi karte**!
 * **Mukammal lifecycle:** Yeh kisi bhi aam resource ki tarah **poora lifecycle** follow karta hai — yani yeh ban (create) sakta hai, mit (delete) sakta hai, aur update bhi ho sakta hai — lekin is se bahir kuch bhi nahi karta.
 * **Data bhi nahi banata:** Baqi state-only resources (`random`, `time`, `tls`) ke bar-aks, **`null_resource` to koi data tak generate nahi karta**.
@@ -2771,6 +2782,13 @@ Writer batate hain ke **`null` provider** un ke **zaati pasandeeda (personal fav
 **File kahan aur kis naam se banani hai (`Listing 6.28`):**
 
 Isay apne project ke **root folder** mein **`main.tf`** mein banayein. Kisi bhi cloud credentials ya provider config block ki zaroorat nahi — seedha root folder mein **`terraform init`**, **`terraform plan`**, aur **`terraform apply`** chalayein.
+
+**Example**
+```text	
+project-root/
+├── main.tf          <-- Complete local HCL code (resources, required_providers if any, outputs)
+└── .gitignore       <-- Optional: .terraform/, *.tfstate*, tfplan
+```
 
 **Listing 6.28 null resource**
 
@@ -2793,18 +2811,14 @@ Ab is chote se code ki har line ko dekhte hain:
 * **Annotations `#A` aur `#B`:** Kitab ki wazahat.
 
 **Maazi vs aaj ka istemal (`Terraform v1.4` tak):**
-
 * **Purana maqsad (provisioners):** **Terraform v1.4** tak, `null_resource` ko buniyadi taur par **custom provisioners** chalane ke liye istemal kiya jata tha (yeh Terraform ka woh feature hai jis se aap machines par custom programs aur scripts chala sakte hain; is par **Chapter 8** mein baat hogi). Magar `null_resource` ke sath provisioners lagana ab ek **purana tareeqa** ban chuka hai aur is ke liye naye aur modern tareeqe aa chuke hain. Is ka matlab ab `null_resource` **waqai bilkul kuch nahi karta**.
 * **Aaj ki sab se bari khoobi (Testing generic flows):** Yehi khoobi isay aise **aam workflows test** karne ka ek shandaar tool banati hai jo kisi ek khaas project se bandhe na hon:
 * **CI/CD pipelines** set up karte waqt,
 * **Khud-ba-khud code generate** karte waqt,
 * Ya **Terraform ke sath apne khud ke interfaces** banate waqt.
-
-
 * **Asli resources se testing kyun buri hai?** Test karte waqt asli cloud systems istemal karne se pecheedgi (complexity) ki ek izafi teh barh jati hai jis ki zaroorat hi nahi hoti — aur aam taur par **`apply` phase chalne mein zyada waqt** lag jata hai. Is par writer **Chapters 10 aur 11** mein mazeed baat karenge.
 
 **Test workspaces aur CI/CD testing:**
-
 `null_resource` ko istemal karke **test workspaces** banane se aap asli Terraform code ko nihayat **tezi se** chala sakte hain, jis se aap ke systems ki testing bohat aasan ho jati hai:
 
 * Aap upar wali `Listing 6.28` ko seedha ek **root-level module** ke taur par use kar sakte hain — **kisi provider configuration ki zaroorat nahi**, kyunke default configuration khud hi chal jati hai.
@@ -2812,9 +2826,6 @@ Ab is chote se code ki har line ko dekhte hain:
 * **GitHub Actions** mein hon,
 * **CircleCI** mein hon,
 * Ya kisi **TACOS** platform jaise **Terraform Cloud**, **Spacelift**, ya **Env0** mein hon!
-
-
-
 Writer agle chapter ki taraf ishara karte hain: **Chapter 7** mein hum **CI/CD** par tafseel se baat karenge — jab aap apne CI/CD platforms ke processes aur workflows banana shuru karein, to **`null` provider** ko hamesha zehan mein rakhein.
 
 ## 6.8.4 terraform_data
@@ -2850,14 +2861,11 @@ Ab is code ki har line ko dekhte hain:
 * **Annotations `#A` aur `#B`:** Kitab ki wazahat.
 
 **Doosra zabardast istemal — Aisi replacements trigger karna jo warna mumkin hi nahi:**
-
 `terraform_data` resource aise replacements ko bhi trigger karne ke kaam aa sakta hai jo warna **bilkul namumkin** hote:
-
 * **Terraform ki had:** **`replace_triggered_by`** lifecycle parameter kisi **`local`** ya **input variable (`var.*`)** ko seedha value ke taur par kabul **nahi** kar sakta (yeh sirf resource ya us ke attributes leta hai).
 * Is ki wajah se aap kisi `local` ke andar likhi logic se seedha kisi server ko replace nahi kar sakte thay — **`terraform_data`** is rukaawat ko aasani se toor deta hai!
 
 **File kahan aur kis naam se banani hai (`Listing 6.30`):**
-
 Isay apne project ke **root folder** mein **`main.tf`** mein banaya jata hai. *(Yaad rahe: yahan bhi `aws_instance.myinstance` ko asli AWS par chalane ke liye `aws` provider aur `ami`/`instance_type` attributes shamil karne honge; chalate waqt **`terraform apply -var="user_input=2"`** aur phir **`terraform apply -var="user_input=3"`** chala kar replacement dekha ja sakta hai.)*
 
 **Listing 6.30 Triggering resource replaced with terraform_data**
@@ -2894,17 +2902,12 @@ Ab is poori listing ki har line ko bilkul aasan karke samajhte hain:
 * **`locals {` aur `is_even = var.user_input % 2 == 0`:** Modulo operator (`%`) check karta hai ke `user_input` ko 2 se taqseem karne par baqi (remainder) `0` bachta hai ya nahi — yani **`is_even`** `true` (juft number) hoga ya `false` (taaq number).
 * **`resource "terraform_data" "local_replacement" {`:** Yeh beech wala pul (bridge) resource hai.
 * **`triggers_replace = { "is_even" = local.is_even }` (`#A`):** Agar `local.is_even` ki value (`true` se `false` ya `false` se `true`) badlegi, to **yeh `terraform_data` resource replace ho jayega**. (Aur agar aap `2` se badal kar `4` dein, to dono juft hain is liye `is_even` `true` hi rahega aur koi replacement nahi hogi!)
-
-
 * **`resource "aws_instance" "myinstance" {`:** Asli AWS EC2 instance (yahan attributes truncate kiye gaye hain).
 * **`lifecycle {` (`#B`):** Lifecycle rule block.
 * **`replace_triggered_by = [terraform_data.local_replacement]` (`#C`):** Agar `terraform_data.local_replacement` replace ho, to yeh EC2 instance bhi replace ho jayega. **Dekha jaadu?** Halaanke hum `local.is_even` ko seedha `replace_triggered_by` mein nahi rakh sakte thay, **`terraform_data` ke zariye hum ek `local` se is resource ki replacement trigger karne mein kaamyab ho gaye!**
-
-
 * **Annotations `#A` se `#C`:** Kitab ki taraf se upar di gayi lines ki mukhtasar wazahat hain.
 
 **Teesra aur aakhri istemal — Provisioners ko manage karna:**
-
 `terraform_data` ka aakhri istemal **provisioners** ko manage karna hai. **Provisioners** Terraform ka woh feature hai jis se aap custom code likh kar usay ya to **apni local machine par** ya kisi **alag machine (remote server) par** chala sakte hain. Jaisa naam se zahir hai, inhein aksar infrastructure launch hone ke baad usay **tayyar/set up (provision)** karne ke liye istemal kiya jata hai. *(Chota kitab note: is paragraph mein writer kehte hain ke provisioners par **Chapter 10** mein baat hogi, jabke pehle **`6.8.3`** aur **`6.8.4`** ke shuru mein unhon ne **Chapter 8** ka hawala diya tha.)*
 
 **File kahan aur kis naam se banani hai (`Listing 6.31`):**
@@ -2948,8 +2951,6 @@ Ab is listing ki har line aur **zaroori bareek ghaltiyon** ko dhyan se samajhte 
 * **`resource "time_sleep" "delay" {`:** Beech ka intezar block.
 * **`create_duration = "1m"` (`#B`):** **1 minute** ka waqfa daalta hai taake yaqeen ho jaye ke EC2 instance poori tarah launch ho chuka hai *(comment mein minor typo `"one minutes"` hai)*.
 * **`depends_on = [aws_instance.main]`:** Intezar tabhi shuru hoga jab `aws_instance.main` ban chuka hoga.
-
-
 * **`resource "terraform_data" "provision" {`:** Script chalane ke liye banaya gaya `terraform_data` resource.
 * **`depends_on = [time_sleep.delay]` (`#C`):** Yeh resource tab tak create nahi hoga jab tak 1 minute wala `delay` resource mukammal na ho jaye.
 * **`triggers_replace = { "ami" = aws_instance.main.arn }` (`#D`):** Agar EC2 instance replace ho (yani us ka `.arn` badle), to hum chahte hain ke yeh `terraform_data` dobara bane aur script **dobara chale**. *(Bareek catch: yahan key ka naam `"ami"` rakha gaya hai jabke value `aws_instance.main.arn` hai — kyunke `triggers_replace` map ki key koi bhi naam ho sakta hai is liye syntax chalta hai, lekin naam `"ami"` rakhna thora ghalat-fehmi wala hai.)*
@@ -2957,16 +2958,13 @@ Ab is listing ki har line aur **zaroori bareek ghaltiyon** ko dhyan se samajhte 
 
 
 * **Annotations `#A` se `#E`:** Kitab ki taraf se lines ki mukhtasar wazahat hain.
-
 **Phir bhi `null_resource` aap ko kyun har jagah milta rahega?**
 
 Halaanke `terraform_data` taqreeban har woh kaam kar sakta hai jo `null_resource` karta hai, phir bhi asli dunya ke projects mein aap ko **`null_resource` abhi bhi zaroor milega**. Is ki **do wajuhaat** hain:
-
 1. `terraform_data` nisbatan **haal hi mein** add kiya gaya hai (Terraform v1.4 mein).
 2. **`null` provider** abhi bhi kitna maqbool hai is ka andaza is baat se lagayein ke **2025 ke pehle hi hafte (first week of 2025)** mein `null` provider ko **9 million (90 lakh) se zyada baar** install kiya gaya tha!
 
 **Chapter 7 ki jhalak:**
-
 Bilkul `null` provider ki tarah **`terraform_data` resource** *(book ke text mein lafz `"terraform_data source"` likha hai, magar murad yehi `terraform_data` resource hai)* bhi **CI/CD pipelines ko test** karne ke liye istemal kiya ja sakta hai.
 
 Agle chapter (**Chapter 7**) mein hum seekhenge ke apne Terraform ke istemal par **CI/CD usool (principles)** kaise lagaye jayein taake jis infrastructure ko yeh manage karta hai us ka **mayar (quality)** aur **hifazat (security)** donon barh sakein. Yeh poora chapter hamari isi **state storage** wali guftagu par aage imarat khari karega, taake automated systems state tak rasai haasil karke Terraform ko **ek markazi (centralized) tareeqe se** chala sakein.
