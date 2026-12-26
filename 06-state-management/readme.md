@@ -46,17 +46,14 @@ Jo log naya naya Terraform seekh rahe hote hain, un ka sab se aam sawal yeh hota
 Is ka sab se bada jawab **asli duniya ke sath mazboot rishta (Real-World Linkage)** hai:
 
 * **Asli identifiers (True Identifiers) ki pehchan:** State ko maintain rakhne se Terraform ko yeh taqat milti hai ke woh har resource ko hamesha us ke **asli aur pakkay naam/shanakht (true identifier)** ke zariye pehchan sake.
-* **Real-world misal:** **AWS** ke andar kisi bhi resource ka asli identifier us ka **Amazon Resource Name (ARN)** hota hai. State mein yeh ARN mehfooz rehta hai.
-
-
+  * **Real-world misal:** **AWS** ke andar kisi bhi resource ka asli identifier us ka **Amazon Resource Name (ARN)** hota hai. State mein yeh ARN mehfooz rehta hai.
 * **Manual tabdeeliyon mein bhi qabil-e-bharosa pehchan:** Kyunke Terraform ke paas us resource ki asli ID mehfooz hoti hai, is liye woh usay bar-bar bilkul sahi tareeqe se (**reliably repeated**) pehchan sakta hai — chahe users khud ja kar AWS/cloud console se apne infrastructure ko **manually (haath se) tabdeel** hi kyun na kar dein.
 * **State ke baghair mushkilat:** Agar state na hoti, to Terraform ko khud koi na koi rasta dhoondna parta ke woh apne control wale har resource ko asli cloud mein kaise pehchane. Yeh kaam bahir se dekhne mein aasan lagta hai, lekin asal mein yeh **hairan kun had tak mushkil (surprisingly difficult)** kaam sabit hota hai.
 
 **Aap shayad sochein: "Cloud Tags istemal karke resources ko pehchan kyun na lein?"**
-
 Pehli nazar mein yeh idea bilkul seedha aur aasan lagta hai. Bohat se cloud vendors (companies) aise systems dete hain jin se aap apne resources par **tags** ya **descriptions** (jaise ek sticker laga dena ke *"yeh Terraform ne banaya hai"*) laga sakte hain.
 
-* **Real-world misal:** Agar aap **AWS, GCP, ya Azure** istemal kar rahe hain, to aap bare aaram se kisi server ya bucket par tag laga sakte hain aur baad mein us tag ke zariye usay wapas dhoond (**look up**) sakte hain.
+  * **Real-world misal:** Agar aap **AWS, GCP, ya Azure** istemal kar rahe hain, to aap bare aaram se kisi server ya bucket par tag laga sakte hain aur baad mein us tag ke zariye usay wapas dhoond (**look up**) sakte hain.
 
 Lekin yahan par **teen bare aur khatarnak masle** khare ho jate hain jo is tag wale idea ko nakaam bana dete hain:
 
