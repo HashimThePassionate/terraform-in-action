@@ -1837,22 +1837,18 @@ State ko tabdeel karne ka aakhri tareeqa **state file ko haath se (manually) edi
 **State drift** us waqt hota hai jab aap ke asli infrastructure (cloud servers, databases, networks waghera) mein koi tabdeeli **Terraform ke bahir** kar di jaye — aur isi wajah se woh tabdeeli aap ki **state file mein save nahi hoti**. (Aasaan lafzon mein: register mein likha hai ke kamre mein 2 pankhe hain, magar kisi ne bahir se aa kar 1 pankha nikaal diya ya us ki raftaar badal di — register aur asliyat ka yeh farq hi **drift** hai.)
 
 * **State drift kaise pakri jati hai?** Aam taur par state drift ka pata us waqt chalta hai jab Terraform **`refresh`** chalata hai. Yeh refresh do jagahon par hota hai:
-1. Kisi **`plan`** ke bilkul shuru mein khud-ba-khud,
-2. Ya phir alag se **`terraform refresh`** command chalane par *(jaisa book pehle bhi bata chuki hai, is purani `terraform refresh` command se bachna chahiye aur is ki jagah nayi **`terraform plan --refresh-only`** command istemal karni chahiye)*.
+  1. Kisi **`plan`** ke bilkul shuru mein khud-ba-khud,
+  2. Ya phir alag se **`terraform plan --refresh-only`** command chalane par.
 
 
 * **Drift pakarne par Terraform kya karta hai?** Jab state drift samne aata hai, to Terraform ek aisa `plan` banata hai jo asli cloud system ko **wapas Terraform configuration (code) ke mutabiq** le aata hai.
 
 **Drift ek beemari ki nishani hai, asal beemari nahi:**
-
 State drift aksar kisi **doosre andarooni maslay ki alamat (symptom)** hota hai. Infrastructure shayad hi kabhi khud-ba-khud badalta hai — aur agar badle bhi, to woh aise **qabil-e-peshgoi (predictable)** tareeqe se badalna chahiye jis ka hisaab aap ke code mein pehle se rakha ja sake. Isi liye jab bhi state drift pakra jaye, to sirf usay foran overwrite karne ki bajaye **yeh pehchanna zaroori hai ke woh hua kyun**, taake aap **asal maslay ko us ki jad (source)** se theek kar sakein.
 
 **Pehla sawal jo aap ko apne aap se poochna chahiye:**
-
 Jab bhi state drift samne aaye, to pehla sawal yeh karein: **"Kya badla hai aur kyun badla hai?"** Is sawal ka jawab tay karega ke aap ko aage kya qadam uthana hai.
-
 Drift ki **asli wajah (actual source)** dhoondna thora challenge ban sakta hai. Is ke liye aap ko teen kaam karne parenge:
-
 1. **System ko andar se samajhna:** Us neeche chalne wale infrastructure ya service ke kaam karne ka tareeqa samajhna (maslan kya cloud provider khud koi update karta hai).
 2. **Logs ka jaiza lena:** Audit logs dekhna taake pata chale ke tabdeeli **kab** hui thi aur usay **kis cheez (user ya service)** ne trigger kiya tha.
 3. **Apni team se baat karna:** Baqi team members se poochna ke haal hi mein koi aisi tabdeeli to nahi ki gayi jo is drift ki wajah bani ho.
@@ -1889,7 +1885,6 @@ Drift ki sab se aam qismon mein se ek **bilkul saada insani ghalti (simple human
 * **Real-world misalein:** Ek developer ghalti se **ghalat cloud account** mein login ho sakta hai, koi **ghalat command** chala sakta hai, ya aise beshumar kaam kar sakta hai jin se anjanay mein infrastructure tabdeel ho jaye halanke us ka aisa karne ka koi irada nahi tha.
 
 **Insan ko nahi, system ko zimmedar thehrayein:**
-
 Jab aisa ho jaye, to yeh yaad rakhna behad zaroori hai ke yeh **us fard (shakhs) ka qasoor nahi hai** jis se ghalti hui — balkay yeh **us ke ird-gird bane systems ka masla** hai. Insan mukammal (perfect) nahi hote aur un se ghaltiyan hoti hi hain; is liye is haqeeqat ko apne tamam designs aur systems ke andar pehle se shamil (bake) kar dena chahiye.
 
 * **Aise errors kam karne ke 3 tareeqe:**
@@ -1900,7 +1895,6 @@ Jab aisa ho jaye, to yeh yaad rakhna behad zaroori hai ke yeh **us fard (shakhs)
 
 
 **Theek kaise karein?**
-
 Jab aisa accidental drift ho jaye, to **ghabrana (freak out karna) bilkul nahi chahiye**, kyunke yeh aksar **theek karne mein sab se aasan** errors hote hain. Zyadatar mauqon par sirf ek **`terraform plan`** chalane se Terraform khud bilkul sahi andaza laga leta hai ke infrastructure ko wapas pehli halat mein kaise lana hai (aur apply karne par woh ghalti sudhar jati hai).
 
 ## 6.6.2 Intentional Manual Changes
@@ -1935,7 +1929,7 @@ Yeh tamam tabdeeliyan bilkul **mutawaqqa (expected)** hain aur inhein akayle apn
 
 **Is qisam ke state drift ke liye do aam raaste:**
 
-1. **Inhein apply kar dein:** Misal ke taur par jab naye artifacts aayein, to shayad aap yeh faisla karein ke sab se behtar yehi hai ke تمام mutalliq resources (**virtual machines, container runs, functions as a service**, waghera) ko naye aur taza artifact ke sath **dobara deploy** kar diya jaye.
+1. **Inhein apply kar dein:** Misal ke taur par jab naye artifacts aayein, to shayad aap yeh faisla karein ke sab se behtar yehi hai ke tamam mutalliq resources (**virtual machines, container runs, functions as a service**, waghera) ko naye aur taza artifact ke sath **dobara deploy** kar diya jaye.
 2. **Inhein ignore (nazar-andaz) kar dein:** Yeh bhi bilkul jayiz aur sahi faisla hai ke ek baar jab koi resource launch ho jaye, to agar us ke kuch khaas attributes badal jayein tab bhi us resource ko **update na kiya jaye**.
 
 **`ignore_changes` lifecycle rule:**
