@@ -193,13 +193,27 @@ Shared template banane ka sab se aasan tareeqa yeh hai ke ek repository banai ja
 
 Lekin aahista-aahista aapke templates mazeed pechida (complex) ho sakte hain. Shayad aap un mein user ke liye options dalna chahein ya aise alfaaz (strings) shamil karna chahein jo khud-ba-khud taiyaar hon. Sirf repository copy karne ki soorat mein developers ko khud andar ja kar kuch cheezein haath se badalni parti hain, jaise project ka naam. Jab aap is marhale par pohanch jayein, toh zyada taqatwar template tools istemal karne ka waqt aa jata hai.
 
-Aise tools mein sab se mashhoor **`Cookiecutter`** ([https://www.cookiecutter.io/](https://www.cookiecutter.io/)) hai. Yeh ek open source project hai jo zyada tar systems par aasani se install ho jata hai aur templates se naye projects banane ke kaam aata hai. Iski sab se bari taqat yeh hai ke template banane wale log apne templates mein **logic** (shartein aur faisle) daal sakte hain. Misal ke tor par, template banane wala Cookiecutter chalane wale user se pooch sakta hai ke project ka naam aur license kya rakhna hai, aur naya project ban kar aayega toh woh naam aur license us mein pehle se bhara hua hoga.
+Aise tools mein sab se mashhoor [Cookiecutter](https://cookiecutter.readthedocs.io/en/stable//) hai. Yeh ek open source project hai jo zyada tar systems par aasani se install ho jata hai aur templates se naye projects banane ke kaam aata hai. Iski sab se bari taqat yeh hai ke template banane wale log apne templates mein **logic** (shartein aur faisle) daal sakte hain. Misal ke tor par, template banane wala Cookiecutter chalane wale user se pooch sakta hai ke project ka naam aur license kya rakhna hai, aur naya project ban kar aayega toh woh naam aur license us mein pehle se bhara hua hoga.
 
 Iska ek aur zabardast istemal project ke mutabiq khaas configuration files banana hai. Is chapter mein aage hum **`TFLint`** naam ka ek tool parhenge, jise alag-alag cloud providers ke liye alag plugins chahiye hote hain. Cookiecutter ke zariye aap user se pooch sakte hain ke woh kaunsa provider istemal kar raha hai, aur uske jawab ki bunyad par sirf wahi configuration likhi jayegi. Is chapter ke tamam tools Terraform modules ke liye istemal ho sakte hain—jin mein Terraform root modules aur workspaces bhi shamil hain.
 
 **Listing 7.1 Cookiecutter template example**
 
 Yeh file Cookiecutter template repository ke andar `.tflint.hcl` ki template file ki shakal mein rakhi jati hai. Isay seedha Terraform ya terminal se run nahi kiya jata, balkay jab Listing 7.2 ki `cookiecutter` command chalayi jati hai toh Cookiecutter user ke jawabon ki bunyad par isay parh kar naye project folder mein asli `.tflint.hcl` file banata hai.
+
+**Project Structure**
+```text	
+terraform-cookiecutter-template/          <-- Template repository (Git repo)
+├── cookiecutter.json                      <-- Prompts/defaults (project_slug, aws_region, etc.)
+├── hooks/
+│   └── post_gen_project.py                <-- Optional: cleanup/init hooks after generation
+└── {{ cookiecutter.project_slug }}/       <-- Rendered output folder name
+    ├── .tflint.hcl                        <-- Template file (rendered into real .tflint.hcl)
+    ├── providers.tf
+    ├── variables.tf
+    ├── main.tf
+    └── outputs.tf
+```
 
 ```hcl
 plugin "terraform" { #A
@@ -267,7 +281,7 @@ plugin "azurerm" {
 
 (Aur neeche di gayi `#A` se `#D` tak ki lines book ki taraf se samjhane ke liye likhi gayi wazahat hain, jo asli template file mein nahi hotin.)
 
-Is chapter mein hum bohat se tools ki configuration dekhenge. Aakhiri nateeja dekhna aasan banane aur aapko apna template shuru karne ke liye ek bunyad dene ke liye writer ne ek Cookiecutter template bana kar usay **`TerraformInDepth`** (`[https://github.com/TerraformInDepth/](https://github.com/TerraformInDepth/)`) GitHub organization par open source kar diya hai. Yeh template `[https://mng.bz/OBMn](https://mng.bz/OBMn)` repository mein maujood hai aur isay seedha Cookiecutter se call kiya ja sakta hai. Aap chahein toh isay apni organization mein fork kar ke apni zaroorat ke mutabiq badal bhi sakte hain.
+Is chapter mein hum bohat se tools ki configuration dekhenge. Aakhiri nateeja dekhna aasan banane aur aapko apna template shuru karne ke liye ek bunyad dene ke liye writer ne ek Cookiecutter template bana kar usay **`TerraformInDepth`**[https://github.com/TerraformInDepth/](https://github.com/TerraformInDepth/) GitHub organization par open source kar diya hai. Yeh template [terraform-module-cookiecutter](https://mng.bz/OBMn) repository mein maujood hai aur isay seedha Cookiecutter se call kiya ja sakta hai. Aap chahein toh isay apni organization mein fork kar ke apni zaroorat ke mutabiq badal bhi sakte hain.
 
 > **Note:** `terraform-module-cookiecutter` ek chalta hua (active) open source project hai jis mein chapters 8 aur 9 ke features bhi shamil hain. Jab aap neeche wali command chalayenge, toh asli sawalat aur output yahan dikhaye gaye output se thore mukhtalif ho sakte hain. Lekin is chapter ka maqsad sirf kisi maujooda project ka demo dena nahi hai, balkay yeh sikhana hai ke aap apna template khud kaise banayein—is liye sath-sath follow kar ke apna starting template khud taiyaar karein.
 
@@ -386,7 +400,7 @@ Yeh code aap apne project ki **root directory** mein **`makefile`** naam ki file
 ```makefile
 .PHONY: hello #A
 hello: #B
-  echo "Hello World" #C
+      echo "Hello World" #C
 
 #A Most of your targets are going to be phony.
 #B This target can be triggered by calling "make hello" from your terminal.
@@ -401,8 +415,6 @@ hello: #B
 
 Ab kyunke hum ne file bana li hai, book ki text ke mutabiq `make hello` chalane se predefined variable istemal hota hai aur command line par apna variable pass kar ke usay override bhi kiya ja sakta hai (note: jaisa upar bataya, printed Listing 7.4 mein direct `echo "Hello World"` likha gaya hai).
 
-Iske baad writer ek zaroori baat notice karwata hai: book ke is hisse mein **Listing 7.5** aur **Listing 7.6** ke code aur output aapas mein ulte (swap) chhap gaye hain. Text ke mutabiq pehle `make hello` ka output aana tha (jo Listing 7.6 mein print hai) aur phir targets ki grouping wali misal (jo Listing 7.5 mein print hai). Hum dono listings ko bilkul as-it-is dekhte aur samajhte hain:
-
 **Listing 7.5 Using the makefile**
 
 Yeh targets project ki **root directory** wali **`makefile`** mein dale jate hain. Run karne ke liye terminal se **`make chores`**, ya alag se **`make format`** aur **`make document`** chalayein. (Asli `makefile` mein `terraform fmt` aur `terraform-docs` se pehle **Tab** lagana na bhoolna.)
@@ -413,11 +425,11 @@ chores: format document #A
 
 .PHONY: format
 format:
-  terraform fmt #B
+	terraform fmt #B
 
 .PHONY: document
 document:
-  terraform-docs -c .terraform-docs.yml . #C
+	terraform-docs -c .terraform-docs.yml . #C
 
 #A When "make chores" is called it will run the format and document targets.
 #B The built in terraform fmt command automatically formats your code. We'll talk about this more later in the chapter.
@@ -537,7 +549,7 @@ Agar yeh thora mushkil dikh raha hai toh bilkul fikr na karein—yeh wahi boiler
 
 ## 7.2.4 Terraform And OpenTofu
 
-Terraform ki duniya mein is waqt **OpenTofu** aur **HashiCorp Terraform** ke darmiyan jo taqseem (schism) hai, us se developers ke samne kuch uljhanein paida hoti hain: aap kis program ko support karein? Agar aap aise modules bana rahe hain jinhein kai mukhtalif teams istemal karti hain aur un sab ki rai (*opinions*—book text mein typo se *opens* likha hai) alag-alag hai, toh kya karein? Aur aap apne options khule rakhne ke liye kya kar sakte hain?
+Terraform ki duniya mein is waqt **OpenTofu** aur **HashiCorp Terraform** ke darmiyan jo taqseem (schism) hai, us se developers ke samne kuch uljhanein paida hoti hain: aap kis program ko support karein? Agar aap aise modules bana rahe hain jinhein kai mukhtalif teams istemal karti hain aur un sab ki rai alag-alag hai, toh kya karein? Aur aap apne options khule rakhne ke liye kya kar sakte hain?
 
 Is waqt yeh sawal utna mushkil nahi hai jitna pehli nazar mein lagta hai. **OpenTofu aur Terraform aapas mein hairan-kun had tak compatible hain** aur zyada tar commands bilkul ek jaisi share karte hain. Make ke kuch features ka fayda utha kar hum apni `makefile` ko is tarah update kar sakte hain ke dono ke darmiyan switch karna nihayat aasan ho jaye. Yeh kaam seedha **`terraform`** likhne ke bajaye har jagah ek **variable** rakh kar kiya ja sakta hai. Agar user command line par khud us variable ki value set karega toh Make wahi value rakhega; warna woh hamari default value utha lega.
 
@@ -663,29 +675,29 @@ Yeh file aapke project ki **root directory** mein **`.pre-commit-config.yaml`** 
 
 ```yaml
 repos: #A
-- repo: local #B
+  - repo: local #B
     hooks:
-- id: format #C
+      - id: format #C
         name: Test format #D
         entry: make test_format #E
         language: system #F
         pass_filenames: false #G
-- id: validation #H
+      - id: validation #H
         name: Test validation
         entry: make test_validation
         language: system
         pass_filenames: false
-- id: documentation
+      - id: documentation
         name: Test documentation
         entry: make test_documentation
         language: system
         pass_filenames: false
-- id: lint
+      - id: lint
         name: Test lint
         entry: make test_lint
         language: system
         pass_filenames: false
-- id: security
+      - id: security
         name: Test security
         entry: make test_security
         language: system
@@ -724,14 +736,14 @@ Yeh code Listing 7.11 ke mutabadil (alternative) ke tor par project ki **root di
 
 ```yaml
 repos:
-- repo: https://github.com/antonbabenko/pre-commit-terraform
+  - repo: https://github.com/antonbabenko/pre-commit-terraform
     rev: v1.88.0 #A
     hooks:
-- id: terraform_fmt #B
-- id: terraform_validate
-- id: terraform_docs
-- id: terraform_tflint
-- id: terraform_checkov
+      - id: terraform_fmt #B
+      - id: terraform_validate
+      - id: terraform_docs
+      - id: terraform_tflint
+      - id: terraform_checkov
 
 #A Check the repo url above for the latest release version.
 #B These hooks are run directly, not through our makefile.
