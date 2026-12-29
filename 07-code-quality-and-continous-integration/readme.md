@@ -1511,25 +1511,29 @@ Yeh policy file aap apni shared custom policies wali **Git repository** (ya proj
 
 ```yaml
 ---
-metadata: #A
-  name: "Disable the P and G families of AWS Instances." #B
-  id: "CKV2_CUSTOM_AWS_1" #C
-  category: "COST_SAVINGS" #D
+metadata:
+  # Every policy has metadata describing it.
+  name: "Disable the P and G families of AWS Instances." # Human-readable policy name.
+  id: "CKV2_CUSTOM_AWS_1" # Unique policy ID (consider adding your company prefix).
+  category: "COST_SAVINGS" # Useful for grouping and reports.
 definition:
   and:
-- cond_type: "attribute" #E
-      resource_types: #F
-- "aws_instance"
-      attribute: "instance_type" #G
-      operator: "not_regex_match" #H
-      value: '^p\d\..*$' #I
-- cond_type: "attribute" #J
+    # Rule 1: look at a resource attribute and block p<digit>.* instance types.
+    - cond_type: "attribute"
       resource_types:
-- "aws_instance"
+        # Any listed resource type is checked; only aws_instance is relevant here.
+        - "aws_instance"
+      attribute: "instance_type" # Target attribute on the resource.
+      operator: "not_regex_match" # Policy fails if the regex matches instance_type.
+      value: '^p\d\..*$' # Matches patterns like p3., p4., p5.
+    # Rule 2: same check as above, targeting g<digit>.* instance types.
+    - cond_type: "attribute"
+      resource_types:
+        - "aws_instance"
       attribute: "instance_type"
       operator: "not_regex_match"
-      value: '^g\d\..*$' #K
-
+      value: '^g\d\..*$' # Matches patterns like g4., g5., etc.
+      
 #A Every policy has metadata describing it.
 #B This is the human readable name of the policy.
 #C Each policy needs a unique ID. Consider using your company name as part of it.
