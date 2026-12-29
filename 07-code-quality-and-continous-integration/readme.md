@@ -1059,7 +1059,7 @@ plugin "google" { #E
 * **`source  = "[github.com/terraform-linters/tflint-ruleset-google](https://github.com/terraform-linters/tflint-ruleset-google)"`:** Google ruleset ka GitHub address.
 * **`}`:** Google block band karta hai.
 
-Aap apna **khud ka plugin** bhi bana sakte hain. TFLint project ke paas plugins banane ka template (`[https://mng.bz/YDrN](https://mng.bz/YDrN)`) aur documentation (`[https://mng.bz/GeVq](https://mng.bz/GeVq)`) maujood hai. Lekin apna plugin banane ke liye **Go** language use karni parti hai, is liye aam tor par teams yeh bojh khud apne sar nahi letin. Custom policies likhne ka zyada aasan tareeqa **OPA plugin** hai, jis par hum isi chapter ke **section 7.5** mein tafseel se baat karenge.
+Aap apna **khud ka plugin** bhi bana sakte hain. TFLint project ke paas plugins banane ka template ([Template](https://mng.bz/YDrN)) aur [documentation](https://mng.bz/GeVq) maujood hai. Lekin apna plugin banane ke liye **Go** language use karni parti hai, is liye aam tor par teams yeh bojh khud apne sar nahi letin. Custom policies likhne ka zyada aasan tareeqa **OPA plugin** hai, jis par hum isi chapter ke **section 7.5** mein tafseel se baat karenge.
 
 Jab aik baar aap `TFLint` configure kar lein, toh apne plugins install karne ke liye **`tflint --init`** chalana zaroori hai. Bilkul `terraform init` ki tarah yeh plugins ko download kar ke aapke system par locally mehfooz kar leta hai. Hum is command ko seedha apni **`makefile`** mein rakh sakte hain taake developers ko har baar yeh alag se yaad na rakhni pare.
 
@@ -1139,7 +1139,7 @@ make: *** [test_lint] Error 2 #F
 * **`Reference: [https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.5.0/docs/rules/terraform_unused_required_providers.md](https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.5.0/docs/rules/terraform_unused_required_providers.md)`:** Doosre rule ki official documentation ka direct link.
 * **`make: *** [test_lint] Error 2 #F`:** Kyunke TFLint masail milne par fail ho kar exit code `2` deta hai, is liye Make bhi error ke sath ruk gaya. (Note: upar `test_tflint` chalaya gaya tha lekin book mein print hone ke dauran error line mein `[test_lint]` chhapa hua hai.)
 
-Linting koi khudaai kanoon ya perfect cheez nahi hoti — aise mauqe aa sakte hain jab aap **`TFLint`** (book text mein typo se `TFLlint` likha hai) ki baat se ittefaq na karein. Iski bohat si wajuhat ho sakti hain; misal ke tor par, kisi cloud provider par naye features badalne (jaise **nayi instance families release hone**) ke baad abhi `TFLint` ka update na aaya ho.
+Linting koi khudaai kanoon ya perfect cheez nahi hoti — aise mauqe aa sakte hain jab aap **`TFLint`** ki baat se ittefaq na karein. Iski bohat si wajuhat ho sakti hain; misal ke tor par, kisi cloud provider par naye features badalne (jaise **nayi instance families release hone**) ke baad abhi `TFLint` ka update na aaya ho.
 
 Jab aisa ho, toh aapke paas **do raste** hote hain:
 
