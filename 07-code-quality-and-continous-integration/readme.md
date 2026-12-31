@@ -1882,29 +1882,31 @@ Bayaan karne ke lafz mukhtalif hain, lekin peeche ka concept bilkul aik hi hai.
 Yeh workflow YAML file aapke project ke andar **`.github/workflows/`** directory mein rakhi jati hai (maslan agli misal mein `.github/workflows/tflint.yml`). Isay manual run nahi kiya jata — jaise hi aap repository par code push karte hain ya PR kholte/update karte hain, GitHub Actions isay khud chala deta hai. *(Zaroori ehtiyat: book se copy hone par YAML mein `- name:` se pehle ki indentation chhoot gayi hai; apni asli `.yml` file mein `- name:` ko `steps:` ke neeche sahi spaces ke sath indent karna lazmi hai, warna YAML error dega. Sath hi asli file mein `#A`–`#J` notes mat dalna.)*
 
 ```yaml
-name: Hello World #A
+name: Lint
 
-on: #B
-  push: #C
-  pull_request: #D
+on: #A
+  push:
+  pull_request:
 
-jobs: #E
-  hello-world: #F
-    runs-on: ubuntu-latest #G
-    steps: #H
-- name: Hello World #I
-        run: echo Hello World #J
+jobs:
+  tflint:
+    runs-on: ubuntu-latest
 
-#A The name of the workflow, which shows up on the Github Website.
-#B The events that trigger the workflow.
-#C Push events are when a commit is pushed to a repository.
-#D Pull Request events trigger when an PR is opened or updated with a commit.
-#E Multiple jobs can be put in a single file.
-#F This is the name of the job inside of the workflow.
-#G Github provides different runners. For Terraform the ubuntu-latest is the best option.
-#H Jobs have a series of steps, which is where things actually happen.
-#I This is the name of our Step.
-#J This step runs a single command.
+    steps:
+      - name: Checkout source code #B
+        uses: actions/checkout@v4 #C
+
+      - name: Setup TFLint
+        uses: terraform-linters/setup-tflint@v4 #D
+
+      - name: Run TFLint
+        run: make test_tflint #E
+
+#A Is chapter ke tamam actions ke liye hum yehi same events use karenge.
+#B Hum repository ko checkout karne se start karte hain.
+#C Yeh reusable checkout action us commit ko identify karke hamare liye checkout kar degi jis ne is action ko trigger kiya hai.
+#D Zyada tar tools ke public actions mojood hotay hain jinhein aap CI mein unhein install karne ke liye use kar sakte hain.
+#E CI mein bhi wohi makefile targets use karne se jo aap local par use karte hain, yeh yaqeeni hota hai ke aapke tests bilkul same hain.
 ```
 
 **Har line ka aasan matlab:**
@@ -2019,7 +2021,7 @@ Is chapter ke shuru (section **7.2.4**) mein wapas jayein: hum ne apni `makefile
 
 **Listing 7.41 OpenTofu and Terraform in one workflow**
 
-Yeh workflow YAML file aap apne project ki **`.github/workflows/`** directory ke andar banayenge (jaise pichle section mein `.github/workflows/tflint.yml` banayi thi). Jab `main` branch par push hoga ya koi Pull Request khulegi/update hogi, GitHub Actions isay khud chala dega. *(Zaroori ehtiyat: copied book text mein `- main`, `- engine:`, `- uses:`, aur `- name:` lines ki YAML indentation bigri hui hai — asli `.yml` file mein in sab ko unki parent keys ke neeche sahih spaces ke sath zaroor indent karein, aur `#A`–`#Y` notes hata dein.)*
+Yeh workflow YAML file aap apne project ki **`.github/workflows/`** directory ke andar banayenge (jaise pichle section mein `.github/workflows/tflint.yml` banayi thi). Jab `main` branch par push hoga ya koi Pull Request khulegi/update hogi, GitHub Actions isay khud chala dega.
 
 ```yaml
 name: Validation
@@ -2027,7 +2029,7 @@ name: Validation
 on:
   push: #A
     branches: #A
-- main #A
+      - main #A
   pull_request: #B
 
 jobs:
@@ -2041,59 +2043,59 @@ jobs:
         experimental: [false] #I
 
         include: #J
-- engine: "terraform" #K
+          - engine: "terraform" #K
             version: "1.10" #L
             experimental: false #M
 
-- engine: "terraform" #N
+          - engine: "terraform" #N
             version: "1.10" #O
             experimental: true #P
 
     continue-on-error: ${{ matrix.experimental }} #Q
     runs-on: ubuntu-latest
     steps: #R
-- uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-- name: Install Terraform
+      - name: Install Terraform
         uses: hashicorp/setup-terraform@v3 #S
         if: ${{ matrix.engine == 'terraform' }} #T
         with:
           terraform_version: ${{ matrix.version }} #U
 
-- name: Install OpenTofu
+      - name: Install OpenTofu
         uses: opentofu/setup-opentofu@v1 #V
         if: ${{ matrix.engine == 'opentofu' }} #W
         with:
           tofu_version: ${{ matrix.version }} #X
 
-- name: Test Validation
-        run: make test_validation TF_ENGINE=${{matrix.engine}} #Y
+      - name: Test Validation
+        run: make test_validation TF_ENGINE=${{ matrix.engine }} #Y
 
-#A We only want to run this job on the main branch- others get triggered by Pull Requests.
-#B We also want to run this job on pull requests.
-#C We name this step validation.
-#D Strategies allow us to change our Github Actions work.
-#E If one test fails we still want the others to continue.
-#F The Matrix Strategy runs the job once for each permutation of options. Our settings result in 8 tests running.
-#G We want to test both of these engines
-#H We want to test both OpenTofu and Terraform versions 1.6, 1.7, and 1.8.
-#I We want these tests to pass so we set this field to false.
-#J This allows us to pass values together. Since we define the version and eng
-#K OpenTofu is will working on their 1.9 release, while Terraform a release ahead.
-#L Since Version 1.9 is only released for Terraform we add this field to our matrix.
-#M Since this is a released version we want to enforce that it passes.
-#N Since Terraform releases v1.9 they have started testing the development version of 1.10.
-#O Version 1.10 is in alpha (at time of publishing), so we want it to have special settings.
-#P When 1.10 is tested it will allow failures and won't block merging.
-#Q When the experimental field is false this test combination has to pass.
-#R This job will run once for every permutation of the matrix.
-#S The reusable Setup Terraform action installs Terraform.
-#T If the engine is "terraform" we'll run this step.
-#U Now we explicitly install the version from our matrix.
-#V The reusable Setup OpenTofu action will install OpenTofu.
-#W If the engine is "opentofu" we'll run this step.
-#X Now we explicitly install the version from our matrix.
-#Y Now we pass the engine in to the TF_ENGINE variable of our makefile, switching our binaries around.
+#A Hum yeh job sirf main branch par run karna chahte hain—baqi branches Pull Requests ke zariye trigger hoti hain.
+#B Hum yeh job pull requests par bhi run karna chahte hain.
+#C Is job/step ka naam validation rakha gaya hai.
+#D Strategies humein yeh control karne deti hain ke hamare GitHub Actions kaise kaam karein.
+#E Agar aik test fail ho jaye to hum chahte hain ke baqi tests phir bhi chalte rahein.
+#F Matrix Strategy options ki har permutation ke liye job ko aik baar chalati hai. Hamari settings ke mutabiq kul 8 tests run honge.
+#G Hum dono engines ko test karna chahte hain.
+#H Hum OpenTofu aur Terraform dono ke versions 1.6, 1.7, aur 1.8 ko test karna chahte hain.
+#I Hum chahte hain ke yeh tests lazmi pass hon isliye is field ko false set kiya gaya hai.
+#J Yeh humein values ko aik sath pass karne ki ijazat deta hai.
+#K OpenTofu abhi apni 1.9 release par kaam kar raha hai, jabke Terraform aik release aage hai.
+#L Chunkeh version 1.9 sirf Terraform ke liye release hua hai isliye hum yeh field apne matrix mein add karte hain.
+#M Chunkeh yeh aik released version hai isliye hum iska pass hona lazmi (enforce) karna chahte hain.
+#N Terraform v1.9 release karne ke baad unhon ne 1.10 ke development version ki testing shuru kar di hai.
+#O Version 1.10 alpha mein hai (publish hone ke waqt), isliye hum iske liye special settings rakhna chahte hain.
+#P Jab 1.10 test hoga to yeh failures ko allow karega aur merge ko block nahi karega.
+#Q Jab experimental field false hogi to is test combination ko lazmi pass hona parega.
+#R Yeh job matrix ki har permutation ke liye aik baar chalegi.
+#S Reusable Setup Terraform action Terraform install karti hai.
+#T Agar engine "terraform" ho to hum yeh step run karenge.
+#U Ab hum explicitly matrix se liya hua version install karte hain.
+#V Reusable Setup OpenTofu action OpenTofu install karti hai.
+#W Agar engine "opentofu" ho to hum yeh step run karenge.
+#X Ab hum explicitly matrix se liya hua version install karte hain.
+#Y Ab hum engine ko apne makefile ke TF_ENGINE variable mein pass karte hain, jisse hamari binaries switch ho jati hain.
 ```
 
 **Har line ka aasan matlab:**
@@ -2166,14 +2168,14 @@ Yeh file aap apne project ki root directory ke andar **`.github/dependabot.yml`*
 ```yaml
 version: 2
 updates:
-- package-ecosystem: "github-actions" #A
+  - package-ecosystem: "github-actions" #A
     directory: "/" #B
     schedule:
       interval: "weekly" #C
 
-#A The "github actions" ecosystem covers Github actions.
-#B This ecosystem looks at the root, then finds the .github/workflows directory.
-#C You can change the schedule around, but weekly is a good cadence.
+#A "github-actions" ecosystem GitHub Actions ko cover karta hai.
+#B Yeh ecosystem root directory se start karke .github/workflows folder ko dhoondta hai.
+#C Aap schedule ko apni marzi se change kar sakte hain, lekin weekly aik achi cadence (waqfa) hai.
 ```
 
 **Har line ka aasan matlab:**
@@ -2193,18 +2195,18 @@ Yeh file wahi **`.github/dependabot.yml`** hai jise Listing 7.42 se aage barhaya
 ```yaml
 version: 2
 updates:
-- package-ecosystem: "github-actions" #A
+  - package-ecosystem: "github-actions" #A
     directory: "/"
     schedule:
       interval: "weekly"
 
-- package-ecosystem: "terraform" #B
+  - package-ecosystem: "terraform" #B
     directory: "/"
     schedule:
       interval: "weekly"
 
-#A Multiple ecosystems can be configured at once, so we can leave this here.
-#B The Terraform ecosystem will look at modules and providers for updates.
+#A Aik hi waqt mein multiple ecosystems configure kiye ja sakte hain, isliye hum isay yahan rehne de sakte hain.
+#B Terraform ecosystem updates ke liye modules aur providers ko check karta hai.
 ```
 
 **Har line ka aasan matlab:**
@@ -2240,12 +2242,12 @@ Yeh bhi aapki **`.github/dependabot.yml`** file ka updated version hai. Login to
 ```yaml
 version: 2
 updates:
-- package-ecosystem: "github-actions"
+  - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
 
-- package-ecosystem: "terraform" #A
+  - package-ecosystem: "terraform" #A
     directory: "/"
     schedule:
       interval: "weekly"
@@ -2254,14 +2256,14 @@ registries: #B
   terraform-private: #C
     type: terraform-registry #D
     url: https://my.private.registry.com #E
-    token: ${{secrets.TERRAFORM_REGISTRY_API_TOKEN}} #F
+    token: ${{ secrets.TERRAFORM_REGISTRY_API_TOKEN }} #F
 
-#A The problem with updating Terraform is that most teams use private registries for their modules.
-#B Dependabot supports a variety of private registries.
-#C We can name this anything we want as long as it's unique.
-#D We set the type to Terraform.
-#E This is the URL of the registry. It has to be reachable by Dependabot, and will fail in private networks.
-#F Secrets should never be saved in Git repositories, so use the Github Actions secret store.
+#A Terraform ko update karne ka aik masla yeh hai ke zyada tar teams apne modules ke liye private registries use karti hain.
+#B Dependabot mukhtalif qisam ki private registries ko support karta hai.
+#C Hum isay jo chahein naam de sakte hain, bas woh unique hona chahiye.
+#D Hum type ko Terraform set karte hain.
+#E Yeh registry ka URL hai. Iska Dependabot ke liye reachable hona zaroori hai, aur private networks mein yeh fail ho jayega.
+#F Secrets ko kabhi Git repositories mein save nahi karna chahiye, isliye GitHub Actions secret store use karein.
 ```
 
 **Har line ka aasan matlab:**
